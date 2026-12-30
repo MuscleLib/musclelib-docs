@@ -1,0 +1,80 @@
+{
+  "en": [
+    {
+      "_id": "677471841533c77a3a55b536",
+      "name": "Rickshaw Deadlift",
+      "id": "Rickshaw_Deadlift",
+      "primaryMuscles": [
+        "quadriceps"
+      ]
+    },
+    {
+      "_id": "6776d1ca4fc2e3ab8767b317",
+      "name": "Sumo Deadlift with Chains",
+      "id": "Sumo_Deadlift_with_Chains",
+      "primaryMuscles": [
+        "hamstrings"
+      ]
+    },
+    {
+      "_id": "677471841533c77a3a55b36d",
+      "name": "Car Deadlift",
+      "id": "Car_Deadlift",
+      "primaryMuscles": [
+        "quadriceps"
+      ]
+    }
+  ],
+  "pt": [
+    {
+      "_id": "677471841533c77a3a55b3f8",
+      "name": "Agachamento Frankenstein",
+      "id": "Frankenstein_Squat",
+      "primaryMuscles": [
+        "quadríceps"
+      ]
+    },
+    {
+      "_id": "677471841533c77a3a55b40d",
+      "name": "Agachamento goblet",
+      "id": "Goblet_Squat",
+      "primaryMuscles": [
+        "quadríceps"
+      ]
+    },
+    {
+      "_id": "677471841533c77a3a55b44e",
+      "name": "Agachamento Jefferson",
+      "id": "Jefferson_Squats",
+      "primaryMuscles": [
+        "quadríceps"
+      ]
+    }
+  ],
+  "es": [
+    {
+      "_id": "677471841533c77a3a55b413",
+      "name": "Sentadilla",
+      "id": "Hack_Squat",
+      "primaryMuscles": [
+        "cuádriceps"
+      ]
+    },
+    {
+      "_id": "677471841533c77a3a55b3f8",
+      "name": "Sentadilla Frankenstein",
+      "id": "Frankenstein_Squat",
+      "primaryMuscles": [
+        "cuádriceps"
+      ]
+    },
+    {
+      "_id": "677471841533c77a3a55b44e",
+      "name": "Sentadillas Jefferson",
+      "id": "Jefferson_Squats",
+      "primaryMuscles": [
+        "cuádriceps"
+      ]
+    }
+  ]
+}

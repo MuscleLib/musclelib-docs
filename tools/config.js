@@ -19,19 +19,26 @@ export const LANGS = ["en", "pt", "es"];
 export const PAGES = [
   { slug: "", template: "home", title: "seo.home_title", description: "seo.home_description" },
   { slug: "docs", template: "guide", title: "seo.docs_title", description: "seo.docs_description" },
-  { slug: "docs/list-exercises", template: "endpoint", operation: "listExercises", icon: "list-ul" },
-  { slug: "docs/get-exercise", template: "endpoint", operation: "getExercise", icon: "file-text" },
-  { slug: "docs/search-exercises", template: "endpoint", operation: "searchExercises", icon: "search" },
-  { slug: "docs/list-filters", template: "endpoint", operation: "listFilters", icon: "funnel" },
-  { slug: "docs/exercise-image", template: "endpoint", operation: "getExerciseImage", icon: "image" },
-  { slug: "docs/stats", template: "endpoint", operation: "getStats", icon: "bar-chart" },
-  { slug: "docs/ping", template: "endpoint", operation: "ping", icon: "activity" },
+  { slug: "docs/list-exercises", template: "endpoint", operation: "listExercises", icon: "list-ul", color: "teal" },
+  { slug: "docs/get-exercise", template: "endpoint", operation: "getExercise", icon: "file-text", color: "blue" },
+  { slug: "docs/search-exercises", template: "endpoint", operation: "searchExercises", icon: "search", color: "purple" },
+  { slug: "docs/list-filters", template: "endpoint", operation: "listFilters", icon: "funnel", color: "orange" },
+  { slug: "docs/exercise-image", template: "endpoint", operation: "getExerciseImage", icon: "image", color: "red" },
+  { slug: "docs/stats", template: "endpoint", operation: "getStats", icon: "bar-chart", color: "cyan" },
+  { slug: "docs/ping", template: "endpoint", operation: "ping", icon: "activity", color: "green" },
   { slug: "terms", template: "legal", title: "site.terms", description: "seo.terms_description", markdown: "terms.md" },
   { slug: "privacy", template: "legal", title: "site.privacy", description: "seo.privacy_description", markdown: "privacy.md" },
 ];
 
 // Sections of the guide page, in order: id in src/pages/guide.html, text in ui.json.
-export const GUIDE_SECTIONS = ["language", "pagination", "fields", "filters", "images", "errors"];
+export const GUIDE_SECTIONS = [
+  { id: "language", icon: "translate" },
+  { id: "pagination", icon: "files" },
+  { id: "fields", icon: "ui-checks" },
+  { id: "filters", icon: "funnel" },
+  { id: "images", icon: "images" },
+  { id: "errors", icon: "bug" },
+];
 
 // The reference used to be one page. Links to its sections still open the right place.
 export const OLD_ANCHORS = {

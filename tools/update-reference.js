@@ -3,7 +3,7 @@
 //   API_URL=http://localhost:3000 npm run update-reference
 import fs from "node:fs";
 import path from "node:path";
-import { API_SPEC, LANGS } from "./config.js";
+import { API_SPEC, CONTENT, LANGS, readJson } from "./config.js";
 import { sampleRequests } from "./reference.js";
 
 const API_URL = (process.env.API_URL || "https://libapi.vercel.app").replace(/\/$/, "");
@@ -29,6 +29,15 @@ for (const lang of LANGS) {
   }
 }
 
+// The home page shows what the search answers to a misspelled word.
+const typos = {};
+for (const lang of LANGS) {
+  const query = readJson(path.join(CONTENT, lang, "ui.json"))["home.typo"];
+  const { exercises } = await request(`/api/exercises/search?lang=${lang}&query=${encodeURIComponent(query)}&limit=3&fields=id,name,primaryMuscles`, 200);
+  typos[lang] = exercises;
+}
+
+save("typos.json", typos);
 save("openapi.json", openApi);
 save("responses.json", responses);
 console.log(`Reference updated from ${API_URL} (API ${openApi.info.version}).`);

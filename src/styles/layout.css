@@ -224,26 +224,47 @@
 .footer nav { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
 .footer a { display: flex; align-items: center; min-height: 2.75rem; color: inherit; }
 
-/* Endpoints as a list, on the home page and in the guide. */
-.endpoint-list li { max-width: none; border-top: 1px solid var(--line); }
-.endpoint-list li:last-child { border-bottom: 1px solid var(--line); }
+/* Colored square behind an icon. */
+.tile {
+  --tint: #0f766e;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 11px;
+  background: light-dark(color-mix(in srgb, var(--tint), white 86%), color-mix(in srgb, var(--tint), #1a1a1a 62%));
+  color: light-dark(color-mix(in srgb, var(--tint), black 15%), color-mix(in srgb, var(--tint), white 58%));
+}
+
+.tile .icon { width: 1.2rem; height: 1.2rem; }
+.tile[data-color="blue"] { --tint: #0984e3; }
+.tile[data-color="purple"] { --tint: #8e44ad; }
+.tile[data-color="orange"] { --tint: #c86a12; }
+.tile[data-color="red"] { --tint: #dc3545; }
+.tile[data-color="cyan"] { --tint: #0596c9; }
+.tile[data-color="green"] { --tint: #198754; }
+
+/* Endpoints as cards, on the home page and in the guide. */
+.endpoint-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: 0.85rem; }
+.endpoint-list li { max-width: none; }
 
 .endpoint-list a {
   display: grid;
-  grid-template-columns: 1.5rem 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: 0.1rem 0.85rem;
-  padding: 0.85rem 0.5rem;
+  gap: 0.05rem 0.95rem;
+  height: 100%;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
   color: var(--text);
   text-decoration: none;
+  transition: border-color 0.2s, background-color 0.2s;
 }
 
-.endpoint-list a:hover { background: var(--hover); }
-.endpoint-list a:hover strong { text-decoration: underline; text-underline-offset: 0.2em; }
-.endpoint-list .icon { color: var(--primary); }
-.endpoint-list code { grid-column: 2; color: var(--muted); }
-
-@media (min-width: 64rem) {
-  .endpoint-list a { grid-template-columns: 1.5rem 17rem 1fr; }
-  .endpoint-list code { grid-column: 3; }
-}
+.endpoint-list a:hover { border-color: var(--primary); background: var(--hover); }
+.endpoint-list .tile { grid-row: span 2; }
+.endpoint-list strong { align-self: end; }
+.endpoint-list :is(code, .endpoint-note) { align-self: start; color: var(--muted); font-size: 0.85rem; }
