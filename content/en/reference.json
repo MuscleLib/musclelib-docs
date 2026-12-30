@@ -1,0 +1,51 @@
+{
+  "summaries": {
+    "listExercises": "List exercises",
+    "getExercise": "Get an exercise",
+    "searchExercises": "Search exercises",
+    "listFilters": "List filter values",
+    "getExerciseImage": "Get an exercise image",
+    "getStats": "Get catalog totals",
+    "ping": "Check availability"
+  },
+  "descriptions": {
+    "listExercises": "Paginated list of exercises. Filters are combined with AND. Parameters not listed here return 400.",
+    "getExercise": "A single exercise by its ID.",
+    "searchExercises": "Fuzzy search by name, ordered by relevance. Accepts the same filters as the list.",
+    "listFilters": "Every value accepted by the filters, in the selected language.",
+    "getExerciseImage": "Each exercise has two images: 0 (start) and 1 (end of the movement).",
+    "getStats": "Number of exercises and images.",
+    "ping": "Answers pong when the API is running."
+  },
+  "parameters": {
+    "lang": "Response language. Without it, the API uses Accept-Language and falls back to en.",
+    "page": "Page number, starting at 0.",
+    "limit": "Items per page.",
+    "fields": "Comma-separated fields to return. _id and name are always included.",
+    "id": "Exact exercise ID.",
+    "exerciseId": "Exercise ID.",
+    "imageIndex": "Image number.",
+    "query": "Text to look for in exercise names. Tolerates typos.",
+    "force": "Force type. Accepts a value returned by /api/exercises/filters in the selected language.",
+    "level": "Difficulty level. Accepts a value returned by /api/exercises/filters in the selected language.",
+    "mechanic": "Movement mechanic. Accepts a value returned by /api/exercises/filters in the selected language.",
+    "equipment": "Equipment. Accepts a value returned by /api/exercises/filters in the selected language.",
+    "category": "Exercise category. Accepts a value returned by /api/exercises/filters in the selected language.",
+    "primaryMuscles": "Primary muscle. Accepts a value returned by /api/exercises/filters in the selected language.",
+    "secondaryMuscles": "Secondary muscle. Accepts a value returned by /api/exercises/filters in the selected language."
+  },
+  "responses": {
+    "Exercises on the requested page.": "Exercises on the requested page. The X-Total-Count header has the total for all pages.",
+    "Invalid parameter.": "Invalid parameter.",
+    "No exercises on the requested page.": "No exercises on the requested page.",
+    "Internal error.": "Internal error.",
+    "The exercise.": "The exercise.",
+    "Exercise not found. availableOptions suggests the closest ID.": "Exercise not found. availableOptions suggests the closest ID.",
+    "Matching exercises, or only a message when nothing matches the text.": "Matching exercises, or only a message when nothing matches the text.",
+    "Values by filter.": "Values by filter.",
+    "JPEG image.": "JPEG image.",
+    "Unknown exercise or image. availableOptions suggests the closest ID.": "Unknown exercise or image. availableOptions suggests the closest ID.",
+    "Totals.": "Totals.",
+    "pong": "pong"
+  }
+}

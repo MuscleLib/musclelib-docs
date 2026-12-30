@@ -1,12 +1,12 @@
+// Local preview: rebuilds and reloads the browser when a file is saved.
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import { createServer } from "node:http";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { API_SPEC, CONTENT, PUBLIC, ROOT, SRC, resolveRoute } from "./config.js";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, ".dev-dist");
-const WATCH_ROOTS = [path.join(ROOT, "docs"), path.join(ROOT, "tools")];
+const WATCH_ROOTS = [API_SPEC, CONTENT, PUBLIC, SRC, path.join(ROOT, "tools")];
 const PORT = Number(process.env.PORT || 4173);
 
 const watchers = new Map();
@@ -98,23 +98,6 @@ function watchDirectory(directory) {
   }
 }
 
-function resolveRoute(pathname) {
-  if (pathname === "/") return "/en/index.html";
-  if (pathname === "/docs") return "/en/docs.html";
-  if (pathname === "/404") return "/404.html";
-
-  const localeHome = pathname.match(/^\/(en|pt|es)\/?$/);
-  if (localeHome) return `/${localeHome[1]}/index.html`;
-
-  const localeDocs = pathname.match(/^\/(en|pt|es)\/docs\/?$/);
-  if (localeDocs) return `/${localeDocs[1]}/docs.html`;
-
-  const localeLegal = pathname.match(/^\/(en|pt|es)\/(terms|privacy)\/?$/);
-  if (localeLegal) return `/${localeLegal[1]}/${localeLegal[2]}.html`;
-
-  return pathname;
-}
-
 const contentTypes = {
   ".css": "text/css; charset=utf-8",
   ".html": "text/html; charset=utf-8",
@@ -146,10 +129,10 @@ const server = createServer((request, response) => {
   try {
     route = resolveRoute(decodeURIComponent(pathname));
   } catch {
-    route = "/404.html";
+    route = "404.html";
   }
 
-  let filePath = path.resolve(DIST, `.${route}`);
+  let filePath = path.resolve(DIST, route);
   if (!filePath.startsWith(`${DIST}${path.sep}`))
     filePath = path.join(DIST, "404.html");
 
@@ -206,6 +189,6 @@ for (const directory of WATCH_ROOTS) watchDirectory(directory);
 server.listen(PORT, "127.0.0.1", () => {
   console.log(`Prévia disponível em http://localhost:${PORT}`);
   console.log(
-    "Salve um arquivo em docs/ para atualizar a página automaticamente.",
+    "Salve um arquivo em content/ ou src/ para atualizar a página automaticamente.",
   );
 });

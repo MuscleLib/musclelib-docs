@@ -3,12 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node tools/build.js && node tools/validate-privacy.js && npm run validate",
     "dev": "node tools/dev.js",
-    "validate": "node tools/validate-locales.js",
+    "build": "node tools/build.js && node tools/validate.js",
     "test": "npm run build",
-    "update-reference": "node tools/update-reference.js",
-    "vercel-build": "npm run build"
+    "update-reference": "node tools/update-reference.js"
   },
   "dependencies": {
     "marked": "^17.0.6"

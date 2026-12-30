@@ -1,35 +1,51 @@
 # MuscleLib Docs
 
-Documentação estática da API MuscleLib, publicada em inglês, português e espanhol.
+Site da documentação da MuscleLib API, em inglês, português e espanhol: <https://musclelib-docs.vercel.app>
 
-## Para editar
+O build lê os textos, a especificação da API e os modelos de página e gera HTML pronto em `dist/`.
 
-- Frases da página inicial, documentação e erro 404: edite o valor em `docs/content/<idioma>/ui.json`. Mantenha a chave antes de `:`.
-- Termos e privacidade: edite `terms.md` ou `privacy.md` na pasta do idioma.
-- Estatísticas da página inicial: atualize `docs/content/stats.json` com a contagem verificada no repositório `MuscleLib/musclelib-api`, incluindo a data e o commit de origem. Conte arquivos JSON diretamente em `exercises/` e arquivos de imagem dentro das pastas de exercícios separadamente; não presuma duas imagens por exercício.
-- Referência dos endpoints: é gerada a partir de `docs/content/reference/openapi.json`, copiado da API. Depois de publicar uma mudança na API, rode `npm run update-reference` para atualizar a especificação e os exemplos de resposta. Traduções da referência ficam em `docs/content/reference/texts.json`; o build falha se faltar alguma.
-- Título, descrição e imagem para buscadores e redes sociais: chaves `seo.*` em `ui.json` e `docs/page/img/og.png`.
-- Layout e estrutura HTML: edite os arquivos em `docs/templates/`.
-- CSS, imagens e JavaScript: edite `docs/page/`.
+## Quero mudar...
 
-Idiomas disponíveis: `en`, `pt` e `es`.
+| O quê | Onde |
+| --- | --- |
+| Textos das páginas, título e descrição para o Google | `content/<idioma>/ui.json` |
+| Descrição de endpoints e parâmetros | `content/<idioma>/reference.json` |
+| Termos de uso e privacidade | `content/<idioma>/terms.md` e `privacy.md` |
+| Número de exercícios e imagens do início | `content/stats.json` |
+| Endpoints, parâmetros e exemplos de resposta | mude a API e rode `npm run update-reference` |
+| Menu do topo, rodapé, menu lateral, `<head>` | `src/partials/` |
+| Estrutura de uma página | `src/pages/` |
+| Cores e botões | `src/styles/base.css` |
+| Aparência de uma página | arquivo de mesmo nome em `src/styles/` |
+| Visual e código de cada endpoint | `tools/reference.js` e `src/styles/reference.css` |
+| Imagens | `public/images/` |
+| Criar uma página ou um idioma | `tools/config.js` |
 
-## Editar e visualizar
+## Pastas
 
-Inicie a prévia uma vez:
-
-```bash
-npm run dev
+```
+api-spec/    especificação e respostas copiadas da API (geradas, não editar)
+content/     textos, uma pasta por idioma
+public/      arquivos copiados sem mudança para o site
+src/
+  pages/     home, reference, legal, not-found
+  partials/  trechos usados em várias páginas
+  styles/    base e layout em todas; o resto só na página de mesmo nome
+  scripts/   site e theme em todas; sidebar e request-tester na referência
+tools/       build e verificação
+dist/        site gerado (não vai para o Git)
 ```
 
-Abra <http://localhost:4173>. Ao salvar mudanças em `docs/`, o site é atualizado e o navegador recarrega sozinho. Edite os arquivos em `docs/`, não os arquivos gerados em `dist/`.
+Em `tools/`: `config.js` (pastas, idiomas, páginas), `build.js` (gera o site), `templates.js` (sintaxe dos modelos), `reference.js` (endpoints), `seo.js` (buscadores e sitemap), `validate.js` (textos, links e âncoras), `dev.js` (prévia) e `update-reference.js` (copia da API).
 
-## Gerar para publicação
+## Comandos
 
 ```bash
-npm run build
+npm install
+npm run dev                # prévia em http://localhost:4173, atualiza ao salvar
+npm run build              # gera e verifica dist/
+npm run update-reference   # atualiza api-spec/ a partir da API publicada
 ```
 
-O site pronto fica em `dist/`. Esse diretório é gerado do zero a cada build e não deve ser versionado. A fonte oficial permanece em `docs/`.
-
-O deploy da Vercel executa `npm run build` automaticamente e publica o conteúdo gerado em `dist/`.
+O build para se faltar uma tradução ou se houver link quebrado. A Vercel roda `npm run build` a cada envio.
+Em `stats.json`, conte os arquivos no repositório `musclelib-api`, sem supor duas imagens por exercício.

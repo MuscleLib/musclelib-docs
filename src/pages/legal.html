@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+  <link rel="stylesheet" href="/styles/legal.css">
+</head>
+<body class="light-theme">
+{{> topbar}}
+
+  <main class="legal-main">
+    <a class="legal-back-link" href="/{{lang}}/docs">
+      <i class="bi bi-arrow-left" aria-hidden="true"></i>
+      {{t:api.documentation}}
+    </a>
+    <article class="legal-content">
+      {{{legal_content}}}
+    </article>
+  </main>
+
+{{> footer}}
+{{> scripts}}
+</body>
+</html>
