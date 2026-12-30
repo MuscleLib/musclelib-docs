@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title> {{t:page.title}} </title>
+  <title>{{t:page.title}}</title>
+  {{{seo}}}
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
@@ -88,6 +89,7 @@
             <div class="collapse collapse-nested" id="item-1">
               <nav class="nav flex-column">
                 <a class="nav-link nested-link sublink" href="#item-1-1" data-translate="menu.all_exercises">{{t:menu.all_exercises}}</a>
+                <a class="nav-link nested-link sublink" href="#item-1-7">{{t:menu.one_exercise}}</a>
                 <a class="nav-link nested-link sublink" href="#item-1-2" data-translate="menu.lang">{{t:menu.lang}}</a>
                 <a class="nav-link nested-link sublink" href="#item-1-3" data-translate="menu.fields">{{t:menu.fields}}</a>
                 <a class="nav-link nested-link sublink" href="#item-1-4" data-translate="menu.page">{{t:menu.page}}</a>
@@ -105,15 +107,37 @@
           </div>
 
           <div class="nav-item">
+            <a class="nav-link nested-link" href="#item-4">
+              <i class="bi bi-funnel"></i>
+              <span>{{t:menu.filter_values}}</span>
+            </a>
+          </div>
+
+          <div class="nav-item">
             <a class="nav-link nested-link" data-bs-toggle="collapse" href="#item-3-navigation" aria-controls="item-3-navigation" aria-expanded="false">
               <i class="bi bi-images"></i>
               <span data-translate="menu.exercise_images">{{t:menu.exercise_images}}</span>
             </a>
             <div class="collapse" id="item-3-navigation">
               <nav class="nav flex-column">
+                <a class="nav-link nested-link sublink" href="#item-3">{{t:menu.exercise_images}}</a>
                 <a class="nav-link nested-link sublink" href="#item-3-1" data-translate="menu.images_structure">{{t:menu.images_structure}}</a>
               </nav>
             </div>
+          </div>
+
+          <div class="nav-item">
+            <a class="nav-link nested-link" href="#item-5">
+              <i class="bi bi-bar-chart"></i>
+              <span>{{t:menu.stats}}</span>
+            </a>
+          </div>
+
+          <div class="nav-item">
+            <a class="nav-link nested-link" href="#item-6">
+              <i class="bi bi-activity"></i>
+              <span>{{t:menu.ping}}</span>
+            </a>
           </div>
 
         </nav>
@@ -129,803 +153,52 @@
       <h5><strong data-translate="overview.base_url">{{t:overview.base_url}}</strong></h5>
       <p data-translate="overview.base_url_description">{{t:overview.base_url_description}}</p>
       <pre><button class="copy-button"><i class="fa-solid fa-copy"></i></button><code class="https">https://libapi.vercel.app/api</code></pre>
+      <p class="mt-3"><a href="https://libapi.vercel.app/openapi.json"><i class="bi bi-filetype-json" aria-hidden="true"></i> {{t:reference.openapi}}</a>. {{t:reference.openapi_description}}</p>
     </section>
 
-    <section id="endpoints item-1" class="mt-5">
-      <h2 class="mb-4" data-translate="endpoints.get_started">{{t:endpoints.get_started}}</h2>
+    <section class="mt-5">
+      <h2 class="mb-4">{{t:endpoints.get_started}}</h2>
 
-      <section class="endpoitn-get" id="item-1-1">
-        <div class="mb-5">
-          <h5 data-translate="endpoints.all_exercises">{{t:endpoints.all_exercises}}</h5>
-          <p class="description" data-translate="endpoints.all_exercises_description">{{t:endpoints.all_exercises_description}}</p>
-          <div class="accordion">
-            <div class="accordion-item">
-              <h2 class="accordion-header">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
-                  <span class="badge text-bg-success text-dark"><strong>GET</strong></span><span class="router-get">/exercises</span>
-                </button>
-              </h2>
-              <div id="collapseOne" class="accordion-collapse collapse">
-                <div class="accordion-body selectBox" onclick="selectText(this)">
-                  <p class="link">https://libapi.vercel.app/api/exercises</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="response-schema" id="SchemaGet">
-            <h6 class="response-samples" data-translate="response.samples">{{t:response.samples}}</h6>
-            <p class="d-inline-flex gap-1">
-              <button class="btn btn-success toggleButton" type="button" data-bs-toggle="collapse" data-bs-target="#SchemaGet200" aria-expanded="false" aria-controls="SchemaGet200">
-                <i class="bi bi-chevron-right"></i>
-                <strong>200 Success</strong>
-              </button>
-              <button class="btn btn-danger toggleButton" type="button" data-bs-toggle="collapse" data-bs-target="#SchemaGet400" aria-expanded="false" aria-controls="SchemaGet400">
-                <i class="bi bi-chevron-right"></i>
-                <strong>400 Bad Request</strong>
-              </button>
-            </p>
-
-            <div class="collapse" id="SchemaGet200" data-bs-parent="#SchemaGet">
-              <div class="card card-body">
-                <div class="architecture-container">
-                  <p class="disabled" aria-disabled="true">RESPONSE SCHEMA: <strong>application/json</strong></p><hr style="margin-top: -2vh;">
-                  <ul class="architecture-list">
-                    <li class="level-1">
-                      type: <span class="type-array">array</span>
-                      <ul class="architecture-list">
-                        <li class="level-2">
-                          items: <span class="type-object">object</span>
-                          <ul class="architecture-list">
-                            <li class="level-3">_id: <span class="type-string">string</span></li>
-                            <li class="level-3">name: <span class="type-string">string</span> (localized by <code>lang</code>)</li>
-                            <li class="level-3">force: <span class="type-string">string</span> (localized by <code>lang</code>)</li>
-                            <li class="level-3">level: <span class="type-string">string</span> (localized by <code>lang</code>)</li>
-                            <li class="level-3">mechanic: <span class="type-string">string</span> (localized by <code>lang</code>)</li>
-                            <li class="level-3">equipment: <span class="type-string">string</span> (localized by <code>lang</code>)</li>
-                            <li class="level-3">primaryMuscles: <span class="type-array">array</span> (items: <span class="type-string">string</span>, localized by <code>lang</code>)</li>
-                            <li class="level-3">secondaryMuscles: <span class="type-array">array</span> (items: <span class="type-string">string</span>, localized by <code>lang</code>)</li>
-                            <li class="level-3">instructions: <span class="type-array">array</span> (items: <span class="type-string">string</span>, localized by <code>lang</code>)</li>
-                            <li class="level-3">category: <span class="type-string">string</span> (localized by <code>lang</code>)</li>
-                            <li class="level-3">images: <span class="type-array">array</span> (items: <span class="type-string">string</span>)</li>
-                            <li class="level-3">id: <span class="type-string">string</span></li>
-                          </ul>
-                        </li>
-                      </ul>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div class="collapse" id="SchemaGet400" data-bs-parent="#SchemaGet">
-              <div class="card card-body">
-                <div class="architecture-container">
-                  <p class="disabled" aria-disabled="true">RESPONSE SCHEMA: <strong>application/json</strong></p><hr style="margin-top: -2vh;">
-                  <ul class="architecture-list">
-                    <li class="level-1">
-                      type: <span class="type-object">object</span>
-                      <ul class="architecture-list">
-                        <li class="level-2">
-                          properties:
-                          <ul class="architecture-list">
-                            <li class="level-3">message: <span class="type-string">string</span></li>
-                            <li class="level-3">error: <span class="type-string">string</span></li>
-                          </ul>
-                        </li>
-                      </ul>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-          </div>
-          <section class="response-exemples btn-group">
-            <!-- Tabs response exemples -->
-            <ul class="nav nav-tabs" id="GetTab" role="tablist">
-              <li class="nav-item" role="presentation">
-                <button class="nav-link active text-bg-light bg-success border-success button all-200 btn" id="Get-200-tab" data-group="Get" data-value="Get-200" data-bs-toggle="tab" data-bs-target="#Get-200" type="button" role="tab" aria-controls="Get-200" aria-selected="true"><strong>200 OK</strong></button>
-              </li>
-              <li class="nav-item" role="presentation">
-                <button class="nav-link button bg-danger border-danger all-400 btn" id="Get-400-tab" data-bs-toggle="tab" data-bs-target="#Get-400" data-group="Get" data-value="Get-400" type="button" role="tab" aria-controls="Get-400" aria-selected="false"><strong>400 Bad Request</strong></button>
-              </li>
-            </ul>
-            <div class="tab-content" id="getTabContent">
-              <div class="tab-pane fade show active" id="Get-200" role="tabpanel" aria-labelledby="Get-200-tab">
-                <pre><code class="json">{{{example_get_200}}}</code></pre>
-              </div>
-              <div class="tab-pane fade" id="Get-400" role="tabpanel" aria-labelledby="Get-400-tab">
-                <pre><code class="json">{{{example_get_400}}}</code></pre>
-              </div>
-            </div>
-          </section>
-        </div>
+      <section id="item-1-1">
+{{{endpoint_listExercises}}}
       </section>
-
-      <section class="endpoint-lang" id="item-1-2">
-        <h5 data-translate="endpoints.lang">{{t:endpoints.lang}}</h5>
-        <p class="description" data-translate="endpoints.lang_description">{{t:endpoints.lang_description}}</p>
-        <h5 data-translate="endpoints.example_request">{{t:endpoints.example_request}}</h5>
-        <div class="accordion">
-          <div class="accordion-item">
-            <h2 class="accordion-header">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#{{t:menu.lang}}Link" aria-expanded="false" aria-controls="{{t:menu.lang}}Link">
-                <span class="badge text-bg-success text-dark"><strong>GET</strong></span><span class="router-get">/exercises?lang={{lang}}</span>
-              </button>
-            </h2>
-            <div id="{{t:menu.lang}}Link" class="accordion-collapse collapse">
-              <div class="accordion-body selectBox" onclick="selectText(this)">
-                <p class="link">https://libapi.vercel.app/api/exercises?lang={{lang}}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="response-schema" id="Schema{{t:menu.lang}}">
-          <h6 class="response-samples" data-translate="response.samples">{{t:response.samples}}</h6>
-          <p class="d-inline-flex gap-1">
-            <button class="btn btn-success toggleButton" type="button" data-bs-toggle="collapse" data-bs-target="#Schema{{t:menu.lang}}200" aria-expanded="false" aria-controls="Schema{{t:menu.lang}}200">
-              <i class="bi bi-chevron-right"></i>
-              <strong>200 Success</strong>
-            </button>
-            <button class="btn btn-danger toggleButton" type="button" data-bs-toggle="collapse" data-bs-target="#Schema{{t:menu.lang}}400" aria-expanded="false" aria-controls="Schema{{t:menu.lang}}400">
-              <i class="bi bi-chevron-right"></i>
-              <strong>400 Bad Request</strong>
-            </button>
-          </p>
-
-          <div class="collapse" id="Schema{{t:menu.lang}}200" data-bs-parent="#Schema{{t:menu.lang}}">
-            <div class="card card-body">
-              <div class="architecture-container">
-                <p class="disabled" aria-disabled="true">RESPONSE SCHEMA: <strong>application/json</strong></p><hr style="margin-top: -2vh;">
-                <ul class="architecture-list">
-                  <li class="level-1">
-                    type: <span class="type-array">array</span>
-                    <ul class="architecture-list">
-                      <li class="level-2">
-                        items: <span class="type-object">object</span>
-                        <ul class="architecture-list">
-                          <li class="level-3">_id: <span class="type-string">string</span></li>
-                          <li class="level-3">name: <span class="type-string">string</span> (localized by <code>lang</code>)</li>
-                          <li class="level-3">force: <span class="type-string">string</span> (localized by <code>lang</code>)</li>
-                          <li class="level-3">level: <span class="type-string">string</span> (localized by <code>lang</code>)</li>
-                          <li class="level-3">mechanic: <span class="type-string">string</span> (localized by <code>lang</code>)</li>
-                          <li class="level-3">equipment: <span class="type-string">string</span> (localized by <code>lang</code>)</li>
-                          <li class="level-3">primaryMuscles: <span class="type-array">array</span> (items: <span class="type-string">string</span>, localized by <code>lang</code>)</li>
-                          <li class="level-3">secondaryMuscles: <span class="type-array">array</span> (items: <span class="type-string">string</span>, localized by <code>lang</code>)</li>
-                          <li class="level-3">instructions: <span class="type-array">array</span> (items: <span class="type-string">string</span>, localized by <code>lang</code>)</li>
-                          <li class="level-3">category: <span class="type-string">string</span> (localized by <code>lang</code>)</li>
-                          <li class="level-3">images: <span class="type-array">array</span> (items: <span class="type-string">string</span>)</li>
-                          <li class="level-3">id: <span class="type-string">string</span></li>
-                        </ul>
-                      </li>
-                    </ul>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div class="collapse" id="Schema{{t:menu.lang}}400" data-bs-parent="#Schema{{t:menu.lang}}">
-            <div class="card card-body">
-              <div class="architecture-container">
-                <p class="disabled" aria-disabled="true">RESPONSE SCHEMA: <strong>application/json</strong></p><hr style="margin-top: -2vh;">
-                <ul class="architecture-list">
-                  <li class="level-1">
-                    type: <span class="type-object">object</span>
-                    <ul class="architecture-list">
-                      <li class="level-2">
-                        properties:
-                        <ul class="architecture-list">
-                          <li class="level-3">message: <span class="type-string">string</span></li>
-                        </ul>
-                      </li>
-                    </ul>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        <section class="response-exemples btn-group">
-          <!-- Tabs response exemples -->
-          <ul class="nav nav-tabs" id="{{t:menu.lang}}Tab" role="tablist">
-            <li class="nav-item" role="presentation">
-              <button class="nav-link active text-bg-light bg-success border-success button all-200 btn" data-group="{{t:menu.lang}}" data-value="{{t:menu.lang}}-200" id="{{t:menu.lang}}-200-tab" data-bs-toggle="tab" data-bs-target="#{{t:menu.lang}}-200" type="button" role="tab" aria-controls="{{t:menu.lang}}-200" aria-selected="true"><strong>200 OK</strong></button>
-            </li>
-            <li class="nav-item" role="presentation">
-              <button class="nav-link button bg-danger border-danger all-400 btn" data-group="{{t:menu.lang}}" data-value="{{t:menu.lang}}-200" id="{{t:menu.lang}}-400-tab" data-bs-toggle="tab" data-bs-target="#{{t:menu.lang}}-400" type="button" role="tab" aria-controls="{{t:menu.lang}}-400" aria-selected="false"><strong>400 Bad Request</strong></button>
-            </li>
-          </ul>
-          <div class="tab-content" id="languageTabContent">
-            <div class="tab-pane fade show active" id="{{t:menu.lang}}-200" role="tabpanel" aria-labelledby="{{t:menu.lang}}-200-tab">
-              <pre><code class="json">{{{example_lang_200}}}</code></pre>
-            </div>
-            <div class="tab-pane fade" id="{{t:menu.lang}}-400" role="tabpanel" aria-labelledby="{{t:menu.lang}}-400-tab">
-              <pre><code class="json">{{{example_lang_400}}}</code></pre>
-            </div>
-          </div>
-        </section>
+      <section class="reference-topic" id="item-1-2">
+        <h3>{{t:endpoints.lang}}</h3>
+        <p class="description">{{t:endpoints.lang_description}}</p>
       </section>
-      <section class="endpoint-fields" id="item-1-3">
-        <h5 data-translate="endpoints.fields">{{t:endpoints.fields}}</h5>
-        <p class="description" data-translate="endpoints.fields_description">{{t:endpoints.fields_description}}</p>
-        <h5 data-translate="endpoints.example_request">{{t:endpoints.example_request}}</h5>
-        <div class="accordion">
-          <div class="accordion-item">
-            <h2 class="accordion-header">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#{{t:menu.fields}}Link" aria-expanded="false" aria-controls="{{t:menu.fields}}Link">
-                <span class="badge text-bg-success text-dark"><strong>GET</strong></span><span class="router-get">/exercises?fields</span>
-              </button>
-            </h2>
-            <div id="{{t:menu.fields}}Link" class="accordion-collapse collapse">
-              <div class="accordion-body selectBox" onclick="selectText(this)">
-                <p class="link">https://libapi.vercel.app/api/exercises?fields=instructions</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="response-schema" id="Schema{{t:menu.fields}}">
-          <h6 class="response-samples" data-translate="response.samples">{{t:response.samples}}</h6>
-          <p class="d-inline-flex gap-1">
-            <button class="btn btn-success toggleButton" type="button" data-bs-toggle="collapse" data-bs-target="#Schema{{t:menu.fields}}200" aria-expanded="false" aria-controls="Schema{{t:menu.fields}}200">
-              <i class="bi bi-chevron-right"></i>
-              <strong>200 Success</strong>
-            </button>
-            <button class="btn btn-danger toggleButton" type="button" data-bs-toggle="collapse" data-bs-target="#Schema{{t:menu.fields}}400" aria-expanded="false" aria-controls="Schema{{t:menu.fields}}400">
-              <i class="bi bi-chevron-right"></i>
-              <strong>400 Bad Request</strong>
-            </button>
-          </p>
-
-          <div class="collapse" id="Schema{{t:menu.fields}}200" data-bs-parent="#Schema{{t:menu.fields}}">
-            <div class="card card-body">
-              <div class="architecture-container">
-                <p class="disabled" aria-disabled="true">RESPONSE SCHEMA: <strong>application/json</strong></p><hr style="margin-top: -2vh;">
-                <ul class="architecture-list">
-                  <li class="level-1">
-                    type: <span class="type-object">object</span>
-                    <ul class="architecture-list">
-                      <li class="level-2">
-                        items: <span class="type-object">object</span>
-                        <ul class="architecture-list">
-                          <li class="level-3">_id: <span class="type-string">string</span></li>
-                          <li class="level-3">name: <span class="type-string">string</span> (localized by <code>lang</code>)</li>
-                          <li class="level-3">instructions: <span class="type-array">array</span> (items: <span class="type-string">string</span>, localized by <code>lang</code>)</li>
-                        </ul>
-                      </li>
-                    </ul>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div class="collapse" id="Schema{{t:menu.fields}}400" data-bs-parent="#Schema{{t:menu.fields}}">
-            <div class="card card-body">
-              <div class="architecture-container">
-                <p class="disabled" aria-disabled="true">RESPONSE SCHEMA: <strong>application/json</strong></p><hr style="margin-top: -2vh;">
-                <ul class="architecture-list">
-                  <li class="level-1">
-                    type: <span class="type-object">object</span>
-                    <ul class="architecture-list">
-                      <li class="level-2">
-                        properties:
-                        <ul class="architecture-list">
-                          <li class="level-3">message: <span class="type-string">string</span></li>
-                        </ul>
-                      </li>
-                    </ul>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <section class="response-exemples btn-group">
-          <!-- Tabs response exemples -->
-          <ul class="nav nav-tabs" id="{{t:menu.fields}}Tab" role="tablist">
-            <li class="nav-item" role="presentation">
-              <button class="nav-link active text-bg-light bg-success border-success button all-200 btn" data-group="{{t:menu.fields}}" data-value="{{t:menu.fields}}-200" id="{{t:menu.fields}}200-tab" data-bs-toggle="tab" data-bs-target="#{{t:menu.fields}}200" type="button" role="tab" aria-controls="{{t:menu.fields}}200" aria-selected="true"><strong>200 OK</strong></button>
-            </li>
-            <li class="nav-item" role="presentation">
-              <button class="nav-link button bg-danger border-danger all-400 btn" data-group="{{t:menu.fields}}" data-value="{{t:menu.fields}}-200" id="{{t:menu.fields}}400-tab" data-bs-toggle="tab" data-bs-target="#{{t:menu.fields}}400" type="button" role="tab" aria-controls="{{t:menu.fields}}400" aria-selected="false"><strong>400 Bad Request</strong></button>
-            </li>
-          </ul>
-          <div class="tab-content" id="fieldsTabContent">
-            <div class="tab-pane fade show active" id="{{t:menu.fields}}200" role="tabpanel" aria-labelledby="{{t:menu.fields}}200-tab">
-              <pre><code class="json">{{{example_fields_200}}}</code></pre>
-            </div>
-            <div class="tab-pane fade" id="{{t:menu.fields}}400" role="tabpanel" aria-labelledby="{{t:menu.fields}}400-tab">
-              <pre><code class="json">{{{example_fields_400}}}</code></pre>
-            </div>
-          </div>
-        </section>
+      <section class="reference-topic" id="item-1-3">
+        <h3>{{t:endpoints.fields}}</h3>
+        <p class="description">{{t:endpoints.fields_description}}</p>
       </section>
-
-      <section class="endpoint-page" id="item-1-4">
-        <h5 data-translate="endpoints.page">{{t:endpoints.page}}</h5>
-        <p class="description" data-translate="endpoints.page_description">{{t:endpoints.page_description}}</p>
-        <h5 data-translate="endpoints.example_request">{{t:endpoints.example_request}}</h5>
-        <div class="accordion">
-          <div class="accordion-item">
-            <h2 class="accordion-header">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#{{t:menu.page}}Link" aria-expanded="false" aria-controls="{{t:menu.page}}Link">
-                <span class="badge text-bg-success text-dark"><strong>GET</strong></span><span class="router-get">/exercises?page=</span>
-              </button>
-            </h2>
-            <div id="{{t:menu.page}}Link" class="accordion-collapse collapse">
-              <div class="accordion-body selectBox" onclick="selectText(this)">
-                <p class="link">https://libapi.vercel.app/api/exercises?page=1&amp;limit=50</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="response-schema" id="Schema{{t:menu.page}}">
-          <h6 class="response-samples" data-translate="response.samples">{{t:response.samples}}</h6>
-          <p class="d-inline-flex gap-1">
-            <button class="btn btn-success toggleButton" type="button" data-bs-toggle="collapse" data-bs-target="#Schema{{t:menu.page}}200" aria-expanded="false" aria-controls="Schema{{t:menu.page}}200">
-              <i class="bi bi-chevron-right"></i>
-              <strong>200 Success</strong>
-            </button>
-            <button class="btn btn-danger toggleButton" type="button" data-bs-toggle="collapse" data-bs-target="#Schema{{t:menu.page}}400" aria-expanded="false" aria-controls="Schema{{t:menu.page}}400">
-              <i class="bi bi-chevron-right"></i>
-              <strong>400 Bad Request</strong>
-            </button>
-          </p>
-
-          <div class="collapse" id="Schema{{t:menu.page}}200" data-bs-parent="#Schema{{t:menu.page}}">
-            <div class="card card-body">
-              <div class="architecture-container">
-                <p class="disabled" aria-disabled="true">RESPONSE SCHEMA: <strong>application/json</strong></p><hr style="margin-top: -2vh;">
-                <ul class="architecture-list">
-                  <li class="level-1">
-                    type: <span class="type-array">array</span>
-                    <ul class="architecture-list">
-                      <li class="level-2">
-                        items: <span class="type-object">object</span>
-                        <ul class="architecture-list">
-                          <li class="level-3">_id: <span class="type-string">string</span></li>
-                          <li class="level-3">name: <span class="type-string">string</span> (localized by <code>lang</code>)</li>
-                          <li class="level-3">force: <span class="type-string">string</span> (localized by <code>lang</code>)</li>
-                          <li class="level-3">level: <span class="type-string">string</span> (localized by <code>lang</code>)</li>
-                          <li class="level-3">mechanic: <span class="type-string">string</span> (localized by <code>lang</code>)</li>
-                          <li class="level-3">equipment: <span class="type-string">string</span> (localized by <code>lang</code>)</li>
-                          <li class="level-3">primaryMuscles: <span class="type-array">array</span> (items: s<span class="type-string">string</span>)</li>
-                          <li class="level-3">secondaryMuscles: <span class="type-array">array</span> (items: <span class="type-object">object</span> - details not specified)</li>
-                          <li class="level-3">instructions: <span class="type-array">array</span> (items: <span class="type-string">string</span>, localized by <code>lang</code>)</li>
-                          <li class="level-3">category: <span class="type-string">string</span> (localized by <code>lang</code>)</li>
-                          <li class="level-3">images: <span class="type-array">array</span> (items: <span class="type-string">string</span>)</li>
-                          <li class="level-3">id: <span class="type-string">string</span></li>
-                        </ul>
-                      </li>
-                    </ul>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div class="collapse" id="Schema{{t:menu.page}}400" data-bs-parent="#Schema{{t:menu.page}}">
-            <div class="card card-body">
-              <div class="architecture-container">
-                <p class="disabled" aria-disabled="true">RESPONSE SCHEMA: <strong>application/json</strong></p><hr style="margin-top: -2vh;">
-                <ul class="architecture-list">
-                  <li class="level-1">
-                    type: obeject
-                    <ul class="architecture-list">
-                      <li class="level-2">
-                        properties:
-                        <ul class="architecture-list">
-                          <li class="level-3">message: <span class="type-string">string</span></li>
-                        </ul>
-                      </li>
-                    </ul>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        <section class="response-exemples btn-group">
-          <!-- Tabs response exemples -->
-          <ul class="nav nav-tabs" id="{{t:menu.page}}Tab" role="tablist">
-            <li class="nav-item" role="presentation">
-              <button class="nav-link active text-bg-light bg-success border-success button all-200 btn" data-group="{{t:menu.page}}" data-value="{{t:menu.page}}-200" id="{{t:menu.page}}200-tab" data-bs-toggle="tab" data-bs-target="#{{t:menu.page}}200" type="button" role="tab" aria-controls="{{t:menu.page}}200" aria-selected="true"><strong>200 OK</strong></button>
-            </li>
-            <li class="nav-item" role="presentation">
-              <button class="nav-link button bg-danger border-danger all-400 btn" data-group="{{t:menu.page}}" data-value="{{t:menu.page}}-200" id="{{t:menu.page}}400-tab" data-bs-toggle="tab" data-bs-target="#{{t:menu.page}}400" type="button" role="tab" aria-controls="{{t:menu.page}}200" aria-selected="false"><strong>400 Bad Request</strong></button>
-            </li>
-          </ul>
-          <div class="tab-content" id="pageTabContent">
-            <div class="tab-pane fade show active" id="{{t:menu.page}}200" role="tabpanel" aria-labelledby="{{t:menu.page}}200-tab">
-              <pre><code class="json">{{{example_page_200}}}</code></pre>
-            </div>
-            <div class="tab-pane fade" id="{{t:menu.page}}400" role="tabpanel" aria-labelledby="{{t:menu.page}}400-tab">
-              <pre><code class="json">{{{example_page_400}}}</code></pre>
-            </div>
-          </div>
-        </section>
+      <section class="reference-topic" id="item-1-4">
+        <h3>{{t:endpoints.page}}</h3>
+        <p class="description">{{t:endpoints.page_description}}</p>
       </section>
-      <section class="endpoint-limit" id="item-1-5">
-        <h5 data-translate="endpoints.limit">{{t:endpoints.limit}}</h5>
-        <p class="description" data-translate="endpoints.limit_description">{{t:endpoints.limit_description}}</p>
-        <h5 data-translate="endpoints.example_request">{{t:endpoints.example_request}}</h5>
-
-        <div class="accordion">
-          <div class="accordion-item">
-            <h2 class="accordion-header">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#{{t:menu.limit}}Link" aria-expanded="false" aria-controls="{{t:menu.limit}}Link">
-                <span class="badge text-bg-success text-dark"><strong>GET</strong></span>
-                <span class="router-get">/exercises?limit=</span>
-              </button>
-            </h2>
-            <div id="{{t:menu.limit}}Link" class="accordion-collapse collapse">
-              <div class="accordion-body selectBox" onclick="selectText(this)">
-                <p class="link">https://libapi.vercel.app/api/exercises?limit=5</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="response-schema" id="Schema{{t:menu.limit}}">
-          <h6 class="response-samples" data-translate="response.samples">{{t:response.samples}}</h6>
-          <p class="d-inline-flex gap-1">
-            <button class="btn btn-success toggleButton" type="button" data-bs-toggle="collapse" data-bs-target="#Schema{{t:menu.limit}}200" aria-expanded="false" aria-controls="Schema{{t:menu.limit}}200">
-              <i class="bi bi-chevron-right"></i>
-              <strong>200 Success</strong>
-            </button>
-            <button class="btn btn-danger toggleButton" type="button" data-bs-toggle="collapse" data-bs-target="#Schema{{t:menu.limit}}400" aria-expanded="false" aria-controls="Schema{{t:menu.limit}}400">
-              <i class="bi bi-chevron-right"></i>
-              <strong>400 Bad Request</strong>
-            </button>
-          </p>
-
-          <div class="collapse" id="Schema{{t:menu.limit}}200" data-bs-parent="#Schema{{t:menu.limit}}">
-            <div class="card card-body">
-              <div class="architecture-container">
-                <p class="disabled">RESPONSE SCHEMA: <strong>application/json</strong></p>
-                <hr style="margin-top:-2vh;">
-                <ul class="architecture-list">
-                  <li class="level-1">
-                    type: <span class="type-array">array</span>
-                    <ul class="architecture-list">
-                      <li class="level-2">
-                        items: <span class="type-object">object</span>
-                        <ul class="architecture-list">
-                          <li class="level-3">_id: <span class="type-string">string</span></li>
-                          <li class="level-3">name: <span class="type-string">string</span> (localized by <code>lang</code>)</li>
-                          <li class="level-3">force: <span class="type-string">string</span> (localized by <code>lang</code>)</li>
-                          <li class="level-3">level: <span class="type-string">string</span> (localized by <code>lang</code>)</li>
-                          <li class="level-3">mechanic: <span class="type-string">string</span> (localized by <code>lang</code>)</li>
-                          <li class="level-3">equipment: <span class="type-string">string</span> (localized by <code>lang</code>)</li>
-                          <li class="level-3">primaryMuscles: <span class="type-array">array</span></li>
-                          <li class="level-3">secondaryMuscles: <span class="type-array">array</span></li>
-                          <li class="level-3">instructions: <span class="type-array">array</span></li>
-                          <li class="level-3">category: <span class="type-string">string</span> (localized by <code>lang</code>)</li>
-                          <li class="level-3">images: <span class="type-array">array</span></li>
-                          <li class="level-3">id: <span class="type-string">string</span></li>
-                        </ul>
-                      </li>
-                    </ul>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div class="collapse" id="Schema{{t:menu.limit}}400" data-bs-parent="#Schema{{t:menu.limit}}">
-            <div class="card card-body">
-              <div class="architecture-container">
-                <p class="disabled">RESPONSE SCHEMA: <strong>application/json</strong></p>
-                <hr style="margin-top:-2vh;">
-                <ul class="architecture-list">
-                  <li class="level-1">
-                    type: <span class="type-object">object</span>
-                    <ul class="architecture-list">
-                      <li class="level-2">
-                        properties:
-                        <ul class="architecture-list">
-                          <li class="level-3">message: <span class="type-string">string</span></li>
-                        </ul>
-                      </li>
-                    </ul>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <section class="response-exemples btn-group">
-          <ul class="nav nav-tabs" id="{{t:menu.limit}}Tab" role="tablist">
-            <li class="nav-item" role="presentation">
-              <button class="nav-link active text-bg-light bg-success border-success button all-200 btn" data-group="{{t:menu.limit}}" data-bs-toggle="tab" data-bs-target="#{{t:menu.limit}}200" type="button">
-                <strong>200 OK</strong>
-              </button>
-            </li>
-            <li class="nav-item" role="presentation">
-              <button class="nav-link button bg-danger border-danger all-400 btn" data-group="{{t:menu.limit}}" data-bs-toggle="tab" data-bs-target="#{{t:menu.limit}}400" type="button">
-                <strong>400 Bad Request</strong>
-              </button>
-            </li>
-          </ul>
-
-          <div class="tab-content">
-            <div class="tab-pane fade show active" id="{{t:menu.limit}}200">
-              <pre><code class="json">{{{example_limit_200}}}</code></pre>
-            </div>
-            <div class="tab-pane fade" id="{{t:menu.limit}}400">
-              <pre><code class="json">{{{example_limit_400}}}</code></pre>
-            </div>
-          </div>
-        </section>
+      <section class="reference-topic" id="item-1-5">
+        <h3>{{t:endpoints.limit}}</h3>
+        <p class="description">{{t:endpoints.limit_description}}</p>
       </section>
-
-      <section class="endpoint-dynamic" id="item-1-6">
-        <h5 data-translate="endpoints.dynamic_filters">{{t:endpoints.dynamic_filters}}</h5>
-        <p class="description" data-translate="endpoints.dynamic_filters_description">{{t:endpoints.dynamic_filters_description}}</p>
-
-<h5 data-translate="endpoints.example_request">{{t:endpoints.example_request}}</h5>
-
-<div class="accordion">
-  <div class="accordion-item">
-    <h2 class="accordion-header">
-      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-        <span class="badge text-bg-success text-dark"><strong>GET</strong></span><span class="router-get">/exercises?level=</span>
-      </button>
-    </h2>
-    <div id="collapseTwo" class="accordion-collapse collapse">
-      <div class="accordion-body selectBox" onclick="selectText(this)">
-        <p class="link">https://libapi.vercel.app/api/exercises?level=expert&force=push&primaryMuscles=chest</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="response-schema" id="FiltersSchema">
-  <h6 class="response-samples" data-translate="response.samples">{{t:response.samples}}</h6>
-
-  <p class="d-inline-flex gap-1">
-    <button class="btn btn-success toggleButton" type="button" data-bs-toggle="collapse" data-bs-target="#FiltersSchema200" aria-expanded="false" aria-controls="FiltersSchema200">
-      <i class="bi bi-chevron-right"></i>
-      <strong>200 Success</strong>
-    </button>
-    <button class="btn btn-danger toggleButton" type="button" data-bs-toggle="collapse" data-bs-target="#FiltersSchema400" aria-expanded="false" aria-controls="FiltersSchema400">
-      <i class="bi bi-chevron-right"></i>
-      <strong>400 Bad Request</strong>
-    </button>
-  </p>
-
-  <div class="collapse" id="FiltersSchema200" data-bs-parent="#FiltersSchema">
-    <div class="card card-body">
-      <div class="architecture-container">
-        <p class="disabled" aria-disabled="true">RESPONSE SCHEMA: <strong>application/json</strong></p><hr style="margin-top: -2vh;">
-        <ul class="architecture-list">
-          <li class="level-1">
-            type: <span class="type-array">array</span>
-            <ul class="architecture-list">
-              <li class="level-2">
-                items: <span class="type-object">object</span>
-                <ul class="architecture-list">
-                  <li class="level-3">_id: <span class="type-string">string</span></li>
-                  <li class="level-3">name: <span class="type-string">string</span> (localized by <code>lang</code>)</li>
-                  <li class="level-3">force: <span class="type-string">string</span> (localized by <code>lang</code>)</li>
-                  <li class="level-3">level: <span class="type-string">string</span> (localized by <code>lang</code>)</li>
-                  <li class="level-3">mechanic: <span class="type-string">string</span> (localized by <code>lang</code>)</li>
-                  <li class="level-3">equipment: <span class="type-string">string</span> (localized by <code>lang</code>)</li>
-                  <li class="level-3">primaryMuscles: <span class="type-array">array</span> (items: <span class="type-string">string</span>, localized by <code>lang</code>)</li>
-                  <li class="level-3">secondaryMuscles: <span class="type-array">array</span> (items: <span class="type-object">object</span> - details not specified)</li>
-                  <li class="level-3">instructions: <span class="type-array">array</span> (items: <span class="type-string">string</span>, localized by <code>lang</code>)</li>
-                  <li class="level-3">category: <span class="type-string">string</span> (localized by <code>lang</code>)</li>
-                  <li class="level-3">images: <span class="type-array">array</span> (items: <span class="type-string">string</span>)</li>
-                  <li class="level-3">id: <span class="type-string">string</span></li>
-                </ul>
-              </li>
-            </ul>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <div class="collapse" id="FiltersSchema400" data-bs-parent="#FiltersSchema">
-    <div class="card card-body">
-      <div class="architecture-container">
-        <p class="disabled" aria-disabled="true">RESPONSE SCHEMA: <strong>application/json</strong></p><hr style="margin-top: -2vh;">
-        <ul class="architecture-list">
-          <li class="level-1">
-            type: <span class="type-object">object</span>
-            <ul class="architecture-list">
-              <li class="level-2">
-                properties:
-                <ul class="architecture-list">
-                  <li class="level-3">message: <span class="type-string">string</span></li>
-                </ul>
-              </li>
-            </ul>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</div>
-
-<section class="response-exemples btn-group">
-  <!-- Tabs response exemples -->
-  <ul class="nav nav-tabs" id="all{{t:exercises.count}}Tab" role="tablist">
-    <li class="nav-item" role="presentation">
-      <button class="nav-link active text-bg-light bg-success border-success button all-200 btn" data-group="Filters" data-value="Filters-200" id="Filters200-tab" data-bs-toggle="tab" data-bs-target="#Filters200" type="button" role="tab" aria-controls="Filters200" aria-selected="true"><strong>200 OK</strong></button>
-    </li>
-    <li class="nav-item" role="presentation">
-      <button class="nav-link button bg-danger border-danger all-400 btn" data-group="Filters" data-value="Filters-200" id="Filters400-tab" data-bs-toggle="tab" data-bs-target="#Filters400" type="button" role="tab" aria-controls="Filters400" aria-selected="false"><strong>400 Bad Request</strong></button>
-    </li>
-  </ul>
-
-  <div class="tab-content" id="filtersTabContent">
-    <div class="tab-pane fade show active" id="Filters200" role="tabpanel" aria-labelledby="Filters200-tab">
-      <pre><code class="json">{{{example_filters_200}}}</code></pre>
-    </div>
-
-    <div class="tab-pane fade" id="Filters400" role="tabpanel" aria-labelledby="Filters400-tab">
-      <pre><code class="json">{{{example_filters_400}}}</code></pre>
-    </div>
-  </div>
-</section>
-
-
-      <section class="endpoint-search mt-5" id="item-2">
-        <h5 data-translate="endpoints.search">{{t:endpoints.search}}</h5>
-        <p class="description" data-translate="endpoints.search_description">{{t:endpoints.search_description}}</p>
-        <h5 data-translate="endpoints.example_request">{{t:endpoints.example_request}}</h5>
-
-        <div class="accordion">
-          <div class="accordion-item">
-            <h2 class="accordion-header">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#SearchLink" aria-expanded="false" aria-controls="SearchLink">
-                <span class="badge text-bg-success text-dark"><strong>GET</strong></span>
-                <span class="router-get">/exercises/search?query=</span>
-              </button>
-            </h2>
-            <div id="SearchLink" class="accordion-collapse collapse">
-              <div class="accordion-body selectBox" onclick="selectText(this)">
-                <p class="link">https://libapi.vercel.app/api/exercises/search?query=push&amp;limit=10</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="response-schema" id="SchemaSearch">
-          <h6 class="response-samples" data-translate="response.samples">{{t:response.samples}}</h6>
-          <p class="d-inline-flex gap-1">
-            <button class="btn btn-success toggleButton" type="button" data-bs-toggle="collapse" data-bs-target="#SchemaSearch200" aria-expanded="false" aria-controls="SchemaSearch200"><i class="bi bi-chevron-right"></i><strong>200 Success</strong></button>
-            <button class="btn btn-danger toggleButton" type="button" data-bs-toggle="collapse" data-bs-target="#SchemaSearch400" aria-expanded="false" aria-controls="SchemaSearch400"><i class="bi bi-chevron-right"></i><strong>400 Bad Request</strong></button>
-          </p>
-          <div class="collapse" id="SchemaSearch200" data-bs-parent="#SchemaSearch">
-            <div class="card card-body"><p class="disabled" aria-disabled="true">RESPONSE SCHEMA: <strong>application/json</strong></p><hr style="margin-top:-2vh;">
-              <ul class="architecture-list"><li class="level-1">type: <span class="type-object">object</span><ul class="architecture-list"><li class="level-2">total: <span class="type-integer">integer</span></li><li class="level-2">page: <span class="type-integer">integer</span></li><li class="level-2">limit: <span class="type-integer">integer</span></li><li class="level-2">exercises: <span class="type-array">array</span> (items: <span class="type-object">object</span>)</li></ul></li></ul>
-            </div>
-          </div>
-          <div class="collapse" id="SchemaSearch400" data-bs-parent="#SchemaSearch">
-            <div class="card card-body"><p class="disabled" aria-disabled="true">RESPONSE SCHEMA: <strong>application/json</strong></p><hr style="margin-top:-2vh;">
-              <ul class="architecture-list"><li class="level-1">type: <span class="type-object">object</span><ul class="architecture-list"><li class="level-2">properties: <span class="type-object">object</span><ul class="architecture-list"><li class="level-3">message: <span class="type-string">string</span></li></ul></li></ul></li></ul>
-            </div>
-          </div>
-        </div>
-
-        <section class="response-exemples btn-group">
-          <ul class="nav nav-tabs" id="SearchTab" role="tablist">
-            <li class="nav-item" role="presentation"><button class="nav-link active text-bg-light bg-success border-success button all-200 btn" data-bs-toggle="tab" data-bs-target="#Search200" type="button"><strong>200 OK</strong></button></li>
-            <li class="nav-item" role="presentation"><button class="nav-link button bg-danger border-danger all-400 btn" data-bs-toggle="tab" data-bs-target="#Search400" type="button"><strong>400 Bad Request</strong></button></li>
-          </ul>
-          <div class="tab-content">
-            <div class="tab-pane fade show active" id="Search200"><pre><code class="json">{{{example_search_200}}}</code></pre></div>
-            <div class="tab-pane fade" id="Search400"><pre><code class="json">{{{example_search_400}}}</code></pre></div>
-          </div>
-        </section>
+      <section class="reference-topic" id="item-1-6">
+        <h3>{{t:endpoints.dynamic_filters}}</h3>
+        <p class="description">{{t:endpoints.dynamic_filters_description}}</p>
       </section>
-
-<section id="item-3">
-  <div class="mb-5">
-    <h5 data-translate="endpoints.exercise_images">{{t:endpoints.exercise_images}}</h5>
-    <p class="description" data-translate="endpoints.exercise_images_description">
-      {{t:endpoints.exercise_images_description}}
-    </p>
-
-    <div class="accordion">
-      <div class="accordion-item">
-        <h2 class="accordion-header">
-          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{t:images.count}}" aria-expanded="false" aria-controls="collapse{{t:images.count}}">
-            <span class="badge text-bg-success text-dark"><strong>GET</strong></span>
-            <span class="router-get">/exercises/{exerciseName}/{imageIndex}.jpg</span>
-          </button>
-        </h2>
-        <div id="collapse{{t:images.count}}" class="accordion-collapse collapse">
-          <div class="accordion-body selectBox" onclick="selectText(this)">
-            <p class="link">https://libapi.vercel.app/api/exercises/Stiff-Legged_Barbell_Deadlift/0.jpg</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="response-schema" id="Schema{{t:images.count}}">
-      <h6 class="response-samples" data-translate="response.samples">{{t:response.samples}}</h6>
-
-      <p class="d-inline-flex gap-1">
-        <button class="btn btn-success toggleButton" type="button" data-bs-toggle="collapse" data-bs-target="#Schema{{t:images.count}}200" aria-expanded="false" aria-controls="Schema{{t:images.count}}200">
-          <i class="bi bi-chevron-right"></i>
-          <strong>200 Success</strong>
-        </button>
-        <button class="btn btn-danger toggleButton" type="button" data-bs-toggle="collapse" data-bs-target="#Schema{{t:images.count}}404" aria-expanded="false" aria-controls="Schema{{t:images.count}}404">
-          <i class="bi bi-chevron-right"></i>
-          <strong>404 Not Found</strong>
-        </button>
-      </p>
-
-      <div class="collapse" id="Schema{{t:images.count}}200" data-bs-parent="#Schema{{t:images.count}}">
-        <div class="card card-body">
-          <p class="disabled" aria-disabled="true">RESPONSE SCHEMA: <strong>image/jpeg</strong></p>
-          <img src="https://libapi.vercel.app/api/exercises/Stiff-Legged_Barbell_Deadlift/0.jpg" alt="Exercise Image Example" class="img-fluid rounded mx-auto d-block">
-        </div>
-      </div>
-
-      <div class="collapse" id="Schema{{t:images.count}}404" data-bs-parent="#Schema{{t:images.count}}">
-        <div class="card card-body">
-          <div class="architecture-container">
-            <p class="disabled" aria-disabled="true">RESPONSE SCHEMA: <strong>application/json</strong></p>
-            <hr style="margin-top: -2vh;">
-            <ul class="architecture-list">
-              <li class="level-1">
-                type: <span class="type-object">object</span>
-                <ul class="architecture-list">
-                  <li class="level-2">
-                    properties:
-                    <ul class="architecture-list">
-                      <li class="level-3">message: <span class="type-string">string</span></li>
-                      <li class="level-3">
-                        availableOptions: <span class="type-array">array</span>
-                        <ul class="architecture-list">
-                          <li class="level-3">items: <span class="type-string">string</span></li>
-                        </ul>
-                      </li>
-                    </ul>
-                  </li>
-                </ul>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <section class="response-exemples btn-group">
-      <ul class="nav nav-tabs" id="ImageTab" role="tablist">
-        <li class="nav-item" role="presentation">
-          <button class="nav-link active button bg-danger border-danger all-400 btn" data-group="Image" data-value="Image-200" id="Image-400-tab" data-bs-toggle="tab" data-bs-target="#Image-400" type="button" role="tab" aria-controls="Image-400" aria-selected="false">
-            <strong>404 Not Found</strong>
-          </button>
-        </li>
-      </ul>
-      <div class="tab-content" id="imageTabContent">
-        <div class="tab-pane fade show active" id="Image-400" role="tabpanel" aria-labelledby="Image-400-tab">
-          <pre><code class="json">{{{example_image_404}}}</code></pre>
-        </div>
-      </div>
+      <section id="item-1-7">
+{{{endpoint_getExercise}}}
+      </section>
+      <section id="item-2">
+{{{endpoint_searchExercises}}}
+      </section>
+      <section id="item-4">
+{{{endpoint_listFilters}}}
+      </section>
+      <section id="item-3">
+{{{endpoint_getExerciseImage}}}
+      </section>
     </section>
-  </div>
-</section>
 
 <section id="item-3-1">
   <div class="mb-5">
-    <h5 data-translate="endpoints.image_structure">{{t:endpoints.image_structure}}</h5>
+    <h3 data-translate="endpoints.image_structure">{{t:endpoints.image_structure}}</h3>
 
     <p class="description" data-translate="endpoints.image_structure_description">
       {{t:endpoints.image_structure_description}}
@@ -975,6 +248,16 @@
   </div>
 </section>
 
+
+    <section class="mt-5">
+      <section id="item-5">
+{{{endpoint_getStats}}}
+      </section>
+      <section id="item-6">
+{{{endpoint_ping}}}
+      </section>
+    </section>
+
     </main>
 
   <footer class="copyright text-center py-4">
@@ -994,6 +277,7 @@
 
     <script src="/page/js/script.js"></script>
     <script src="/page/js/dark-light.js"></script>
+    <script src="/page/js/reference.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
     <script>hljs.highlightAll();</script>
   </body>
