@@ -13,13 +13,15 @@ O build lê os textos, a especificação da API e os modelos de página e gera H
 | Termos de uso e privacidade | `content/<idioma>/terms.md` e `privacy.md` |
 | Número de exercícios e imagens do início | `content/stats.json` |
 | Endpoints, parâmetros e exemplos de resposta | mude a API e rode `npm run update-reference` |
-| Menu do topo, rodapé, menu lateral, `<head>` | `src/partials/` |
+| Menu do topo, busca, rodapé, `<head>` e logo | `src/partials/` |
 | Estrutura de uma página | `src/pages/` |
 | Cores e botões | `src/styles/base.css` |
-| Aparência de uma página | arquivo de mesmo nome em `src/styles/` |
-| Visual e código de cada endpoint | `tools/reference.js` e `src/styles/reference.css` |
+| Aparência do início, da documentação, dos termos e do 404 | `home.css`, `docs.css`, `legal.css` e `not-found.css` em `src/styles/` |
+| Blocos de código | `src/styles/code.css` |
+| Conteúdo de cada endpoint | `tools/reference.js` |
 | Imagens | `public/images/` |
-| Criar uma página ou um idioma | `tools/config.js` |
+| Páginas, endereços e ordem do menu | `tools/config.js` |
+| Ícones | `{{icon:nome}}`, com os nomes do [Bootstrap Icons](https://icons.getbootstrap.com) |
 
 ## Pastas
 
@@ -28,10 +30,10 @@ api-spec/    especificação e respostas copiadas da API (geradas, não editar)
 content/     textos, uma pasta por idioma
 public/      arquivos copiados sem mudança para o site
 src/
-  pages/     home, reference, legal, not-found
+  pages/     home, guide, endpoint, legal, not-found
   partials/  trechos usados em várias páginas
-  styles/    base e layout em todas; o resto só na página de mesmo nome
-  scripts/   site e theme em todas; sidebar e request-tester na referência
+  styles/    base (cores e letras) e layout (topo, busca, rodapé) em todas
+  scripts/   site em todas; home, code e request-tester por página
 tools/       build e verificação
 dist/        site gerado (não vai para o Git)
 ```
@@ -49,3 +51,10 @@ npm run update-reference   # atualiza api-spec/ a partir da API publicada
 
 O build para se faltar uma tradução ou se houver link quebrado. A Vercel roda `npm run build` a cada envio.
 Em `stats.json`, conte os arquivos no repositório `musclelib-api`, sem supor duas imagens por exercício.
+
+## Design
+
+- Cores em OKLCH, todas em `src/styles/base.css`. O azul do logo é a única cor de destaque.
+- Archivo nos textos (larga nos títulos) e Geist Mono no código. As fontes saem do próprio site.
+- O site não carrega nada de fora, só as fotos e respostas da MuscleLib API. O build avisa se isso mudar.
+- Endpoint novo na API: rode `npm run update-reference`, acrescente a página em `tools/config.js` e as traduções em `reference.json`.

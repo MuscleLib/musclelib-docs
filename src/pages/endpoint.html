@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+  <link rel="stylesheet" href="/styles/code.css">
+  <link rel="stylesheet" href="/styles/docs.css">
+</head>
+<body>
+{{> topbar}}
+
+  <div class="docs">
+{{> sidebar}}
+    <main class="endpoint" id="content">
+      <header>
+        <h1>{{{endpoint_title}}}</h1>
+        <p class="endpoint-path"><strong>GET</strong> <code>{{{endpoint_path}}}</code></p>
+        <p class="lead">{{{endpoint_description}}}</p>
+      </header>
+
+      <div class="endpoint-request">{{{endpoint_request}}}{{{endpoint_try}}}
+      </div>
+
+      <div class="endpoint-details">{{{endpoint_parameters}}}
+        <section aria-labelledby="responses-title">
+          <h2 id="responses-title">{{t:reference.responses}}</h2>
+          <ul class="statuses">{{{endpoint_statuses}}}</ul>
+        </section>
+        <nav class="pager" aria-label="{{t:docs.next}}">{{{pager}}}</nav>
+      </div>
+    </main>
+  </div>
+
+{{> footer}}
+  <script type="module" src="/scripts/code.js"></script>
+  <script type="module" src="/scripts/request-tester.js"></script>
+</body>
+</html>

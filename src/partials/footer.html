@@ -1,14 +1,10 @@
-  <footer class="copyright text-center py-4">
-    <p>
-      &copy; <span id="current-year"></span>
-      <span>{{t:copyright}}</span>
-    </p>
-    <div class="mt-3">
-      <a href="/{{lang}}/terms" class="me-3">
-        {{t:terms.of.service}}
-      </a>
-      <a href="/{{lang}}/privacy" class="me-3">
-        {{t:privacy.policy}}
-      </a>
-    </div>
+  <footer class="footer">
+    <p>MuscleLib, <span class="numbers">{{year}}</span></p>
+    <nav>
+      <a href="{{github_url}}">GitHub</a>
+      <a href="{{issues_url}}">{{t:site.issues}}</a>
+      <a href="/{{lang}}/terms">{{t:site.terms}}</a>
+      <a href="/{{lang}}/privacy">{{t:site.privacy}}</a>
+    </nav>
   </footer>
+  <script type="module" src="/scripts/site.js"></script>

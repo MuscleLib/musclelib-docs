@@ -9,6 +9,10 @@
     "update-reference": "node tools/update-reference.js"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@fontsource-variable/geist-mono": "^6.0.1",
+    "bootstrap-icons": "^1.13.2",
+    "highlight.js": "^11.13.0",
     "marked": "^17.0.6"
   }
 }

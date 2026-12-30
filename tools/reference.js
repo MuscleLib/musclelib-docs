@@ -1,7 +1,6 @@
-// Turns api-spec/openapi.json into the HTML of each endpoint: {{{endpoint_<operationId>}}}.
-
-export const escapeHtml = (value) =>
-  String(value).replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
+// Turns api-spec/openapi.json into the parts of each endpoint page.
+import { escapeHtml, highlight } from "./html.js";
+import { icon } from "./templates.js";
 
 const resolve = (openApi, { $ref }) =>
   $ref.split("/").slice(1).reduce((node, key) => node[key], openApi);
@@ -53,13 +52,12 @@ export function sampleRequests(openApi, lang) {
 }
 
 const SNIPPETS = {
-  curl: { label: "cURL", language: "bash", icon: "bi-terminal" },
-  javascript: { label: "JavaScript", language: "javascript", icon: "bi-filetype-js" },
-  python: { label: "Python", language: "python", icon: "bi-filetype-py" },
+  curl: { label: "cURL", language: "bash" },
+  javascript: { label: "JavaScript", language: "javascript" },
+  python: { label: "Python", language: "python" },
 };
 
-// %URL% is replaced here and by request-tester.js when the reader edits the request.
-function snippetTemplate(name, operation) {
+function snippet(name, operation) {
   const type = Object.keys(operation.responses["200"].content)[0];
   const binary = type.startsWith("image/");
   const text = type === "text/plain";
@@ -77,98 +75,105 @@ function snippetTemplate(name, operation) {
 const describeType = ({ type, items }) =>
   [type].flat().filter((name) => name !== "null").join(", ") + (items ? `<${items.type}>` : "");
 
-// Long lists are shortened in the page; the reader gets the full body with the request button.
-function sampleBody(body) {
-  if (typeof body === "string") return body;
-  const shorten = (value) => {
-    if (Array.isArray(value)) {
-      const items = value.slice(0, 4).map(shorten);
-      return value.length > 4 ? [...items, "..."] : items;
-    }
-    if (value && typeof value === "object") {
-      return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, shorten(item)]));
-    }
-    return value;
-  };
-  return JSON.stringify(shorten(body), null, 2);
-}
+// Long lists are shortened in the page; the reader gets the full body by sending the request.
+const shorten = (value) => {
+  if (Array.isArray(value)) {
+    const items = value.slice(0, 4).map(shorten);
+    return value.length > 4 ? [...items, "..."] : items;
+  }
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, shorten(item)]));
+  }
+  return value;
+};
 
-export function renderOperations({ openApi, responses, texts, ui, lang }) {
-  const t = (key) => {
-    if (!ui[key]) throw new Error(`Missing ${lang} text: ${key}`);
-    return ui[key];
-  };
+export const renderBody = (body) =>
+  typeof body === "string" ? escapeHtml(body) : highlight(JSON.stringify(shorten(body), null, 2), "json");
+
+export const copyButton = (ui) =>
+  `<button class="copy" type="button" data-copy data-copied="${ui["reference.copied"]}">${icon("copy")}<span>${ui["reference.copy"]}</span></button>`;
+
+export const renderRequest = (operation, url, ui) => {
+  const id = operation.operationId;
+  const names = Object.keys(SNIPPETS);
+  return `
+    <div class="code" data-tabs>
+      <div class="code-bar">
+        <div role="tablist" aria-label="${ui["reference.languages"]}">${names.map((name, index) =>
+          `<button role="tab" type="button" id="${id}-${name}-tab" aria-controls="${id}-${name}" aria-selected="${!index}"${index ? ' tabindex="-1"' : ""}>${SNIPPETS[name].label}</button>`).join("")}</div>
+        ${copyButton(ui)}
+      </div>${names.map((name, index) =>
+        `<pre role="tabpanel" id="${id}-${name}" aria-labelledby="${id}-${name}-tab" tabindex="0"${index ? " hidden" : ""}><code>${highlight(snippet(name, operation), SNIPPETS[name].language).replace("%URL%", `<span data-url>${escapeHtml(url)}</span>`)}</code></pre>`).join("")}
+    </div>`;
+};
+
+export function renderOperation({ openApi, operation, responses, texts, ui, lang }) {
+  const id = operation.operationId;
   const text = (group, key) => {
     const value = texts[group]?.[key];
     if (!value) throw new Error(`Missing ${lang} reference text: ${group}.${key}`);
-    return escapeHtml(value);
+    // Addresses and field names inside the sentences read as code.
+    return escapeHtml(value).replace(/(\/api\/[\w/]+|Accept-Language|X-Total-Count|availableOptions|\b_id\b)/g, "<code>$1</code>");
   };
   const server = openApi.servers[0].url;
+  const values = exampleValues(operation, lang);
+  const url = server + buildUrl(operation, values);
+  const samples = responses[lang]?.[id] || {};
 
-  return Object.fromEntries(
-    getOperations(openApi).map((operation) => {
-      const id = operation.operationId;
-      const values = exampleValues(operation, lang);
-      const url = server + buildUrl(operation, values);
-
-      const parameters = operation.parameters.map((parameter) => {
-        const { name, schema, required } = parameter;
-        const notes = [
-          text("parameters", name),
-          schema.enum && schema.enum.length < 5 ? schema.enum.map((value) => `<code>${escapeHtml(value)}</code>`).join(", ") + "." : "",
-          schema.default !== undefined ? `${t("reference.default")}: <code>${escapeHtml(schema.default)}</code>.` : "",
-          schema.maximum ? `${t("reference.maximum")}: <code>${schema.maximum}</code>.` : "",
-        ].filter(Boolean);
-        return `
-          <div class="reference-parameter">
-            <dt><code>${name}</code> <span>${escapeHtml(describeType(schema))}</span>${required ? ` <strong>${t("reference.required")}</strong>` : ""}</dt>
+  const parameters = operation.parameters.map(({ name, schema, required }) => {
+    const notes = [
+      text("parameters", name),
+      schema.enum && schema.enum.length < 5 ? `${schema.enum.map((value) => `<code>${escapeHtml(value)}</code>`).join(", ")}.` : "",
+      schema.default !== undefined ? `${ui["reference.default"]}: <code>${escapeHtml(schema.default)}</code>.` : "",
+      schema.maximum ? `${ui["reference.maximum"]}: <code>${schema.maximum}</code>.` : "",
+    ].filter(Boolean);
+    return `
+          <div id="${name}">
+            <dt><code>${name}</code> <span>${escapeHtml(describeType(schema))}</span>${required ? ` <strong>${ui["reference.required"]}</strong>` : ""}</dt>
             <dd>${notes.join(" ")}</dd>
           </div>`;
-      }).join("");
+  }).join("");
 
-      const field = ({ name, in: location, schema, required }) => {
-        const attributes = `id="${id}-${name}" name="${name}" data-in="${location}"${required ? " required" : ""}`;
-        const value = values[name] ?? "";
-        const isFilter = name in openApi.components.schemas.Filters.properties;
-        const control = schema.enum || isFilter
-          ? `<select class="form-select" ${attributes}${isFilter ? " data-filter" : ""}>${required ? "" : `<option value="">${t("reference.any")}</option>`}${(schema.enum || []).map((option) => `<option${String(option) === String(value) ? " selected" : ""}>${escapeHtml(option)}</option>`).join("")}</select>`
-          : `<input class="form-control" ${attributes} value="${escapeHtml(value)}"${schema.type === "integer" ? ` type="number" min="${schema.minimum}"${schema.maximum ? ` max="${schema.maximum}"` : ""}` : ' type="text" autocapitalize="off" autocorrect="off" spellcheck="false"'}>`;
-        return `<div><label for="${id}-${name}">${name}</label>${control}</div>`;
-      };
+  const field = ({ name, in: location, schema, required }) => {
+    const attributes = `id="field-${name}" name="${name}" data-in="${location}"${required ? " required" : ""}`;
+    const value = values[name] ?? "";
+    const isFilter = name in openApi.components.schemas.Filters.properties;
+    const control = schema.enum || isFilter
+      ? `<select ${attributes}${isFilter ? " data-filter" : ""}>${required ? "" : `<option value="">${ui["reference.any"]}</option>`}${(schema.enum || []).map((option) => `<option${String(option) === String(value) ? " selected" : ""}>${escapeHtml(option)}</option>`).join("")}</select>`
+      : `<input ${attributes} value="${escapeHtml(value)}"${schema.type === "integer" ? ` type="number" inputmode="numeric" min="${schema.minimum}"${schema.maximum ? ` max="${schema.maximum}"` : ""}` : ' type="text" autocapitalize="off" autocorrect="off" spellcheck="false"'}>`;
+    return `<div><label for="field-${name}">${name}</label>${control}</div>`;
+  };
 
-      const tabs = Object.entries(SNIPPETS).map(([name, { label, icon }], index) =>
-        `<li class="nav-item" role="presentation"><button class="nav-link${index ? "" : " active"}" id="${id}-${name}-tab" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#${id}-${name}" aria-controls="${id}-${name}" aria-selected="${!index}"><i class="bi ${icon}" aria-hidden="true"></i> ${label}</button></li>`).join("");
-      const panes = Object.entries(SNIPPETS).map(([name, { language }], index) => {
-        const template = snippetTemplate(name, operation);
-        return `<div class="tab-pane${index ? "" : " show active"}" id="${id}-${name}" role="tabpanel" aria-labelledby="${id}-${name}-tab" tabindex="0"><pre><button class="copy-button" type="button" aria-label="${t("reference.copy")}"><i class="fa-solid fa-copy" aria-hidden="true"></i></button><code class="language-${language}" data-snippet="${escapeHtml(template)}">${escapeHtml(template.replace("%URL%", url))}</code></pre></div>`;
-      }).join("");
+  const statuses = Object.entries(operation.responses).map(([status, response]) => {
+    const label = `<span class="status" data-kind="${status[0]}">${status}</span> <span>${text("responses", response.description)}</span>`;
+    return status === "200" || samples[status] === undefined
+      ? `<li><div>${label}</div></li>`
+      : `<li><details><summary>${label}${icon("chevron-down")}</summary><pre class="code" tabindex="0"><code>${renderBody(samples[status])}</code></pre></details></li>`;
+  }).join("");
 
-      const statuses = Object.entries(operation.responses).map(([status, response]) => {
-        const sample = responses[lang]?.[id]?.[status];
-        const description = text("responses", response.description);
-        const badge = `<span class="reference-status status-${status[0]}">${status}</span> <span>${description}</span>`;
-        return sample === undefined
-          ? `<div class="reference-response">${badge}</div>`
-          : `<details class="reference-response"${status === "200" ? " open" : ""}><summary>${badge}<i class="bi bi-chevron-right" aria-hidden="true"></i></summary><pre><code class="language-${typeof sample === "string" ? "plaintext" : "json"}">${escapeHtml(sampleBody(sample))}</code></pre></details>`;
-      }).join("");
+  const sample = id === "getExerciseImage"
+    ? `<img src="${url}" alt="" width="850" height="567">`
+    : `<pre tabindex="0"><code>${renderBody(samples["200"])}</code></pre>`;
 
-      return [`endpoint_${id}`, `
-        <article class="reference" data-operation="${id}">
-          <h3>${text("summaries", id)}</h3>
-          <p class="description">${text("descriptions", id)}</p>
-          <p class="reference-path"><strong>GET</strong> <code>${escapeHtml(operation.path)}</code></p>
-          ${parameters ? `<h4>${t("reference.parameters")}</h4><dl class="reference-parameters">${parameters}</dl>` : ""}
-          <h4>${t("reference.request")}</h4>
-          <ul class="nav reference-tabs" role="tablist">${tabs}</ul>
-          <div class="tab-content">${panes}</div>
-          <form class="reference-try" data-server="${server}" data-path="${escapeHtml(operation.path)}" novalidate>
-            ${parameters ? `<details><summary><i class="bi bi-sliders" aria-hidden="true"></i> ${t("reference.edit")}<i class="bi bi-chevron-right" aria-hidden="true"></i></summary><div class="reference-fields">${operation.parameters.map(field).join("")}</div></details>` : ""}
-            <button class="btn btn-primary" type="submit"><i class="bi bi-play-fill" aria-hidden="true"></i> ${t("reference.try")}</button>
-            <div class="reference-result" role="status" data-loading="${t("reference.loading")}" data-failed="${t("reference.failed")}" data-missing="${t("reference.missing")}" hidden></div>
+  return {
+    endpoint_title: text("summaries", id),
+    endpoint_description: text("descriptions", id),
+    endpoint_path: escapeHtml(operation.path).replace(/\{\w+\}/g, "<em>$&</em>"),
+    endpoint_parameters: parameters && `
+        <section aria-labelledby="parameters-title">
+          <h2 id="parameters-title">${ui["reference.parameters"]}</h2>
+          <dl class="parameters">${parameters}</dl>
+        </section>`,
+    endpoint_statuses: statuses,
+    endpoint_request: renderRequest(operation, url, ui),
+    endpoint_try: `
+          <form class="try" data-server="${server}" data-path="${escapeHtml(operation.path)}" novalidate>
+            ${parameters ? `<details><summary>${icon("sliders")}<span>${ui["reference.edit"]}</span>${icon("chevron-down")}</summary><div class="try-fields">${operation.parameters.map(field).join("")}</div></details>` : ""}
+            <button class="button" type="submit">${icon("play-fill")}<span>${ui["reference.try"]}</span></button>
           </form>
-          <h4>${t("response.samples")}</h4>
-          ${statuses}
-        </article>`];
-    }),
-  );
+          <section class="code response" data-response data-live="${ui["reference.live"]}" data-loading="${ui["reference.loading"]}" data-failed="${ui["reference.failed"]}" data-missing="${ui["reference.missing"]}" aria-live="polite">
+            <div class="code-bar"><h2>${ui["reference.sample"]}</h2><p><span class="status" data-kind="2">200</span></p></div>
+            <div class="response-body">${sample}</div>
+          </section>`,
+  };
 }

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+  <link rel="stylesheet" href="/styles/code.css">
+  <link rel="stylesheet" href="/styles/docs.css">
+  <script>
+    // Links to the sections of the old single page.
+    const oldAnchors = {{{old_anchors}}};
+    if (oldAnchors[location.hash.slice(1)]) location.replace(oldAnchors[location.hash.slice(1)]);
+  </script>
+</head>
+<body>
+{{> topbar}}
+
+  <div class="docs">
+{{> sidebar}}
+    <main class="guide" id="content">
+      <h1>{{t:docs.title}}</h1>
+      <p class="lead">{{t:docs.lead}}</p>
+
+      <h2>{{t:docs.base_url}}</h2>
+      <div class="code code-line"><pre tabindex="0"><code>{{server}}/api</code></pre>{{{copy_button}}}</div>
+
+      <h2>{{t:docs.first_request}}</h2>
+      {{{guide_request}}}
+
+      <section id="language"><h2>{{t:docs.language}}</h2><p>{{t:docs.language_text}}</p></section>
+      <section id="pagination"><h2>{{t:docs.pagination}}</h2><p>{{t:docs.pagination_text}}</p></section>
+      <section id="fields"><h2>{{t:docs.fields}}</h2><p>{{t:docs.fields_text}}</p></section>
+      <section id="filters"><h2>{{t:docs.filters}}</h2><p>{{t:docs.filters_text}}</p><p><a href="/{{lang}}/docs/list-filters">{{t:docs.filters_link}}</a></p></section>
+      <section id="images">
+        <h2>{{t:docs.images}}</h2>
+        <p>{{t:docs.images_text}}</p>
+        <div class="photos">
+          <figure><img src="{{server}}/api/exercises/3_4_Sit-Up/0.jpg" alt="3/4 Sit-Up, {{t:home.start_photo}}" width="850" height="567" loading="lazy"><figcaption><code>/3_4_Sit-Up/0.jpg</code></figcaption></figure>
+          <figure><img src="{{server}}/api/exercises/3_4_Sit-Up/1.jpg" alt="3/4 Sit-Up, {{t:home.end_photo}}" width="850" height="567" loading="lazy"><figcaption><code>/3_4_Sit-Up/1.jpg</code></figcaption></figure>
+        </div>
+      </section>
+      <section id="errors"><h2>{{t:docs.errors}}</h2><p>{{t:docs.errors_text}}</p><pre class="code" tabindex="0"><code>{{{error_sample}}}</code></pre></section>
+
+      <h2>{{t:docs.endpoints}}</h2>
+      <ul class="endpoint-list">{{{endpoint_list}}}
+      </ul>
+
+      <h2>{{t:docs.openapi}}</h2>
+      <p>{{t:docs.openapi_text}} <a href="{{server}}/openapi.json">openapi.json</a></p>
+    </main>
+  </div>
+
+{{> footer}}
+  <script type="module" src="/scripts/code.js"></script>
+</body>
+</html>

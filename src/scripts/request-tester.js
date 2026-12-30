@@ -1,147 +1,117 @@
-// API reference: copy buttons and the form that sends real requests.
-document.addEventListener("DOMContentLoaded", () => {
-  // Copy code buttons
-  document.querySelectorAll(".copy-button").forEach((button) => {
-    button.addEventListener("click", () => {
-      const code = button.nextElementSibling;
-      if (!code) return;
+// Endpoint pages: the form that sends real requests.
+import { colorJson } from "./code.js";
 
-      navigator.clipboard.writeText(code.textContent).then(() => {
-        button.innerHTML = '<i class="fa-solid fa-check"></i>';
-        setTimeout(() => {
-          button.innerHTML = '<i class="fa-solid fa-copy"></i>';
-        }, 1000);
-      });
-    });
-  });
+const form = document.querySelector(".try");
+const button = form.querySelector('[type="submit"]');
+const panel = document.querySelector("[data-response]");
+const title = panel.querySelector("h2");
+const info = panel.querySelector(".code-bar p");
+const body = panel.querySelector(".response-body");
+const fields = [...form.querySelectorAll("[name]")];
+const filterSelects = [...form.querySelectorAll("[data-filter]")];
+const filterValues = new Map();
+let filterLanguage;
 
-  const filterRequests = new Map();
+function buildUrl() {
+  const valueOf = (field) => encodeURIComponent(field.value.trim());
+  const pathname = fields
+    .filter((field) => field.dataset.in === "path")
+    .reduce((path, field) => path.replace(`{${field.name}}`, valueOf(field)), form.dataset.path);
+  const query = fields
+    .filter((field) => field.dataset.in === "query" && field.value.trim())
+    .map((field) => `${field.name}=${valueOf(field).replace(/%2C/g, ",")}`);
+  return form.dataset.server + pathname + (query.length ? `?${query.join("&")}` : "");
+}
 
-  const highlight = (code) => {
-    if (!window.hljs) return;
-    delete code.dataset.highlighted;
-    window.hljs.highlightElement(code);
-  };
+const updateSnippets = () => {
+  const url = buildUrl();
+  document.querySelectorAll("[data-url]").forEach((element) => { element.textContent = url; });
+};
 
-  const buildUrl = (form) => {
-    const fields = [...form.querySelectorAll("[name]")];
-    const valueOf = (field) => encodeURIComponent(field.value.trim());
-    let pathname = form.dataset.path;
-    fields
-      .filter((field) => field.dataset.in === "path")
-      .forEach((field) => { pathname = pathname.replace(`{${field.name}}`, valueOf(field)); });
-    const query = fields
-      .filter((field) => field.dataset.in === "query" && field.value.trim())
-      .map((field) => `${field.name}=${valueOf(field).replace(/%2C/g, ",")}`);
-    return form.dataset.server + pathname + (query.length ? `?${query.join("&")}` : "");
-  };
-
-  // Filter values change with the language, so they come from the API when needed.
-  const loadFilters = async (form) => {
-    const selects = [...form.querySelectorAll("[data-filter]")];
-    if (!selects.length) return;
-    const lang = form.elements.lang.value || "en";
-    if (form.dataset.filterLanguage === lang) return;
-    form.dataset.filterLanguage = lang;
-
-    const url = `${form.dataset.server}/api/exercises/filters?lang=${lang}`;
-    if (!filterRequests.has(url)) {
-      filterRequests.set(url, fetch(url).then((response) => {
-        if (!response.ok) throw new Error(String(response.status));
-        return response.json();
-      }));
+// Filter values change with the language, so they come from the API when needed.
+async function loadFilters() {
+  const lang = form.elements.lang?.value || "en";
+  if (!filterSelects.length || filterLanguage === lang) return;
+  filterLanguage = lang;
+  try {
+    if (!filterValues.has(lang)) {
+      const response = await fetch(`${form.dataset.server}/api/exercises/filters?lang=${lang}`);
+      if (!response.ok) throw new Error(String(response.status));
+      filterValues.set(lang, await response.json());
     }
-    try {
-      const filters = await filterRequests.get(url);
-      if (form.dataset.filterLanguage !== lang) return;
-      selects.forEach((select) => {
-        select.length = 1;
-        filters[select.name].forEach((value) => select.add(new Option(value, value)));
-      });
-      updateSnippets(form);
-    } catch {
-      filterRequests.delete(url);
-      delete form.dataset.filterLanguage;
-    }
-  };
-
-  const updateSnippets = (form) => {
-    const url = buildUrl(form);
-    form.closest(".reference").querySelectorAll("[data-snippet]").forEach((code) => {
-      code.textContent = code.dataset.snippet.replace("%URL%", () => url);
-      highlight(code);
+    if (filterLanguage !== lang) return;
+    filterSelects.forEach((select) => {
+      select.length = 1;
+      filterValues.get(lang)[select.name].forEach((value) => select.add(new Option(value, value)));
     });
-  };
+    updateSnippets();
+  } catch {
+    filterLanguage = undefined;
+  }
+}
 
-  const showMessage = (result, message) => {
-    result.hidden = false;
-    result.textContent = message;
-  };
+const showMessage = (text) => {
+  info.replaceChildren();
+  body.replaceChildren(Object.assign(document.createElement("p"), { textContent: text }));
+};
 
-  const showResponse = async (result, url) => {
-    const startedAt = performance.now();
-    const response = await fetch(url);
-    const type = response.headers.get("content-type") || "";
-    const body = type.startsWith("image/") ? await response.blob() : await response.text();
-    const elapsed = Math.round(performance.now() - startedAt);
+async function send(url) {
+  const startedAt = performance.now();
+  const response = await fetch(url);
+  const type = response.headers.get("content-type") || "";
+  const data = type.startsWith("image/") ? await response.blob() : type.includes("json") ? await response.json() : await response.text();
+  const elapsed = Math.round(performance.now() - startedAt);
 
-    const summary = document.createElement("p");
-    const status = document.createElement("span");
-    status.className = `reference-status status-${String(response.status)[0]}`;
-    status.textContent = response.status;
-    summary.append(status, ` ${elapsed} ms`);
+  const status = Object.assign(document.createElement("span"), { className: "status", textContent: response.status });
+  status.dataset.kind = String(response.status)[0];
+  info.replaceChildren(status, `${elapsed} ms`);
 
-    let content;
-    if (body instanceof Blob) {
-      content = document.createElement("img");
-      content.src = URL.createObjectURL(body);
-      content.alt = "";
-      content.onload = () => URL.revokeObjectURL(content.src);
-    } else {
-      const code = document.createElement("code");
-      const isJson = type.includes("json");
-      code.className = isJson ? "language-json" : "language-plaintext";
-      code.textContent = isJson ? JSON.stringify(JSON.parse(body), null, 2) : body;
-      highlight(code);
-      content = document.createElement("pre");
-      content.append(code);
-    }
-    result.replaceChildren(summary, content);
-  };
+  if (data instanceof Blob) {
+    const image = new Image(850, 567);
+    image.alt = "";
+    image.src = URL.createObjectURL(data);
+    image.onload = () => URL.revokeObjectURL(image.src);
+    body.replaceChildren(image);
+    return;
+  }
+  const code = document.createElement("code");
+  code.append(typeof data === "string" ? data : colorJson(data));
+  const pre = document.createElement("pre");
+  pre.tabIndex = 0;
+  pre.append(code);
+  body.replaceChildren(pre);
+  body.scrollTop = 0;
+}
 
-  document.querySelectorAll(".reference-try").forEach((form) => {
-    const result = form.querySelector(".reference-result");
-    const button = form.querySelector('[type="submit"]');
+form.querySelector("details")?.addEventListener("toggle", loadFilters);
 
-    form.querySelector("details")?.addEventListener("toggle", () => loadFilters(form));
-    form.addEventListener("input", (event) => {
-      if (event.target.name === "lang") {
-        // Values in the previous language would be rejected.
-        form.querySelectorAll("[data-filter]").forEach((select) => { select.length = 1; });
-        loadFilters(form);
-      }
-      updateSnippets(form);
-    });
+form.addEventListener("input", (event) => {
+  if (event.target.name === "lang") {
+    // Values in the previous language would be rejected.
+    filterSelects.forEach((select) => { select.length = 1; });
+    loadFilters();
+  }
+  updateSnippets();
+});
 
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const missing = [...form.querySelectorAll("[required]")].find((field) => !field.value.trim());
-      if (missing) {
-        form.querySelector("details").open = true;
-        showMessage(result, result.dataset.missing);
-        missing.focus();
-        return;
-      }
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const missing = fields.find((field) => field.required && !field.value.trim());
+  title.textContent = panel.dataset.live;
+  if (missing) {
+    form.querySelector("details").open = true;
+    showMessage(panel.dataset.missing + missing.name);
+    missing.focus();
+    return;
+  }
 
-      button.disabled = true;
-      showMessage(result, result.dataset.loading);
-      try {
-        await showResponse(result, buildUrl(form));
-      } catch {
-        showMessage(result, result.dataset.failed);
-      } finally {
-        button.disabled = false;
-      }
-    });
-  });
+  button.disabled = true;
+  showMessage(panel.dataset.loading);
+  try {
+    await send(buildUrl());
+  } catch {
+    showMessage(panel.dataset.failed);
+  } finally {
+    button.disabled = false;
+  }
 });

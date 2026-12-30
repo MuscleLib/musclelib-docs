@@ -1,123 +1,151 @@
-/* Colors, spacing tokens and plain elements. Loaded by every page. */
-:root {
-  --primary-color: #0f766e;
-  --docs-accent-hover: #115e59;
-  --hover-bg: #edf4f5;
-  --active-bg: #dcebec;
-  --dark-bg: #1a1a1a;
-  --dark-border: #2c2c2c;
-  --light-bg: #f7f9fc;
+/* Fonts, colors and plain elements. Loaded by every page. */
+@font-face {
+  font-family: Archivo;
+  src: url("/fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
 
-  --docs-surface: #ffffff;
-  --docs-surface-2: #f1f4f7;
-  --docs-surface-hover: #e6edf2;
-  --docs-border: #cbd5e1;
-  --docs-text: #1f2937;
-  --docs-muted: #4b5563;
-  --docs-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-  --docs-code-bg: #e9eef3;
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/geist-mono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Same width as Archivo, so the text does not move when the font arrives. */
+@font-face {
+  font-family: "Archivo fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
+  size-adjust: 99%;
+}
+
+@font-face {
+  font-family: "Archivo wide fallback";
+  src: local("Arial Bold"), local("Arial"), local("Liberation Sans Bold"), local("Roboto Bold");
+  font-weight: 800;
+  size-adjust: 122%;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* The blue of the logo. Every other color leans towards it. */
+  --brand: oklch(0.757 0.152 231);
+  --on-brand: oklch(0.22 0.05 255);
+
+  --background: light-dark(oklch(0.99 0.004 235), oklch(0.2 0.03 253));
+  --sunken: light-dark(oklch(0.96 0.011 235), oklch(0.165 0.027 253));
+  --raised: light-dark(oklch(1 0 0), oklch(0.25 0.034 253));
+  --line: light-dark(oklch(0.88 0.018 235), oklch(0.34 0.036 253));
+  --control: light-dark(oklch(0.62 0.035 245), oklch(0.56 0.04 250));
+  --text: light-dark(oklch(0.25 0.045 255), oklch(0.95 0.01 235));
+  --muted: light-dark(oklch(0.47 0.035 252), oklch(0.76 0.025 240));
+  --link: light-dark(oklch(0.49 0.13 247), oklch(0.81 0.12 229));
+  --hero: light-dark(var(--brand), oklch(0.33 0.085 247));
+  --hero-text: light-dark(var(--on-brand), oklch(0.97 0.01 235));
+  --code-key: light-dark(oklch(0.47 0.13 250), oklch(0.82 0.1 229));
+  --code-string: light-dark(oklch(0.45 0.09 175), oklch(0.85 0.09 175));
+  --code-other: light-dark(oklch(0.48 0.14 320), oklch(0.82 0.1 320));
+  --ok: light-dark(oklch(0.47 0.1 160), oklch(0.8 0.12 160));
+  --error: light-dark(oklch(0.5 0.17 27), oklch(0.78 0.12 27));
+  --shadow: 0 1rem 2.5rem oklch(0.2 0.05 255 / 0.22);
+
+  --sans: Archivo, "Archivo fallback", sans-serif;
+  --wide: Archivo, "Archivo wide fallback", sans-serif;
+  --mono: "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --topbar: calc(3.75rem + env(safe-area-inset-top));
+  --side: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right), 50vw - 44rem);
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+*, ::before, ::after { box-sizing: border-box; }
+
+html {
+  scroll-padding-top: calc(var(--topbar) + 1.5rem);
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  padding-top: 72px; /* fixed topbar spacing */
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 1.0625rem/1.6 var(--sans);
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
 }
 
-body.light-theme {
-  color-scheme: light;
-  line-height: 1.6;
-  background-color: #f3f6f8;
-  color: var(--docs-text);
+[hidden] { display: none !important; }
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--wide);
+  font-weight: 800;
+  font-stretch: 118%;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
-body.dark-theme {
-  color-scheme: dark;
-  line-height: 1.6;
-  background-color: var(--dark-bg);
-  color: var(--light-bg);
+h1 { font-size: clamp(2rem, 1.55rem + 1.9vw, 3rem); letter-spacing: -0.03em; line-height: 1.04; }
+h2 { font-size: 1.4rem; }
 
-  --docs-surface: rgba(0, 0, 0, 0.18);
-  --docs-surface-2: rgba(255, 255, 255, 0.06);
-  --docs-surface-hover: rgba(255, 255, 255, 0.10);
-  --docs-border: rgba(255, 255, 255, 0.12);
-  --docs-text: var(--light-bg);
-  --docs-muted: rgba(255, 255, 255, 0.72);
-  --docs-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-  --docs-code-bg: rgba(0, 0, 0, 0.35);
-  --primary-color: #38bdf8;
-  --docs-accent-hover: #0e7490;
-  --hover-bg: #242835;
-  --active-bg: #043aec;
+p, li, dd { max-width: 66ch; text-wrap: pretty; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+figure, dl, dd { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+strong { font-weight: 650; }
+
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+
+/* The mono has a taller x-height than Archivo; this makes both look the same size. */
+code, pre, kbd { font-family: var(--mono); font-size: 0.9em; font-variant-ligatures: none; }
+:not(pre) > code { overflow-wrap: anywhere; }
+
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+
+.icon { width: 1.1em; height: 1.1em; flex: none; }
+.numbers { font-variant-numeric: tabular-nums; }
+
+.logo { display: block; height: 1.2rem; width: auto; color: var(--text); }
+.logo-lib { fill: var(--brand); }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.15rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 650;
+  text-decoration: none;
+  transition: scale 0.15s var(--ease);
 }
 
-.bi {
-  transition: transform 0.3s ease-in-out;
-}
+.button:hover { background: color-mix(in oklch, var(--brand), white 18%); }
+.button:active { scale: 0.97; }
+.button:disabled { opacity: 0.6; cursor: progress; }
+/* A triangle looks centered a little to the right of the middle. */
+.button .icon { margin-inline-start: -0.2rem; }
 
-.nav-link {
-  transition: color 0.3s ease;
-}
-
-h1, h2, h3, h4, h5 {
-  font-weight: bold;
-  color: #2d3436; /* Dark gray for headings */
-}
-
-ul {
-  padding-left: 1.5rem;
-}
-
-.btn {
-  font-size: 1rem;
-  padding: 0.5rem 1rem;
-  border-radius: 0.375rem;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.btn-primary {
-  background-color: var(--primary-color);
-  border: none;
-  color: #ffffff;
-}
-
-.btn-primary:hover {
-  background-color: var(--docs-accent-hover);
-}
-
-body.light-theme .btn-outline-info {
-  color: var(--primary-color);
-  border-color: var(--primary-color);
-}
-
-body.light-theme .btn-outline-info:hover,
-body.light-theme .btn-outline-info:focus-visible,
-body.light-theme .btn-outline-info:active {
-  color: #ffffff;
-  background-color: var(--docs-accent-hover);
-  border-color: var(--docs-accent-hover);
-}
-
-@media (max-width: 768px) {
-  h1 {
-      font-size: 25px;
-      margin-top: 25px;
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0s !important;
   }
-}
-
-@media (max-width: 768px) {
-  .nav-link {
-      margin-right: 0;
-      margin-bottom: 0.5rem;
-  }
-}
-
-body.dark-theme h1,
-body.dark-theme h2,
-body.dark-theme h3,
-body.dark-theme h4,
-body.dark-theme h5 {
-  color: #0984e3;
-}
-
-body.dark-theme .btn-primary {
-  color: var(--dark-bg);
 }

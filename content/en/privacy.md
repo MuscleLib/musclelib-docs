@@ -6,11 +6,10 @@ This policy describes the current privacy behavior of the MuscleLib documentatio
 
 ## 2. Browser Storage
 
-The website uses browser `localStorage` for two interface preferences:
+The website uses browser `localStorage` for one interface preference:
 - `theme`: the selected appearance (`light`, `dark`, or `auto`).
-- `activeLink`: the identifier of the active documentation section, used to restore the section on return.
 
-These values remain in your browser, are not cookies, and are not sent with HTTP requests. You can clear them in your browser settings.
+This value remains in your browser, is not a cookie, and is not sent with HTTP requests. You can clear it in your browser settings.
 
 ## 3. Cookies
 
@@ -18,7 +17,7 @@ The first-party scripts reviewed for this policy do not create or read cookies. 
 
 ## 4. External Services
 
-The site loads resources from jsDelivr, cdnjs, Google Fonts, and Vercel Blob, is hosted by Vercel, and may display example images served by the MuscleLib API. When a browser requests these resources, providers may receive technical connection information such as IP address, browser/device details, and the requested resource URL. Each provider handles this information under its own privacy policy and terms. The website code does not establish what providers retain or for how long.
+The site is hosted by Vercel. Fonts, icons and scripts come from the site itself. Exercise photos, the search on the home page and the request tester use the MuscleLib API, also hosted by Vercel. When a browser requests these resources, the provider may receive technical connection information such as IP address, browser/device details, and the requested resource URL. Each provider handles this information under its own privacy policy and terms. The website code does not establish what providers retain or for how long.
 
 ## 5. Changes
 
