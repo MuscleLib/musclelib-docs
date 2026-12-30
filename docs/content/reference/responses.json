@@ -1,0 +1,719 @@
+{
+  "en": {
+    "listExercises": {
+      "200": [
+        {
+          "_id": "677471831533c77a3a55b2e0",
+          "name": "3/4 Sit-Up",
+          "primaryMuscles": [
+            "abdominals"
+          ]
+        },
+        {
+          "_id": "677471831533c77a3a55b2e1",
+          "name": "90/90 Hamstring",
+          "primaryMuscles": [
+            "hamstrings"
+          ]
+        }
+      ],
+      "400": {
+        "message": "The 'limit' parameter must not exceed 100."
+      }
+    },
+    "getExercise": {
+      "200": {
+        "_id": "677471841533c77a3a55b31f",
+        "name": "Barbell Squat",
+        "force": "push",
+        "level": "beginner",
+        "mechanic": "compound",
+        "equipment": "barbell",
+        "primaryMuscles": [
+          "quadriceps"
+        ],
+        "secondaryMuscles": [
+          "calves",
+          "glutes",
+          "hamstrings",
+          "lower back"
+        ],
+        "instructions": [
+          "This exercise is best performed inside a squat rack for safety purposes. To begin, first set the bar on a rack to just below shoulder level. Once the correct height is chosen and the bar is loaded, step under the bar and place the back of your shoulders (slightly below the neck) across it.",
+          "Hold on to the bar using both arms at each side and lift it off the rack by first pushing with your legs and at the same time straightening your torso.",
+          "Step away from the rack and position your legs using a shoulder width medium stance with the toes slightly pointed out. Keep your head up at all times and also maintain a straight back. This will be your starting position. (Note: For the purposes of this discussion we will use the medium stance described above which targets overall development; however you can choose any of the three stances discussed in the foot stances section).",
+          "Begin to slowly lower the bar by bending the knees and hips as you maintain a straight posture with the head up. Continue down until the angle between the upper leg and the calves becomes slightly less than 90-degrees. Inhale as you perform this portion of the movement. Tip: If you performed the exercise correctly, the front of the knees should make an imaginary straight line with the toes that is perpendicular to the front. If your knees are past that imaginary line (if they are past your toes) then you are placing undue stress on the knee and the exercise has been performed incorrectly.",
+          "Begin to raise the bar as you exhale by pushing the floor with the heel of your foot as you straighten the legs again and go back to the starting position.",
+          "Repeat for the recommended amount of repetitions."
+        ],
+        "category": "strength",
+        "images": [
+          "Barbell_Squat/0.jpg",
+          "Barbell_Squat/1.jpg"
+        ],
+        "id": "Barbell_Squat"
+      },
+      "404": {
+        "message": "Exercise not found.",
+        "availableOptions": [
+          "Barbell_Squat"
+        ]
+      }
+    },
+    "searchExercises": {
+      "200": {
+        "total": 102,
+        "page": 0,
+        "limit": 2,
+        "exercises": [
+          {
+            "_id": "6776d1c54fc2e3ab8767b2d5",
+            "name": "Squat Jerk",
+            "force": "push",
+            "level": "expert",
+            "mechanic": "compound",
+            "equipment": "barbell",
+            "primaryMuscles": [
+              "quadriceps"
+            ],
+            "secondaryMuscles": [
+              "calves",
+              "glutes",
+              "hamstrings",
+              "shoulders",
+              "triceps"
+            ],
+            "instructions": [
+              "Standing with the weight racked on the front of the shoulders, begin with the dip. With your feet directly under your hips, flex the knees without moving the hips backward. Go down only slightly, and reverse direction as powerfully as possible. Drive through the heels create as much speed and force as possible, and be sure to move your head out of the way as the bar leaves the shoulders.",
+              "At this moment as the feet leave the floor, the feet must be placed into the receiving position as quickly as possible. In the brief moment the feet are not actively driving against the platform, the athlete's effort to push the bar up will drive them down. The feet should move forcefully to just outside the hips, turned out as necessary. Receive the bar with your body in a full squat and the arms fully extended overhead.",
+              "Keeping the bar aligned over the front of the heels, your head and chest up, drive throught heels of the feet to move to a standing position. Carefully return the weight to floor."
+            ],
+            "category": "strength",
+            "images": [
+              "Squat_Jerk/0.jpg",
+              "Squat_Jerk/1.jpg"
+            ],
+            "id": "Squat_Jerk"
+          },
+          {
+            "_id": "6776d1c54fc2e3ab8767b2d6",
+            "name": "Squat with Bands",
+            "force": "push",
+            "level": "intermediate",
+            "mechanic": "compound",
+            "equipment": "barbell",
+            "primaryMuscles": [
+              "quadriceps"
+            ],
+            "secondaryMuscles": [
+              "adductors",
+              "calves",
+              "glutes",
+              "hamstrings",
+              "lower back"
+            ],
+            "instructions": [
+              "Set up the bands on the sleeves, secured to either band pegs, the rack, or dumbbells so that there is appropriate tension.",
+              "Begin by stepping under the bar and placing it across the back of the shoulders. Squeeze your shoulder blades together and rotate your elbows forward, attempting to bend the bar across your shoulders. Remove the bar from the rack, creating a tight arch in your lower back, and step back into position. Place your feet wide for more emphasis on the back, glutes, adductors, and hamstrings. Keep your head facing forward.",
+              "With your back, shoulders, and core tight, push your knees and butt out and you begin your descent. Sit back with your hips as much as possible. Ideally, your shins should be perpendicular to the ground. Lower bar position necessitates a greater torso lean to keep the bar over the heels. Continue until you break parallel, which is defined as the crease of the hip being in line with the top of the knee.",
+              "Keeping the weight on your heels and pushing your feet and knees out, drive upward as you lead the movement with your head. Continue upward, maintaining tightness head to toe, until you have returned to the starting position."
+            ],
+            "category": "powerlifting",
+            "images": [
+              "Squat_with_Bands/0.jpg",
+              "Squat_with_Bands/1.jpg"
+            ],
+            "id": "Squat_with_Bands"
+          }
+        ]
+      },
+      "400": {
+        "message": "The level provided is incorrect or does not exist in the database. Try:",
+        "availableOptions": [
+          "beginner",
+          "expert",
+          "intermediate"
+        ],
+        "avaliableOptions": [
+          "beginner",
+          "expert",
+          "intermediate"
+        ]
+      }
+    },
+    "listFilters": {
+      "200": {
+        "force": [
+          "pull",
+          "push",
+          "static"
+        ],
+        "level": [
+          "beginner",
+          "expert",
+          "intermediate"
+        ],
+        "mechanic": [
+          "compound",
+          "isolation"
+        ],
+        "category": [
+          "cardio",
+          "olympic weightlifting",
+          "plyometrics",
+          "powerlifting",
+          "strength",
+          "stretching",
+          "strongman"
+        ],
+        "equipment": [
+          "bands",
+          "barbell",
+          "body only",
+          "cable",
+          "dumbbell",
+          "e-z curl bar",
+          "exercise ball",
+          "foam roll",
+          "kettlebells",
+          "machine",
+          "medicine ball",
+          "other"
+        ],
+        "primaryMuscles": [
+          "abdominals",
+          "abductors",
+          "adductors",
+          "biceps",
+          "calves",
+          "chest",
+          "forearms",
+          "glutes",
+          "hamstrings",
+          "lats",
+          "lower back",
+          "middle back",
+          "neck",
+          "quadriceps",
+          "shoulders",
+          "traps",
+          "triceps"
+        ],
+        "secondaryMuscles": [
+          "abdominals",
+          "abductors",
+          "adductors",
+          "biceps",
+          "calves",
+          "chest",
+          "forearms",
+          "glutes",
+          "hamstrings",
+          "lats",
+          "lower back",
+          "middle back",
+          "neck",
+          "quadriceps",
+          "shoulders",
+          "traps",
+          "triceps"
+        ]
+      }
+    },
+    "getExerciseImage": {
+      "400": {
+        "message": "The exerciseName provided is incorrect or does not exist in the database. Try:",
+        "availableOptions": [
+          "Barbell_Squat"
+        ]
+      }
+    },
+    "getStats": {
+      "200": {
+        "totalExercises": 873,
+        "totalImages": 1746
+      }
+    },
+    "ping": {
+      "200": "pong"
+    }
+  },
+  "pt": {
+    "listExercises": {
+      "200": [
+        {
+          "_id": "677471831533c77a3a55b2e0",
+          "name": "Abdominal 3/4",
+          "primaryMuscles": [
+            "abdominais"
+          ]
+        },
+        {
+          "_id": "677471831533c77a3a55b2e1",
+          "name": "Alongamento 90/90 dos isquiotibiais",
+          "primaryMuscles": [
+            "isquiotibiais"
+          ]
+        }
+      ],
+      "400": {
+        "message": "O parâmetro 'limit' não pode exceder 100."
+      }
+    },
+    "getExercise": {
+      "200": {
+        "_id": "677471841533c77a3a55b31f",
+        "name": "Agachamento com barra",
+        "force": "empurrar",
+        "level": "principiante",
+        "mechanic": "composto",
+        "equipment": "barra",
+        "primaryMuscles": [
+          "quadríceps"
+        ],
+        "secondaryMuscles": [
+          "panturrilhas",
+          "glúteos",
+          "isquiotibiais",
+          "lombar"
+        ],
+        "instructions": [
+          "Por razões de segurança, este exercício é melhor executado dentro de uma barra de agachamento. Para começar, coloque a barra num suporte ao nível dos ombros. Uma vez escolhida a altura correta e a barra carregada, passe por baixo da barra e coloque a parte de trás dos ombros (ligeiramente abaixo do pescoço) sobre ela.",
+          "Segure a barra com os dois braços de cada lado e levante-a do suporte, começando por empurrar com as pernas e, ao mesmo tempo, endireitando o tronco.",
+          "Afaste-se do suporte e posicione as pernas numa posição média à largura dos ombros, com os dedos dos pés ligeiramente apontados para fora. Mantenha sempre a cabeça erguida e as costas retas. Esta será a sua posição inicial. (Nota: Para efeitos desta discussão, utilizaremos a postura média descrita acima, que visa o desenvolvimento geral; no entanto, pode escolher qualquer uma das três posturas abordadas na seção posturas dos pés).",
+          "Comece a baixar lentamente a barra, dobrando os joelhos e os quadris enquanto mantém uma postura ereta com a cabeça levantada. Continue a descer até que o ângulo entre a parte superior da perna e as panturrilhas seja ligeiramente inferior a 90 graus. Inspire enquanto executa esta parte do movimento. Sugestão: Se executou o exercício corretamente, a parte da frente dos joelhos deve formar uma linha reta imaginária com os dedos dos pés, perpendicular à parte da frente. Se os joelhos ultrapassarem essa linha imaginária (se ultrapassarem os dedos dos pés), está colocando uma tensão indevida no joelho e o exercício foi executado incorretamente.",
+          "Comece a levantar a barra ao expirar, empurrando o chão com o calcanhar do pé enquanto endireita novamente as pernas e volta à posição inicial.",
+          "Repetir o número de repetições recomendado."
+        ],
+        "category": "força",
+        "images": [
+          "Barbell_Squat/0.jpg",
+          "Barbell_Squat/1.jpg"
+        ],
+        "id": "Barbell_Squat"
+      },
+      "404": {
+        "message": "Exercício não encontrado.",
+        "availableOptions": [
+          "Barbell_Squat"
+        ]
+      }
+    },
+    "searchExercises": {
+      "200": {
+        "total": 102,
+        "page": 0,
+        "limit": 2,
+        "exercises": [
+          {
+            "_id": "6776d1c54fc2e3ab8767b2d5",
+            "name": "Squat jerk com barra",
+            "force": "empurrar",
+            "level": "especialista",
+            "mechanic": "composto",
+            "equipment": "barra",
+            "primaryMuscles": [
+              "quadríceps"
+            ],
+            "secondaryMuscles": [
+              "panturrilhas",
+              "glúteos",
+              "isquiotibiais",
+              "ombros",
+              "tríceps"
+            ],
+            "instructions": [
+              "De pé, com o peso apoiado na parte da frente dos ombros, comece com o mergulho. Com os pés diretamente por baixo dos quadris, flexionar os joelhos sem mover os quadris para trás. Desça apenas ligeiramente e inverta a direção com a maior força possível. A força dos calcanhares cria o máximo de velocidade e força possível, e não se esqueça de tirar a cabeça do caminho quando a barra sair dos ombros.",
+              "Neste momento, quando os pés deixam o chão, os pés devem ser colocados na posição de recepção o mais rápido possível. No breve momento em que os pés não estão ativamente dirigindo-se contra a plataforma, o esforço do atleta para empurrar a barra para cima irá empurrá-los para baixo. Os pés devem mover-se com força para fora dos quadris, virados para fora se necessário. Receber a barra com o corpo num agachamento completo e os braços totalmente estendidos acima da cabeça.",
+              "Mantendo a barra alinhada sobre a parte da frente dos calcanhares, com a cabeça e o peito levantados, passe os calcanhares dos pés para uma posição de pé. Com cuidado, volte a colocar o peso no chão."
+            ],
+            "category": "força",
+            "images": [
+              "Squat_Jerk/0.jpg",
+              "Squat_Jerk/1.jpg"
+            ],
+            "id": "Squat_Jerk"
+          },
+          {
+            "_id": "6776d1c54fc2e3ab8767b2d6",
+            "name": "Agachamento com barra e elásticos",
+            "force": "empurrar",
+            "level": "intermediário",
+            "mechanic": "composto",
+            "equipment": "barra",
+            "primaryMuscles": [
+              "quadríceps"
+            ],
+            "secondaryMuscles": [
+              "adutores",
+              "panturrilhas",
+              "glúteos",
+              "isquiotibiais",
+              "lombar"
+            ],
+            "instructions": [
+              "Colocar as bandas nas mangas, presas aos pinos das bandas, à prateleira ou aos halteres, de modo a obter uma tensão adequada.",
+              "Comece por passar por baixo da barra e colocá-la na parte de trás dos ombros. Aperte as omoplatas e gire os cotovelos para a frente, tentando dobrar a barra sobre os ombros. Retire a barra do suporte, criando um arco apertado na região lombar, e volte a colocar-se em posição. Coloque os pés afastados para dar mais ênfase às costas, aos glúteos, aos adutores e aos isquiotibiais. Mantenha a cabeça virada para a frente.",
+              "Com as costas, os ombros e o núcleo apertados, empurre os joelhos e o quadril para fora e comece a descida. Sente-se o mais possível com os quadris para trás. Idealmente, as suas canelas devem estar perpendiculares ao chão. A posição mais baixa da barra exige uma maior inclinação do tronco para manter a barra sobre os calcanhares. Continue até quebrar a paralela, que é definida como a dobra do quadril alinhada com a parte superior do joelho.",
+              "Mantendo o peso nos calcanhares e empurrando os pés e os joelhos para fora, dirija-se para cima enquanto conduz o movimento com a cabeça. Continue a subir, mantendo a tensão da cabeça aos pés, até voltar à posição inicial."
+            ],
+            "category": "powerlifting",
+            "images": [
+              "Squat_with_Bands/0.jpg",
+              "Squat_with_Bands/1.jpg"
+            ],
+            "id": "Squat_with_Bands"
+          }
+        ]
+      },
+      "400": {
+        "message": "O level inserido está incorreto ou não existe no banco de dados. Tente:",
+        "availableOptions": [
+          "especialista",
+          "intermediário",
+          "principiante"
+        ],
+        "avaliableOptions": [
+          "especialista",
+          "intermediário",
+          "principiante"
+        ]
+      }
+    },
+    "listFilters": {
+      "200": {
+        "force": [
+          "empurrar",
+          "estático",
+          "puxar"
+        ],
+        "level": [
+          "especialista",
+          "intermediário",
+          "principiante"
+        ],
+        "mechanic": [
+          "composto",
+          "isolamento"
+        ],
+        "category": [
+          "alongamento",
+          "cardio",
+          "força",
+          "halterofilismo olímpico",
+          "pliometria",
+          "powerlifting",
+          "strongman"
+        ],
+        "equipment": [
+          "apenas o corpo",
+          "bandas",
+          "barra",
+          "barra W",
+          "bola de exercício",
+          "bola medicinal",
+          "cabo",
+          "haltere",
+          "kettlebells",
+          "máquina",
+          "outros",
+          "rolo de espuma"
+        ],
+        "primaryMuscles": [
+          "abdominais",
+          "abdutores",
+          "adutores",
+          "antebraços",
+          "bíceps",
+          "glúteos",
+          "isquiotibiais",
+          "latíssimo do dorso",
+          "lombar",
+          "meio das costas",
+          "ombros",
+          "panturrilhas",
+          "peito",
+          "pescoço",
+          "quadríceps",
+          "trapézio",
+          "tríceps"
+        ],
+        "secondaryMuscles": [
+          "abdominais",
+          "abdutores",
+          "adutores",
+          "antebraços",
+          "bíceps",
+          "glúteos",
+          "isquiotibiais",
+          "latíssimo do dorso",
+          "lombar",
+          "meio das costas",
+          "ombros",
+          "panturrilhas",
+          "peito",
+          "pescoço",
+          "quadríceps",
+          "trapézio",
+          "tríceps"
+        ]
+      }
+    },
+    "getExerciseImage": {
+      "400": {
+        "message": "The exerciseName provided is incorrect or does not exist in the database. Try:",
+        "availableOptions": [
+          "Barbell_Squat"
+        ]
+      }
+    },
+    "getStats": {
+      "200": {
+        "totalExercises": 873,
+        "totalImages": 1746
+      }
+    },
+    "ping": {
+      "200": "pong"
+    }
+  },
+  "es": {
+    "listExercises": {
+      "200": [
+        {
+          "_id": "677471831533c77a3a55b2e0",
+          "name": "Abdominal 3/4",
+          "primaryMuscles": [
+            "abdominales"
+          ]
+        },
+        {
+          "_id": "677471831533c77a3a55b2e1",
+          "name": "90/90 Isquiotibiales",
+          "primaryMuscles": [
+            "isquiotibiales"
+          ]
+        }
+      ],
+      "400": {
+        "message": "El parámetro 'limit' no puede superar 100."
+      }
+    },
+    "getExercise": {
+      "200": {
+        "_id": "677471841533c77a3a55b31f",
+        "name": "Sentadilla con barra",
+        "force": "empujar",
+        "level": "principiante",
+        "mechanic": "compuesto",
+        "equipment": "barra",
+        "primaryMuscles": [
+          "cuádriceps"
+        ],
+        "secondaryMuscles": [
+          "pantorrillas",
+          "glúteos",
+          "isquiotibiales",
+          "espalda baja"
+        ],
+        "instructions": [
+          "Este ejercicio se realiza mejor dentro de un rack de sentadillas por razones de seguridad. Para empezar, coloca la barra en el rack justo por debajo del nivel de los hombros. Una vez que se elija la altura correcta y la barra esté cargada, colócate debajo de la barra y coloca la parte trasera de tus hombros (ligeramente debajo del cuello) sobre ella.",
+          "Aguanta la barra con ambos brazos a cada lado y levántala del soporte empujando primero con tus piernas y al mismo tiempo enderezando tu torso.",
+          "Alejarse del soporte y posicionar las piernas con un ancho de hombros y una postura media con los dedos de los pies ligeramente hacia afuera. Mantenga la cabeza erguida en todo momento y también mantenga la espalda recta. Esta será tu posición inicial. (Nota: Para los propósitos de esta discusión, utilizaremos la postura media descrita anteriormente que se centra en el desarrollo general; sin embargo, puedes elegir cualquiera de las tres posturas discutidas en la sección de posturas de pies).",
+          "Comience a bajar lentamente la barra doblando las rodillas y las caderas manteniendo una postura recta con la cabeza levantada. Continúe bajando hasta que el ángulo entre el muslo y la pantorrilla sea ligeramente menor a 90 grados. Inhale mientras realiza esta parte del movimiento. Consejo: Si realizó el ejercicio correctamente, la parte frontal de las rodillas debería formar una línea recta imaginaria con los dedos que sea perpendicular a la parte frontal. Si sus rodillas están más allá de esa línea imaginaria (si están más allá de los dedos) entonces está poniendo estrés innecesario en la rodilla y el ejercicio se ha realizado incorrectamente.",
+          "Comience a elevar la barra al exhalar empujando el suelo con el talón del pie, enderezando las piernas nuevamente y regresando a la posición inicial.",
+          "Repite la cantidad recomendada de repeticiones."
+        ],
+        "category": "fuerza",
+        "images": [
+          "Barbell_Squat/0.jpg",
+          "Barbell_Squat/1.jpg"
+        ],
+        "id": "Barbell_Squat"
+      },
+      "404": {
+        "message": "Ejercicio no encontrado.",
+        "availableOptions": [
+          "Barbell_Squat"
+        ]
+      }
+    },
+    "searchExercises": {
+      "200": {
+        "total": 102,
+        "page": 0,
+        "limit": 2,
+        "exercises": [
+          {
+            "_id": "6776d1c54fc2e3ab8767b2d5",
+            "name": "Arranque en Sentadilla",
+            "force": "empujar",
+            "level": "experto",
+            "mechanic": "compuesto",
+            "equipment": "barra",
+            "primaryMuscles": [
+              "cuádriceps"
+            ],
+            "secondaryMuscles": [
+              "pantorrillas",
+              "glúteos",
+              "isquiotibiales",
+              "hombros",
+              "tríceps"
+            ],
+            "instructions": [
+              "De pie con el peso colocado en la parte delantera de los hombros, comienza con el dip. Con los pies directamente debajo de las caderas, flexiona las rodillas sin mover las caderas hacia atrás. Baja solo ligeramente y revierte la dirección tan poderosamente como sea posible. Impulsa a través de los talones creando la mayor velocidad y fuerza posible, y asegúrate de apartar la cabeza del camino cuando la barra salga de los hombros.",
+              "En este momento, al separar los pies del suelo, los pies deben colocarse en la posición de recepción lo más rápido posible. En el breve momento en que los pies no estén impulsando activamente contra la plataforma, el esfuerzo del atleta por empujar la barra hacia arriba los hará caer. Los pies deben moverse con fuerza justo afuera de las caderas, girados según sea necesario. Recibe la barra con el cuerpo en una sentadilla completa y los brazos completamente extendidos sobre la cabeza.",
+              "Manteniendo la barra alineada sobre la parte delantera de los talones, con la cabeza y el pecho arriba, impulsa a través de los talones de los pies para ponerte de pie. Vuelve cuidadosamente el peso al suelo."
+            ],
+            "category": "fuerza",
+            "images": [
+              "Squat_Jerk/0.jpg",
+              "Squat_Jerk/1.jpg"
+            ],
+            "id": "Squat_Jerk"
+          },
+          {
+            "_id": "6776d1c54fc2e3ab8767b2d6",
+            "name": "Sentadillas con bandas",
+            "force": "empujar",
+            "level": "intermedio",
+            "mechanic": "compuesto",
+            "equipment": "barra",
+            "primaryMuscles": [
+              "cuádriceps"
+            ],
+            "secondaryMuscles": [
+              "aductores",
+              "pantorrillas",
+              "glúteos",
+              "isquiotibiales",
+              "espalda baja"
+            ],
+            "instructions": [
+              "Coloca las bandas en las mangas, aseguradas a los ganchos de bandas, el soporte o mancuernas para que haya tensión adecuada.",
+              "Comienza por colocarte debajo de la barra y ponerla sobre la parte posterior de los hombros. Junta las escápulas y gira los codos hacia adelante, intentando doblar la barra sobre tus hombros. Retira la barra del soporte, creando un arco apretado en la parte baja de la espalda, y retrocede a la posición. Coloca los pies anchos para poner más énfasis en la espalda, glúteos, aductores e isquiotibiales. Mantén la vista hacia adelante.",
+              "Con la espalda, hombros y abdomen apretados, empuja las rodillas y las caderas hacia atrás mientras comienzas tu descenso. Siéntate hacia atrás con tus caderas tanto como sea posible. Idealmente, tus espinillas deberían estar perpendiculares al suelo. Una posición más baja de la barra requiere una inclinación mayor del torso para mantener la barra sobre los talones. Continúa hasta llegar a romper paralelo, que está definido como el pliegue de la cadera alineado con la parte superior de la rodilla.",
+              "Manteniendo el peso en los talones y empujando los pies y las rodillas hacia afuera, impulsa hacia arriba liderando el movimiento con la cabeza. Continúa hacia arriba, manteniendo la rigidez de la cabeza a los pies, hasta que hayas regresado a la posición de inicio."
+            ],
+            "category": "levantamiento de pesas",
+            "images": [
+              "Squat_with_Bands/0.jpg",
+              "Squat_with_Bands/1.jpg"
+            ],
+            "id": "Squat_with_Bands"
+          }
+        ]
+      },
+      "400": {
+        "message": "El level proporcionado es incorrecto o no existe en la base de datos. Pruebe:",
+        "availableOptions": [
+          "experto",
+          "intermedio",
+          "principiante"
+        ],
+        "avaliableOptions": [
+          "experto",
+          "intermedio",
+          "principiante"
+        ]
+      }
+    },
+    "listFilters": {
+      "200": {
+        "force": [
+          "empujar",
+          "estático",
+          "tirar"
+        ],
+        "level": [
+          "experto",
+          "intermedio",
+          "principiante"
+        ],
+        "mechanic": [
+          "aislamiento",
+          "compuesto"
+        ],
+        "category": [
+          "cardiovascular",
+          "estiramiento",
+          "fuerza",
+          "hombre fuerte",
+          "levantamiento de pesas",
+          "levantamiento de pesas olímpico",
+          "pliométricos"
+        ],
+        "equipment": [
+          "balón medicinal",
+          "bandas",
+          "barra",
+          "barra de curl con forma de \"e-z\"",
+          "cable",
+          "mancuerna",
+          "máquina",
+          "otro",
+          "pelota de ejercicio",
+          "pesas rusas",
+          "rodillo de espuma",
+          "solo cuerpo"
+        ],
+        "primaryMuscles": [
+          "abdominales",
+          "abductores",
+          "aductores",
+          "antebrazos",
+          "bíceps",
+          "cuádriceps",
+          "cuello",
+          "dorsales",
+          "espalda baja",
+          "espalda media",
+          "glúteos",
+          "hombros",
+          "isquiotibiales",
+          "pantorrillas",
+          "pecho",
+          "trapecios",
+          "tríceps"
+        ],
+        "secondaryMuscles": [
+          "abdominales",
+          "abductores",
+          "aductores",
+          "antebrazos",
+          "bíceps",
+          "cuádriceps",
+          "cuello",
+          "dorsales",
+          "espalda baja",
+          "espalda media",
+          "glúteos",
+          "hombros",
+          "isquiotibiales",
+          "pantorrillas",
+          "pecho",
+          "trapecios",
+          "tríceps"
+        ]
+      }
+    },
+    "getExerciseImage": {
+      "400": {
+        "message": "The exerciseName provided is incorrect or does not exist in the database. Try:",
+        "availableOptions": [
+          "Barbell_Squat"
+        ]
+      }
+    },
+    "getStats": {
+      "200": {
+        "totalExercises": 873,
+        "totalImages": 1746
+      }
+    },
+    "ping": {
+      "200": "pong"
+    }
+  }
+}

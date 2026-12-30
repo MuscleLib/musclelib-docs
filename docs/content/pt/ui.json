@@ -65,14 +65,11 @@
   "overview.base_url_description": "Todos os endpoints utilizam a URL base. A URL base da API MuscleLib é:",
 
   "endpoints.get_started": "Primeiros Passos",
-  "endpoints.all_exercises": "Todos os Exercícios",
-  "endpoints.all_exercises_description": "Retorna uma lista de todos os exercícios disponíveis no banco de dados. Este endpoint suporta vários parâmetros de consulta para filtros e paginação.",
 
   "response.samples": "Exemplos de Resposta",
 
   "endpoints.lang": "Idioma",
   "endpoints.lang_description": "Idioma da resposta. Valores suportados: <code>en</code>, <code>pt</code>, <code>es</code>. Se omitido, a API usa o cabeçalho <code>Accept-Language</code> e, na falta dele, <code>en</code>. Envie <code>lang</code> para receber respostas mais rápidas, em cache.",
-  "endpoints.example_request": "Exemplo de Requisição:",
 
   "endpoints.fields": "Campos",
   "endpoints.fields_description": "Lista de campos separados por vírgula a serem retornados. Ex.: (<code>name,instructions</code>).",
@@ -86,12 +83,6 @@
   "endpoints.dynamic_filters": "Filtros Dinâmicos",
   "endpoints.dynamic_filters_description": "Aplique filtros com base nos atributos dos exercícios. Exemplo: (<code>level=expert&amp;force=push&amp;primaryMuscles=chest</code>).",
 
-  "endpoints.search": "Busca",
-  "endpoints.search_description": "Busca exercícios pelo nome e tolera erros de digitação. Os resultados vêm por ordem de relevância e são paginados com <code>page</code> (padrão <code>0</code>) e <code>limit</code> (padrão <code>50</code>, máximo <code>100</code>). A resposta inclui <code>total</code>, o número de resultados. Também aceita <code>lang</code> e <code>fields</code>.",
-
-  "endpoints.exercise_images": "Buscar Imagens dos Exercícios",
-  "endpoints.exercise_images_description": "Este endpoint permite recuperar imagens associadas aos exercícios da API MuscleLib. Cada exercício possui suas imagens armazenadas em um diretório específico.",
-
   "endpoints.image_structure": "Estrutura das Imagens",
   "endpoints.image_structure_description": "As imagens dos exercícios são organizadas em pastas, onde cada pasta corresponde a um exercício. Dentro de cada pasta existem duas imagens chamadas <code>0.jpg</code> e <code>1.jpg</code>.",
   
@@ -102,5 +93,29 @@
   "not_found.title": "Página não encontrada",
   "not_found.heading": "PÁGINA NÃO ENCONTRADA!",
   "not_found.message": "O endereço que você acessou não existe ou foi movido.",
-  "not_found.home": "voltar ao início"
+  "not_found.home": "voltar ao início",
+
+  "reference.parameters": "Parâmetros",
+  "reference.request": "Requisição",
+  "reference.default": "Padrão",
+  "reference.maximum": "Máximo",
+  "reference.required": "obrigatório",
+  "reference.any": "Qualquer",
+  "reference.edit": "Mudar parâmetros",
+  "reference.try": "Testar",
+  "reference.loading": "Enviando requisição...",
+  "reference.failed": "Não foi possível acessar a API. Verifique sua conexão e tente de novo.",
+  "reference.missing": "Preencha os parâmetros obrigatórios.",
+  "reference.copy": "Copiar código",
+  "reference.openapi": "Especificação OpenAPI",
+  "reference.openapi_description": "Importe no Postman, no Insomnia ou em um gerador de cliente.",
+  "menu.one_exercise": "Um Exercício",
+  "menu.filter_values": "Valores dos Filtros",
+  "menu.stats": "Totais",
+  "menu.ping": "Disponibilidade",
+  "seo.home_title": "MuscleLib API: banco de exercícios gratuito com imagens",
+  "seo.home_description": "API REST gratuita com 873 exercícios de musculação, cardio e alongamento, com imagens e instruções passo a passo em português, inglês e espanhol. Sem chave de API.",
+  "seo.docs_description": "Referência da MuscleLib API: liste, busque e filtre exercícios, acesse imagens e teste cada endpoint no navegador, com exemplos em cURL, JavaScript e Python.",
+  "seo.terms_description": "Termos de serviço da MuscleLib API.",
+  "seo.privacy_description": "Política de privacidade da MuscleLib API."
 }

@@ -15,9 +15,13 @@ const REQUIRED_DOC_SECTIONS = [
   "item-1-4",
   "item-1-5",
   "item-1-6",
+  "item-1-7",
   "item-2",
   "item-3",
   "item-3-1",
+  "item-4",
+  "item-5",
+  "item-6",
 ];
 
 function read(file) {

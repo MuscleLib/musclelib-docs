@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { marked } from "marked";
-import { examples } from "../docs/content/examples.js";
+import { escapeHtml, renderOperations } from "./reference.js";
 
 // ===== FIX __dirname EM ESM =====
 const __filename = fileURLToPath(import.meta.url);
@@ -28,6 +28,15 @@ const TEMPLATES_DIR = path.join(DOCS, "templates");
 const CONTENT_DIR = path.join(DOCS, "content");
 const ASSETS_DIR = path.join(DOCS, "assets");
 const STATS_FILE = path.join(CONTENT_DIR, "stats.json");
+
+const REFERENCE_DIR = path.join(CONTENT_DIR, "reference");
+const SITE_URL = "https://musclelib-docs.vercel.app";
+const PAGES = [
+  { slug: "", description: "seo.home_description", title: "seo.home_title" },
+  { slug: "docs", description: "seo.docs_description", title: "page.title" },
+  { slug: "terms", description: "seo.terms_description", title: "terms.title" },
+  { slug: "privacy", description: "seo.privacy_description", title: "privacy.title" },
+];
 
 // ===== UTILS =====
 function ensureDir(dir) {
@@ -81,6 +90,56 @@ function loadStats() {
   return stats;
 }
 
+// ===== SEO =====
+const pageUrl = (lang, slug) => `${SITE_URL}/${lang}${slug ? `/${slug}` : ""}`;
+
+// English is also served at / and /docs, so it is the default for other languages.
+const alternateUrls = (slug) => [
+  ...LANGS.map((lang) => ({ lang, url: pageUrl(lang, slug) })),
+  { lang: "x-default", url: pageUrl("en", slug) },
+];
+
+function renderSeo(lang, slug, ui) {
+  const page = PAGES.find((item) => item.slug === slug);
+  const title = escapeHtml(ui[page.title]);
+  const description = escapeHtml(ui[page.description]);
+  const locales = { en: "en_US", pt: "pt_BR", es: "es_ES" };
+
+  return [
+    `<meta name="description" content="${description}">`,
+    `<link rel="canonical" href="${pageUrl(lang, slug)}">`,
+    ...alternateUrls(slug).map(
+      (item) => `<link rel="alternate" hreflang="${item.lang}" href="${item.url}">`,
+    ),
+    '<meta property="og:type" content="website">',
+    '<meta property="og:site_name" content="MuscleLib">',
+    `<meta property="og:title" content="${title}">`,
+    `<meta property="og:description" content="${description}">`,
+    `<meta property="og:url" content="${pageUrl(lang, slug)}">`,
+    `<meta property="og:locale" content="${locales[lang]}">`,
+    `<meta property="og:image" content="${SITE_URL}/page/img/og.png">`,
+    '<meta property="og:image:width" content="1200">',
+    '<meta property="og:image:height" content="630">',
+    '<meta name="twitter:card" content="summary_large_image">',
+  ].join("\n  ");
+}
+
+function renderSitemap() {
+  const urls = PAGES.flatMap(({ slug }) =>
+    LANGS.map((lang) => {
+      const alternates = alternateUrls(slug)
+        .map((item) => `<xhtml:link rel="alternate" hreflang="${item.lang}" href="${item.url}"/>`)
+        .join("");
+      return `  <url><loc>${pageUrl(lang, slug)}</loc>${alternates}</url>`;
+    }),
+  );
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.join("\n")}
+</urlset>
+`;
+}
+
 // ===== TEMPLATE ENGINE =====
 function applyTemplate(template, ctx) {
   let output = template;
@@ -109,6 +168,12 @@ if (fs.existsSync(DIST)) {
 ensureDir(DIST);
 
 const homepageStats = loadStats();
+const [openApi, responses, referenceTexts] = ["openapi", "responses", "texts"].map((name) =>
+  JSON.parse(read(path.join(REFERENCE_DIR, `${name}.json`))),
+);
+
+write(path.join(DIST, "sitemap.xml"), renderSitemap());
+write(path.join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 
 copyRecursive(path.join(DOCS, "page"), path.join(DIST, "page"));
 
@@ -142,17 +207,10 @@ for (const lang of LANGS) {
     read(path.join(CONTENT_DIR, lang, "privacy.md")),
   );
 
-  const localeExamples = examples[lang];
-
   const context = {
     lang,
     ui,
-    ...Object.fromEntries(
-      Object.entries(localeExamples).map(([key, value]) => [
-        `example_${key}`,
-        value,
-      ]),
-    ),
+    ...renderOperations({ openApi, responses, texts: referenceTexts, ui, lang }),
     github_url: "https://github.com/MuscleLib",
     issues_url: "https://github.com/MuscleLib/musclelib-api/issues",
     stats_exercises: new Intl.NumberFormat(lang).format(homepageStats.exercises),
@@ -160,10 +218,10 @@ for (const lang of LANGS) {
   };
 
   const indexTpl = read(path.join(TEMPLATES_DIR, "index.html"));
-  write(path.join(outDir, "index.html"), applyTemplate(indexTpl, context));
+  write(path.join(outDir, "index.html"), applyTemplate(indexTpl, { ...context, seo: renderSeo(lang, "", ui) }));
 
   const docsTpl = read(path.join(TEMPLATES_DIR, "docs.html"));
-  write(path.join(outDir, "docs.html"), applyTemplate(docsTpl, context));
+  write(path.join(outDir, "docs.html"), applyTemplate(docsTpl, { ...context, seo: renderSeo(lang, "docs", ui) }));
 
   const legalTpl = read(path.join(TEMPLATES_DIR, "legal.html"));
   const legalPages = [
@@ -176,6 +234,7 @@ for (const lang of LANGS) {
       path.join(outDir, `${page.slug}.html`),
       applyTemplate(legalTpl, {
         ...context,
+        seo: renderSeo(lang, page.slug, ui),
         legal_title: page.title,
         legal_path: page.slug,
         legal_content: page.content,
