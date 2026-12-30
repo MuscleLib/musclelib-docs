@@ -1,17 +1,13 @@
 // Checks the texts and the built site. Runs after every build and stops it on error.
 import fs from "node:fs";
 import path from "node:path";
-import { CONTENT, DIST, LANGS, PAGES, outputFile, read, readJson, resolveRoute } from "./config.js";
-
-// Links published before still have to open the right place in the reference.
-const REQUIRED_SECTIONS = [
-  "overview", "item-1", "item-1-1", "item-1-2", "item-1-3", "item-1-4", "item-1-5", "item-1-6",
-  "item-1-7", "item-2", "item-3", "item-3-1", "item-4", "item-5", "item-6",
-];
+import {
+  CONTENT, DIST, LANGS, OLD_ANCHORS, PAGES, outputFile, read, readJson, resolveRoute,
+} from "./config.js";
 
 // What each privacy policy must say about the data the site really uses.
-const PRIVACY_TERMS = ["localStorage", "theme", "activeLink", "jsDelivr", "Vercel Blob"];
-const PRIVACY_NOT_COOKIES = { en: "not cookies", pt: "não são cookies", es: "no son cookies" };
+const PRIVACY_TERMS = ["localStorage", "theme", "MuscleLib API", "Vercel"];
+const PRIVACY_NOT_COOKIES = { en: "is not a cookie", pt: "não é um cookie", es: "no es una cookie" };
 
 // Old claims that were wrong and must not come back.
 const PRIVACY_OUTDATED = {
@@ -51,6 +47,11 @@ function checkPage(file, lang) {
     check(false, `${file}: duplicate id "${id}"`);
   }
 
+  // Everything is served by the site itself, except API photos.
+  for (const [, url] of html.matchAll(/<(?:script|link rel="(?:stylesheet|preload)"|img)[^>]*\s(?:src|href)="(https?:[^"]+)"/g)) {
+    check(url.startsWith("https://libapi.vercel.app/"), `${file}: external resource ${url}`);
+  }
+
   // Links, styles, scripts and images of the site itself.
   for (const [, , url] of html.matchAll(/\b(?:href|src)=(["'])(.*?)\1/gi)) {
     const target = new URL(url.replace(/&amp;/g, "&"), `https://site.local/${file}`);
@@ -62,18 +63,23 @@ function checkPage(file, lang) {
       check(idsOf(read(targetFile)).includes(decodeURIComponent(target.hash.slice(1))), `${file}: broken anchor ${url}`);
     }
   }
-  return ids;
 }
 
 checkTexts("ui.json");
 checkTexts("reference.json");
 
 for (const lang of LANGS) {
-  for (const { slug, template } of PAGES) {
-    const file = outputFile(lang, slug);
-    const ids = checkPage(file, lang);
-    if (template !== "reference") continue;
-    for (const id of REQUIRED_SECTIONS) check(ids.includes(id), `${file}: missing section #${id}`);
+  for (const { slug } of PAGES) checkPage(outputFile(lang, slug), lang);
+
+  // Links published before, and the results of the documentation search.
+  const targets = [
+    ...Object.values(OLD_ANCHORS).map((target) => `/${lang}/${target}`),
+    ...readJson(path.join(DIST, "search", `${lang}.json`)).map(({ url }) => url),
+  ];
+  for (const target of targets) {
+    const [pathname, id] = target.split("#");
+    const file = path.join(DIST, resolveRoute(pathname));
+    check(fs.existsSync(file) && (!id || idsOf(read(file)).includes(id)), `Missing destination: ${target}`);
   }
   const privacy = read(path.join(CONTENT, lang, "privacy.md"));
   for (const term of [...PRIVACY_TERMS, PRIVACY_NOT_COOKIES[lang]]) {

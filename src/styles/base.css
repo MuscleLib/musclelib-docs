@@ -1,123 +1,159 @@
-/* Colors, spacing tokens and plain elements. Loaded by every page. */
-:root {
-  --primary-color: #0f766e;
-  --docs-accent-hover: #115e59;
-  --hover-bg: #edf4f5;
-  --active-bg: #dcebec;
-  --dark-bg: #1a1a1a;
-  --dark-border: #2c2c2c;
-  --light-bg: #f7f9fc;
+/* Fonts, colors and plain elements. Loaded by every page. */
+@font-face {
+  font-family: Archivo;
+  src: url("/fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
 
-  --docs-surface: #ffffff;
-  --docs-surface-2: #f1f4f7;
-  --docs-surface-hover: #e6edf2;
-  --docs-border: #cbd5e1;
-  --docs-text: #1f2937;
-  --docs-muted: #4b5563;
-  --docs-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-  --docs-code-bg: #e9eef3;
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/geist-mono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Same width as Archivo, so the text does not move when the font arrives. */
+@font-face {
+  font-family: "Archivo fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
+  size-adjust: 99%;
+}
+
+@font-face {
+  font-family: "Archivo wide fallback";
+  src: local("Arial Bold"), local("Arial"), local("Liberation Sans Bold"), local("Roboto Bold");
+  font-weight: 800;
+  size-adjust: 122%;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* light-dark(light theme, dark theme) */
+  --brand: #00bfff;
+  --logo: light-dark(#000000, #ffffff);
+  --background: light-dark(#f3f6f8, #1a1a1a);
+  --topbar-color: light-dark(rgb(255 255 255 / 0.86), rgb(12 18 30 / 0.86));
+  --surface: light-dark(#ffffff, #151515);
+  --sunken: light-dark(#f1f4f7, #282828);
+  --hover: light-dark(#e6edf2, #303030);
+  --raised: light-dark(#ffffff, #1a1a1a);
+  --line: light-dark(#cbd5e1, rgb(255 255 255 / 0.12));
+  --control: light-dark(#7c8a9c, #7d7d7d);
+  --heading: light-dark(#2d3436, #0984e3);
+  --text: light-dark(#1f2937, #f7f9fc);
+  --muted: light-dark(#4b5563, rgb(255 255 255 / 0.72));
+  --primary: light-dark(#0f766e, #38bdf8);
+  --primary-hover: light-dark(#115e59, #0e7490);
+  --on-primary: light-dark(#ffffff, #1a1a1a);
+  --outline: light-dark(#0f766e, #0dcaf0);
+  --danger: #dc3545;
+  --success: #198754;
+  --active: light-dark(#dcebec, #043aec);
+  --active-text: light-dark(#0f766e, #ffffff);
+  --code: #282c34;
+  --code-text: #abb2bf;
+  --shadow: 0 8px 24px light-dark(rgb(15 23 42 / 0.12), rgb(0 0 0 / 0.45));
+
+  --sans: Archivo, "Archivo fallback", sans-serif;
+  --wide: Archivo, "Archivo wide fallback", sans-serif;
+  --mono: "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --topbar: calc(3.75rem + env(safe-area-inset-top));
+  --side: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right), 50vw - 44rem);
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+*, ::before, ::after { box-sizing: border-box; }
+
+html {
+  scroll-padding-top: calc(var(--topbar) + 1.5rem);
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  padding-top: 72px; /* fixed topbar spacing */
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 1.0625rem/1.6 var(--sans);
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
 }
 
-body.light-theme {
-  color-scheme: light;
-  line-height: 1.6;
-  background-color: #f3f6f8;
-  color: var(--docs-text);
+[hidden] { display: none !important; }
+
+h1, h2, h3 {
+  margin: 0;
+  color: var(--heading);
+  font-family: var(--wide);
+  font-weight: 800;
+  font-stretch: 118%;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
-body.dark-theme {
-  color-scheme: dark;
-  line-height: 1.6;
-  background-color: var(--dark-bg);
-  color: var(--light-bg);
+h1 { font-size: clamp(2rem, 1.55rem + 1.9vw, 3rem); letter-spacing: -0.03em; line-height: 1.04; }
+h2 { font-size: 1.4rem; }
 
-  --docs-surface: rgba(0, 0, 0, 0.18);
-  --docs-surface-2: rgba(255, 255, 255, 0.06);
-  --docs-surface-hover: rgba(255, 255, 255, 0.10);
-  --docs-border: rgba(255, 255, 255, 0.12);
-  --docs-text: var(--light-bg);
-  --docs-muted: rgba(255, 255, 255, 0.72);
-  --docs-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-  --docs-code-bg: rgba(0, 0, 0, 0.35);
-  --primary-color: #38bdf8;
-  --docs-accent-hover: #0e7490;
-  --hover-bg: #242835;
-  --active-bg: #043aec;
-}
+p, li, dd { max-width: 66ch; text-wrap: pretty; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+figure, dl, dd { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+strong { font-weight: 650; }
 
-.bi {
-  transition: transform 0.3s ease-in-out;
-}
+a { color: var(--primary); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
 
-.nav-link {
-  transition: color 0.3s ease;
-}
+/* The mono has a taller x-height than Archivo; this makes both look the same size. */
+code, pre, kbd { font-family: var(--mono); font-size: 0.9em; font-variant-ligatures: none; }
+:not(pre) > code { overflow-wrap: anywhere; }
 
-h1, h2, h3, h4, h5 {
-  font-weight: bold;
-  color: #2d3436; /* Dark gray for headings */
-}
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 
-ul {
-  padding-left: 1.5rem;
-}
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.btn {
-  font-size: 1rem;
+.icon { width: 1.1em; height: 1.1em; flex: none; }
+.numbers { font-variant-numeric: tabular-nums; }
+
+.logo { display: block; height: 1.2rem; width: auto; color: var(--logo); }
+.logo-lib { fill: var(--brand); }
+
+.button, .button-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
   padding: 0.5rem 1rem;
-  border-radius: 0.375rem;
+  text-decoration: none;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.btn-primary {
-  background-color: var(--primary-color);
-  border: none;
-  color: #ffffff;
-}
+.button { border: 0; border-radius: 0.375rem; background: var(--primary); color: var(--on-primary); }
+.button:hover { background: var(--primary-hover); color: #ffffff; }
+.button:disabled { opacity: 0.65; cursor: progress; }
+/* A triangle looks centered a little to the right of the middle. */
+.button .icon { margin-inline-start: -0.2rem; }
 
-.btn-primary:hover {
-  background-color: var(--docs-accent-hover);
-}
+.button-outline { border: 1px solid var(--outline); border-radius: 14px; color: var(--outline); font-weight: 650; }
+.button-outline:hover { background: light-dark(#115e59, #0dcaf0); color: light-dark(#ffffff, #000000); }
+.button-outline.danger { border-color: var(--danger); color: var(--danger); }
+.button-outline.danger:hover { background: var(--danger); color: #ffffff; }
 
-body.light-theme .btn-outline-info {
-  color: var(--primary-color);
-  border-color: var(--primary-color);
-}
-
-body.light-theme .btn-outline-info:hover,
-body.light-theme .btn-outline-info:focus-visible,
-body.light-theme .btn-outline-info:active {
-  color: #ffffff;
-  background-color: var(--docs-accent-hover);
-  border-color: var(--docs-accent-hover);
-}
-
-@media (max-width: 768px) {
-  h1 {
-      font-size: 25px;
-      margin-top: 25px;
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0s !important;
   }
-}
-
-@media (max-width: 768px) {
-  .nav-link {
-      margin-right: 0;
-      margin-bottom: 0.5rem;
-  }
-}
-
-body.dark-theme h1,
-body.dark-theme h2,
-body.dark-theme h3,
-body.dark-theme h4,
-body.dark-theme h5 {
-  color: #0984e3;
-}
-
-body.dark-theme .btn-primary {
-  color: var(--dark-bg);
 }

@@ -1,5 +1,10 @@
 /* 404 page. */
-@import url(https://fonts.googleapis.com/css?family=Gilda+Display);
+*, ::before, ::after { box-sizing: border-box; }
+body { margin: 0; background: #ffffff; color: #212529; font: 400 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif; }
+pre { display: block; margin: 0 0 1rem; overflow: auto; font-size: 0.875em; }
+pre, code { font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+code { font-size: 0.875em; }
+pre code { font-size: inherit; }
 
 html {
   background-color:black;
@@ -208,4 +213,14 @@ a {
   color: #48beef;;
   text-decoration: none;
   cursor: pointer;
+}
+/* The animated words lie over the page and must let the link be clicked. */
+body::before, body::after, .info { pointer-events: none; }
+
+/* Phones: the code fits the screen, so the link back can be reached. */
+@media (max-width: 48rem) {
+  .error, .wrap { left: 0; right: 0; }
+  .wrap pre { padding-inline: 1rem; overflow: visible; white-space: pre-line; }
+  .info { top: 22rem; }
+  .wrap a { display: inline-block; padding-block: 0.75rem; }
 }

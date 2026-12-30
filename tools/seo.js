@@ -1,6 +1,6 @@
 // Tags for search engines and link previews, sitemap.xml and robots.txt.
 import { LANGS, PAGES, SITE_URL } from "./config.js";
-import { escapeHtml } from "./reference.js";
+import { escapeHtml } from "./html.js";
 
 const pageUrl = (lang, slug) => `${SITE_URL}/${lang}${slug ? `/${slug}` : ""}`;
 
@@ -10,10 +10,9 @@ const alternateUrls = (slug) => [
   { lang: "x-default", url: pageUrl("en", slug) },
 ];
 
-export function renderSeo(lang, page, ui) {
-  const { slug } = page;
-  const title = escapeHtml(ui[page.title]);
-  const description = escapeHtml(ui[page.description]);
+export function renderSeo(lang, { slug }, texts) {
+  const title = escapeHtml(texts.title);
+  const description = escapeHtml(texts.description);
   const locales = { en: "en_US", pt: "pt_BR", es: "es_ES" };
 
   return [

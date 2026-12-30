@@ -1,18 +1,78 @@
-// Every page with a top bar: footer year and current language.
-document.addEventListener("DOMContentLoaded", () => {
-  const yearEl = document.getElementById("current-year");
-  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+// Every page with a top bar: theme, language, side menu and documentation search.
+import { createCombobox, optionText } from "./combobox.js";
 
-  const currentLanguage = document.documentElement.lang;
-  const countryFlagClass = { en: "fi-us", es: "fi-es", pt: "fi-br" };
+// Theme
+const themeButtons = document.querySelectorAll("[data-set-theme]");
+const markTheme = () => themeButtons.forEach((button) =>
+  button.setAttribute("aria-pressed", String(button.dataset.setTheme === document.documentElement.dataset.theme)));
 
-  document.querySelectorAll(".language-menu [data-lang]").forEach((link) => {
-    if (link.dataset.lang === currentLanguage) {
-      link.setAttribute("aria-current", "page");
-    }
-  });
+themeButtons.forEach((button) => button.addEventListener("click", () => {
+  document.documentElement.dataset.theme = button.dataset.setTheme;
+  try { localStorage.setItem("theme", button.dataset.setTheme); } catch {}
+  markTheme();
+  document.getElementById("theme-menu").hidePopover();
+}));
+markTheme();
 
-  document.querySelectorAll("[data-current-country-flag]").forEach((flag) => {
-    flag.classList.add(countryFlagClass[currentLanguage] || "fi-us");
-  });
+document.querySelector(`[data-language="${document.documentElement.lang}"]`)?.setAttribute("aria-current", "true");
+
+// Side menu: links to the same page do not reload it, so close the drawer by hand.
+const navigation = document.getElementById("navigation");
+navigation?.addEventListener("click", (event) => {
+  if (event.target.closest("a") && navigation.matches(":popover-open")) navigation.hidePopover();
+});
+
+// Documentation search
+const dialog = document.getElementById("search");
+const input = dialog.querySelector("input");
+const normalize = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+let index;
+
+const loadIndex = () => {
+  index ??= fetch(dialog.dataset.index)
+    .then((response) => response.json())
+    .then((entries) => entries.map((entry) => ({
+      ...entry, titleKey: normalize(entry.title), allKey: normalize(`${entry.title} ${entry.text} ${entry.more || ""}`),
+    })))
+    .catch(() => { index = undefined; return []; });
+  return index;
+};
+
+const combobox = createCombobox({
+  input,
+  list: document.getElementById("search-results"),
+  message: dialog.querySelector(".options-message"),
+  async getOptions(query) {
+    const words = normalize(query).split(/\s+/);
+    const score = ({ titleKey }) => (titleKey === words[0] ? 0 : titleKey.startsWith(words[0]) ? 1 : titleKey.includes(words[0]) ? 2 : 3);
+    const found = (await loadIndex())
+      .filter(({ allKey }) => words.every((word) => allKey.includes(word)))
+      .sort((first, second) => score(first) - score(second))
+      .slice(0, 12);
+    return found.length ? found : dialog.dataset.empty;
+  },
+  renderOption: ({ title, text, code }) => [optionText(title, text, code)],
+  onSelect({ url }) {
+    dialog.close();
+    location.assign(url);
+  },
+});
+
+const openSearch = () => {
+  loadIndex();
+  dialog.showModal();
+  input.select();
+};
+
+document.querySelector("[data-search-open]").addEventListener("click", openSearch);
+dialog.querySelector("[data-search-close]").addEventListener("click", () => dialog.close());
+dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+dialog.addEventListener("close", () => { input.value = ""; combobox.close(); });
+
+document.addEventListener("keydown", (event) => {
+  const typing = event.target.closest?.("input, select, textarea, [contenteditable]");
+  const isShortcut = (event.key === "/" && !typing) || (event.key.toLowerCase() === "k" && (event.ctrlKey || event.metaKey));
+  if (!isShortcut || dialog.open) return;
+  event.preventDefault();
+  openSearch();
 });
