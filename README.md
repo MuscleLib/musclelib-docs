@@ -55,6 +55,6 @@ Em `stats.json`, conte os arquivos no repositório `musclelib-api`, sem supor du
 ## Design
 
 - Todas as cores ficam em `src/styles/base.css`, no formato `light-dark(tema claro, tema escuro)`.
-- Archivo nos textos (larga nos títulos) e Geist Mono no código. As fontes saem do próprio site.
+- Geist nos textos e Geist Mono no código. As fontes saem do próprio site.
 - O site não carrega nada de fora, só as fotos e respostas da MuscleLib API. O build avisa se isso mudar.
 - Endpoint novo na API: rode `npm run update-reference`, acrescente a página em `tools/config.js` e as traduções em `reference.json`.

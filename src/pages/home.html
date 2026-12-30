@@ -10,20 +10,18 @@
 
   <main id="content">
     <section class="hero">
-      <div class="hero-text">
-        <h1><span class="numbers">{{stats_exercises}}</span> {{t:home.title}}</h1>
-        <div>
-          <p>{{t:home.lead}}</p>
-          <div class="hero-links">
-            <a class="button-outline" href="/{{lang}}/docs">{{icon:database}}{{t:home.docs}}</a>
-            <a class="button-outline danger" href="{{issues_url}}">{{icon:exclamation-circle}}{{t:home.report}}</a>
-          </div>
-        </div>
+      <h1><mark><span class="numbers">{{stats_exercises}}</span> {{t:home.claim}}</mark> {{t:home.title}}</h1>
+      <p class="hero-lead">{{t:home.lead}}</p>
+      <div class="hero-links">
+        <a class="button-outline" href="/{{lang}}/docs">{{icon:database}}{{t:home.docs}}</a>
+        <a class="button-outline danger" href="{{issues_url}}">{{icon:exclamation-circle}}{{t:home.report}}</a>
       </div>
+      <div class="code code-line command"><pre tabindex="0"><code>{{{base_request}}}</code></pre>{{{copy_button}}}</div>
 
       <div class="demo" data-demo data-server="{{server}}" data-searching="{{t:home.searching}}" data-empty="{{t:home.search_empty}}" data-failed="{{t:home.search_failed}}">
+        <div class="demo-top">
         <div class="demo-search">
-          <label for="demo-input">{{t:home.search}}</label>
+          <label class="visually-hidden" for="demo-input">{{t:home.search}}</label>
           <div class="demo-field">
             {{icon:search}}
             <input id="demo-input" type="text" role="combobox" aria-expanded="false" aria-controls="demo-options" aria-autocomplete="list" placeholder="{{t:home.search_example}}" autocomplete="off" autocapitalize="off" spellcheck="false">
@@ -33,7 +31,10 @@
             <p class="options-message" role="status" hidden></p>
           </div>
         </div>
+          <p class="demo-chips" data-demo-chips="{{t:home.chips}}">{{t:home.try}}</p>
+        </div>
 
+        <div class="demo-photos">
         <h2 class="demo-name" data-demo-name aria-live="polite">{{home_exercise_name}}</h2>
         <figure>
           <img data-frame="0" src="{{server}}/api/exercises/{{home_exercise_id}}/0.jpg" alt="{{home_exercise_name}}, {{t:home.start_photo}}" data-alt="{{t:home.start_photo}}" width="850" height="567" fetchpriority="high">
@@ -43,6 +44,7 @@
           <img data-frame="1" src="{{server}}/api/exercises/{{home_exercise_id}}/1.jpg" alt="{{home_exercise_name}}, {{t:home.end_photo}}" data-alt="{{t:home.end_photo}}" width="850" height="567">
           <figcaption><code>1.jpg</code> {{t:home.end_photo}}</figcaption>
         </figure>
+        </div>
 
         <section class="code" aria-label="{{t:home.response}}">
           <div class="code-bar"><p class="demo-request" tabindex="0"><strong>GET</strong> <span data-demo-request>{{{home_request}}}</span></p></div>
@@ -51,12 +53,54 @@
       </div>
     </section>
 
-    <section class="endpoints" aria-labelledby="endpoints-title">
-      <div>
-        <h2 id="endpoints-title">{{t:home.endpoints}}</h2>
-        <p>{{t:home.endpoints_lead}}</p>
+    <dl class="stats">
+      <div><dt>{{t:home.stat_exercises}}</dt><dd>{{stats_exercises}}</dd></div>
+      <div><dt>{{t:home.stat_photos}}</dt><dd>{{stats_images}}</dd></div>
+      <div><dt>{{t:home.stat_languages}}</dt><dd>3</dd></div>
+      <div><dt>{{t:home.stat_keys}}</dt><dd>0</dd></div>
+    </dl>
+
+    <section class="features" aria-labelledby="features-title">
+      <h2 id="features-title">{{t:home.features}}</h2>
+      <div class="bento">
+        <article>
+          <span class="tile" data-color="teal">{{icon:translate}}</span>
+          <h3>{{t:home.feature_languages}}</h3>
+          <p>{{t:home.feature_languages_text}}</p>
+          <ul class="translations">{{{translations}}}</ul>
+        </article>
+        <article class="wide">
+          <span class="tile" data-color="orange">{{icon:funnel}}</span>
+          <h3>{{t:home.feature_filters}}</h3>
+          <p>{{t:home.feature_filters_text}}</p>
+          <ul class="chips">{{{filter_chips}}}</ul>
+        </article>
+        <article class="wide">
+          <span class="tile" data-color="purple">{{icon:search}}</span>
+          <h3>{{t:home.feature_search}}</h3>
+          <p>{{t:home.feature_search_text}}</p>
+          <div class="typo">
+            <p>{{icon:search}}<span>{{t:home.typo}}</span></p>
+            <ul>{{{typo_results}}}</ul>
+          </div>
+        </article>
+        <article>
+          <span class="tile" data-color="blue">{{icon:ui-checks}}</span>
+          <h3>{{t:home.feature_fields}}</h3>
+          <p>{{t:home.feature_fields_text}}</p>
+          <div class="code"><div class="code-bar"><code>?fields=name,level</code></div><pre tabindex="0"><code>{{{fields_sample}}}</code></pre></div>
+        </article>
       </div>
+    </section>
+
+    <div class="strip">{{{photo_strip}}}</div>
+
+    <section class="endpoints" aria-labelledby="endpoints-title">
+      <h2 id="endpoints-title">{{t:home.endpoints}}</h2>
+      <p>{{t:home.endpoints_lead}}</p>
       <ul class="endpoint-list">{{{endpoint_list}}}
+        <li><a href="/{{lang}}/docs"><span class="tile">{{icon:book}}</span><strong>{{t:docs.title}}</strong><span class="endpoint-note">{{t:home.guide_note}}</span></a></li>
+        <li><a href="{{server}}/openapi.json"><span class="tile" data-color="blue">{{icon:filetype-json}}</span><strong>OpenAPI</strong><code>/openapi.json</code></a></li>
       </ul>
     </section>
   </main>

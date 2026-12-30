@@ -16,28 +16,31 @@
   <div class="docs">
 {{> sidebar}}
     <main class="guide" id="content">
+      <div class="guide-text">
       <h1>{{t:docs.title}}</h1>
       <p class="lead">{{t:docs.lead}}</p>
 
       <h2>{{t:docs.base_url}}</h2>
       <div class="code code-line"><pre tabindex="0"><code>{{server}}/api</code></pre>{{{copy_button}}}</div>
 
+      <p class="note">{{icon:info-circle-fill}}<span>{{t:docs.key_note}}</span></p>
+
       <h2>{{t:docs.first_request}}</h2>
       {{{guide_request}}}
 
-      <section id="language"><h2>{{t:docs.language}}</h2><p>{{t:docs.language_text}}</p></section>
-      <section id="pagination"><h2>{{t:docs.pagination}}</h2><p>{{t:docs.pagination_text}}</p></section>
-      <section id="fields"><h2>{{t:docs.fields}}</h2><p>{{t:docs.fields_text}}</p></section>
-      <section id="filters"><h2>{{t:docs.filters}}</h2><p>{{t:docs.filters_text}}</p><p><a href="/{{lang}}/docs/list-filters">{{t:docs.filters_link}}</a></p></section>
+      <section id="language"><h2><a href="#language">{{{icon_language}}}{{t:docs.language}}</a></h2><p>{{t:docs.language_text}}</p></section>
+      <section id="pagination"><h2><a href="#pagination">{{{icon_pagination}}}{{t:docs.pagination}}</a></h2><p>{{t:docs.pagination_text}}</p></section>
+      <section id="fields"><h2><a href="#fields">{{{icon_fields}}}{{t:docs.fields}}</a></h2><p>{{t:docs.fields_text}}</p></section>
+      <section id="filters"><h2><a href="#filters">{{{icon_filters}}}{{t:docs.filters}}</a></h2><p>{{t:docs.filters_text}}</p><p><a href="/{{lang}}/docs/list-filters">{{t:docs.filters_link}}</a></p></section>
       <section id="images">
-        <h2>{{t:docs.images}}</h2>
+        <h2><a href="#images">{{{icon_images}}}{{t:docs.images}}</a></h2>
         <p>{{t:docs.images_text}}</p>
         <div class="photos">
           <figure><img src="{{server}}/api/exercises/3_4_Sit-Up/0.jpg" alt="3/4 Sit-Up, {{t:home.start_photo}}" width="850" height="567" loading="lazy"><figcaption><code>/3_4_Sit-Up/0.jpg</code></figcaption></figure>
           <figure><img src="{{server}}/api/exercises/3_4_Sit-Up/1.jpg" alt="3/4 Sit-Up, {{t:home.end_photo}}" width="850" height="567" loading="lazy"><figcaption><code>/3_4_Sit-Up/1.jpg</code></figcaption></figure>
         </div>
       </section>
-      <section id="errors"><h2>{{t:docs.errors}}</h2><p>{{t:docs.errors_text}}</p><pre class="code" tabindex="0"><code>{{{error_sample}}}</code></pre></section>
+      <section id="errors"><h2><a href="#errors">{{{icon_errors}}}{{t:docs.errors}}</a></h2><p>{{t:docs.errors_text}}</p><pre class="code" tabindex="0"><code>{{{error_sample}}}</code></pre></section>
 
       <h2>{{t:docs.endpoints}}</h2>
       <ul class="endpoint-list">{{{endpoint_list}}}
@@ -45,6 +48,11 @@
 
       <h2>{{t:docs.openapi}}</h2>
       <p>{{t:docs.openapi_text}} <a href="{{server}}/openapi.json">openapi.json</a></p>
+      </div>
+      <nav class="toc" aria-label="{{t:docs.on_page}}">
+        <p>{{icon:list-nested}}{{t:docs.on_page}}</p>
+        <ul>{{{guide_toc}}}</ul>
+      </nav>
     </main>
   </div>
 

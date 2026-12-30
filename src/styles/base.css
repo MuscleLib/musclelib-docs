@@ -1,9 +1,8 @@
 /* Fonts, colors and plain elements. Loaded by every page. */
 @font-face {
-  font-family: Archivo;
-  src: url("/fonts/archivo.woff2") format("woff2");
+  font-family: Geist;
+  src: url("/fonts/geist.woff2") format("woff2");
   font-weight: 100 900;
-  font-stretch: 62% 125%;
   font-display: swap;
 }
 
@@ -14,18 +13,11 @@
   font-display: swap;
 }
 
-/* Same width as Archivo, so the text does not move when the font arrives. */
+/* Same width as Geist, so the text does not move when the font arrives. */
 @font-face {
-  font-family: "Archivo fallback";
+  font-family: "Geist fallback";
   src: local("Arial"), local("Liberation Sans"), local("Roboto");
-  size-adjust: 99%;
-}
-
-@font-face {
-  font-family: "Archivo wide fallback";
-  src: local("Arial Bold"), local("Arial"), local("Liberation Sans Bold"), local("Roboto Bold");
-  font-weight: 800;
-  size-adjust: 122%;
+  size-adjust: 103.6%;
 }
 
 :root {
@@ -42,7 +34,10 @@
   --raised: light-dark(#ffffff, #1a1a1a);
   --line: light-dark(#cbd5e1, rgb(255 255 255 / 0.12));
   --control: light-dark(#7c8a9c, #7d7d7d);
-  --heading: light-dark(#2d3436, #0984e3);
+  --heading: light-dark(#0f172a, #f7f9fc);
+  --highlight: light-dark(#0f766e, #0984e3);
+  --card: light-dark(#ffffff, #202020);
+  --inline-code: light-dark(#b02a6b, #e685b5);
   --text: light-dark(#1f2937, #f7f9fc);
   --muted: light-dark(#4b5563, rgb(255 255 255 / 0.72));
   --primary: light-dark(#0f766e, #38bdf8);
@@ -57,8 +52,7 @@
   --code-text: #abb2bf;
   --shadow: 0 8px 24px light-dark(rgb(15 23 42 / 0.12), rgb(0 0 0 / 0.45));
 
-  --sans: Archivo, "Archivo fallback", sans-serif;
-  --wide: Archivo, "Archivo wide fallback", sans-serif;
+  --sans: Geist, "Geist fallback", sans-serif;
   --mono: "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --topbar: calc(3.75rem + env(safe-area-inset-top));
@@ -80,7 +74,7 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--text);
-  font: 1.0625rem/1.6 var(--sans);
+  font: 1rem/1.65 var(--sans);
   font-kerning: normal;
   -webkit-font-smoothing: antialiased;
 }
@@ -90,16 +84,14 @@ body {
 h1, h2, h3 {
   margin: 0;
   color: var(--heading);
-  font-family: var(--wide);
-  font-weight: 800;
-  font-stretch: 118%;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
-h1 { font-size: clamp(2rem, 1.55rem + 1.9vw, 3rem); letter-spacing: -0.03em; line-height: 1.04; }
-h2 { font-size: 1.4rem; }
+h1 { font-size: clamp(2rem, 1.7rem + 1.2vw, 2.75rem); letter-spacing: -0.04em; }
+h2 { font-size: 1.5rem; }
 
 p, li, dd { max-width: 66ch; text-wrap: pretty; }
 p { margin: 0; }
@@ -111,9 +103,10 @@ strong { font-weight: 650; }
 a { color: var(--primary); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 a:hover { text-decoration-thickness: 2px; }
 
-/* The mono has a taller x-height than Archivo; this makes both look the same size. */
+/* The mono has a taller x-height than Geist; this makes both look the same size. */
 code, pre, kbd { font-family: var(--mono); font-size: 0.9em; font-variant-ligatures: none; }
 :not(pre) > code { overflow-wrap: anywhere; }
+:is(p, dd, li) > code { color: var(--inline-code); }
 
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }

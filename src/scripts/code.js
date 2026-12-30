@@ -1,4 +1,4 @@
-// Code blocks: tabs, copy button and JSON colors.
+// Documentation: code tabs, copy button, "on this page" and JSON colors.
 document.querySelectorAll("[data-tabs]").forEach((block) => {
   const tabs = [...block.querySelectorAll('[role="tab"]')];
 
@@ -36,6 +36,19 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
     }, 1500);
   });
 });
+
+// "On this page": marks the section being read.
+const tocLinks = [...document.querySelectorAll(".toc a")];
+if (tocLinks.length) {
+  const visible = new Set();
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => (isIntersecting ? visible.add(target.id) : visible.delete(target.id)));
+    const current = tocLinks.find((link) => visible.has(link.hash.slice(1)));
+    if (!current) return;
+    tocLinks.forEach((link) => (link === current ? link.setAttribute("aria-current", "true") : link.removeAttribute("aria-current")));
+  }, { rootMargin: "-15% 0px -60%" });
+  tocLinks.forEach((link) => observer.observe(document.getElementById(link.hash.slice(1))));
+}
 
 // Same class names that the build uses, for JSON received in the page.
 export function colorJson(value) {

@@ -52,9 +52,9 @@ export function sampleRequests(openApi, lang) {
 }
 
 const SNIPPETS = {
-  curl: { label: "cURL", language: "bash" },
-  javascript: { label: "JavaScript", language: "javascript" },
-  python: { label: "Python", language: "python" },
+  curl: { label: "cURL", language: "bash", icon: "terminal" },
+  javascript: { label: "JavaScript", language: "javascript", icon: "filetype-js" },
+  python: { label: "Python", language: "python", icon: "filetype-py" },
 };
 
 function snippet(name, operation) {
@@ -123,7 +123,7 @@ export const renderRequest = (operation, url, ui) => {
     <div class="code" data-tabs>
       <div class="code-bar">
         <div role="tablist" aria-label="${ui["reference.languages"]}">${names.map((name, index) =>
-          `<button role="tab" type="button" id="${id}-${name}-tab" aria-controls="${id}-${name}" aria-selected="${!index}"${index ? ' tabindex="-1"' : ""}>${SNIPPETS[name].label}</button>`).join("")}</div>
+          `<button role="tab" type="button" id="${id}-${name}-tab" aria-controls="${id}-${name}" aria-selected="${!index}"${index ? ' tabindex="-1"' : ""}>${icon(SNIPPETS[name].icon)}${SNIPPETS[name].label}</button>`).join("")}</div>
         ${copyButton(ui)}
       </div>${names.map((name, index) =>
         `<pre role="tabpanel" id="${id}-${name}" aria-labelledby="${id}-${name}-tab" tabindex="0"${index ? " hidden" : ""}><code>${highlight(snippet(name, operation), SNIPPETS[name].language).replace("%URL%", `<span data-url>${escapeHtml(url)}</span>`)}</code></pre>`).join("")}
@@ -152,7 +152,7 @@ export function renderOperation({ openApi, operation, responses, texts, ui, lang
     ].filter(Boolean);
     return `
           <div id="${name}">
-            <dt><code>${name}</code> <span>${escapeHtml(describeType(schema))}</span>${required ? ` <strong>${ui["reference.required"]}</strong>` : ""}</dt>
+            <dt><code>${name}</code> <span class="type" data-type="${[schema.type].flat()[0]}">${escapeHtml(describeType(schema))}</span>${required ? ` <strong>${ui["reference.required"]}</strong>` : ""}</dt>
             <dd>${notes.join(" ")}</dd>
           </div>`;
   }).join("");

@@ -69,3 +69,15 @@ document.addEventListener("pointerdown", (event) => {
   if (!event.target.closest(".demo-search")) combobox.close();
 });
 input.addEventListener("focus", combobox.update);
+
+// Suggestions under the search field.
+const chips = demo.querySelector("[data-demo-chips]");
+chips.append(...chips.dataset.demoChips.split(", ").map((text) => {
+  const button = Object.assign(document.createElement("button"), { type: "button", textContent: text });
+  button.addEventListener("click", () => {
+    input.value = text;
+    input.focus();
+    combobox.update();
+  });
+  return button;
+}));
