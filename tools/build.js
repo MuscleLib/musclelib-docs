@@ -40,6 +40,11 @@ for (const [name, source] of Object.entries(FONTS)) {
   fs.copyFileSync(path.join(ROOT, "node_modules", source), path.join(DIST, "fonts", name));
 }
 
+fs.mkdirSync(path.join(DIST, "images/flags"));
+for (const country of ["us", "es", "br"]) {
+  fs.copyFileSync(path.join(ROOT, "node_modules/flag-icons/flags/1x1", `${country}.svg`), path.join(DIST, `images/flags/${country}.svg`));
+}
+
 const HOME_FIELDS = ["_id", "name", "level", "equipment", "primaryMuscles", "secondaryMuscles", "images"];
 
 for (const lang of LANGS) {
@@ -52,6 +57,7 @@ for (const lang of LANGS) {
 
   const shared = {
     lang,
+    flag: { en: "us", es: "es", pt: "br" }[lang],
     github_url: "https://github.com/MuscleLib",
     issues_url: "https://github.com/MuscleLib/musclelib-api/issues",
     year: new Date().getFullYear(),
@@ -124,11 +130,7 @@ for (const lang of LANGS) {
   ]));
 }
 
-const notFound = LANGS.map((lang) => {
-  const ui = readJson(path.join(CONTENT, lang, "ui.json"));
-  return `<section lang="${lang}"${lang === "en" ? "" : " hidden"}><h1>${ui["not_found.title"]}</h1><p>${ui["not_found.message"]}</p><p><a class="button" href="/${lang}/docs">${ui["home.docs"]}</a></p></section>`;
-}).join("\n    ");
-write(path.join(DIST, "404.html"), renderPage("not-found", { sections: notFound }, {}));
+write(path.join(DIST, "404.html"), renderPage("not-found", {}, readJson(path.join(CONTENT, "en", "ui.json"))));
 write(path.join(DIST, "sitemap.xml"), renderSitemap());
 write(path.join(DIST, "robots.txt"), renderRobots());
 

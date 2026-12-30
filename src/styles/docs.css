@@ -25,8 +25,8 @@
   text-decoration: none;
 }
 
-.sidebar a:hover { color: var(--text); background: var(--sunken); }
-.sidebar a[aria-current] { background: light-dark(oklch(0.93 0.04 231), oklch(0.32 0.06 240)); color: var(--text); font-weight: 600; }
+.sidebar a:hover { color: var(--text); background: var(--hover); }
+.sidebar a[aria-current] { background: var(--active); box-shadow: inset 3px 0 0 var(--primary); color: var(--active-text); font-weight: 600; }
 
 /* Phone: a drawer that comes from the menu button, on the left. */
 @media (max-width: 59.99rem) {
@@ -44,7 +44,7 @@
 
   .sidebar:popover-open { translate: 0 0; box-shadow: var(--shadow); }
   @starting-style { .sidebar:popover-open { translate: -100% 0; } }
-  .sidebar::backdrop { background: oklch(0.15 0.04 255 / 0.45); }
+  .sidebar::backdrop { background: rgb(0 0 0 / 0.5); }
 }
 
 @media (min-width: 60rem) {
@@ -81,8 +81,8 @@
 .endpoint > * { min-width: 0; }
 .endpoint-details h2 { margin-bottom: 0.75rem; }
 .endpoint-path { margin-top: 0.9rem; font-size: 1.05rem; }
-.endpoint-path strong { color: var(--link); }
-.endpoint-path em { color: var(--link); font-style: normal; }
+.endpoint-path strong { color: var(--primary); }
+.endpoint-path em { color: var(--primary); font-style: normal; }
 .endpoint-request { display: grid; gap: 0.75rem; align-content: start; }
 .endpoint-request > * { min-width: 0; }
 
@@ -96,18 +96,57 @@
 .parameters > div:last-child { border-bottom: 1px solid var(--line); }
 .parameters dt code { font-weight: 600; }
 .parameters dt span { color: var(--muted); font-size: 0.95rem; }
-.parameters dt strong { margin-inline-start: 0.35rem; color: var(--error); font-size: 0.95rem; }
+.parameters dt strong { margin-inline-start: 0.35rem; color: light-dark(#b02a37, #ea868f); font-size: 0.95rem; }
 .parameters dd { margin-top: 0.2rem; }
-.parameters > div:target { background: light-dark(oklch(0.95 0.03 231), oklch(0.27 0.045 243)); box-shadow: -0.75rem 0 0 light-dark(oklch(0.95 0.03 231), oklch(0.27 0.045 243)); }
+.parameters > div:target { background: var(--hover); box-shadow: -0.75rem 0 0 var(--hover); }
 
-.statuses { margin-bottom: 2.5rem; }
 .endpoint-details section + section { margin-top: 2.5rem; }
-.statuses li { max-width: none; border-top: 1px solid var(--line); }
-.statuses li:last-child { border-bottom: 1px solid var(--line); }
-.statuses li > div, .statuses summary { display: flex; align-items: center; gap: 0.85rem; min-height: 3.25rem; padding-block: 0.6rem; line-height: 1.4; }
-.statuses pre { margin-bottom: 1rem; }
-.status { font: 600 0.95rem var(--mono); font-variant-numeric: tabular-nums; color: var(--error); }
-.status[data-kind="2"] { color: var(--ok); }
+
+/* Response examples: colored buttons that open the structure of each answer. */
+.responses {
+  margin-bottom: 2.5rem;
+  padding: 1rem 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.endpoint-details .responses h2 { padding-bottom: 0.6rem; border-bottom: 1px solid var(--line); font-size: 1.15rem; }
+.status-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.1rem 0.55rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--danger);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.status[data-kind="2"] { background: var(--success); }
+button.status { min-height: 2.75rem; padding: 0.5rem 0.75rem; border-radius: 12px; }
+button.status:hover { background: color-mix(in srgb, var(--danger), black 15%); }
+button.status[data-kind="2"]:hover { background: color-mix(in srgb, var(--success), black 15%); }
+.status .icon { transition: rotate 0.18s ease; }
+.status[aria-expanded="true"] .icon { rotate: 90deg; }
+
+.response-panel { margin-top: 0.85rem; padding: 1rem; border: 1px solid var(--line); border-radius: 14px; background: var(--sunken); overflow-x: auto; }
+.response-panel pre { margin-top: 1rem; }
+.schema-type { margin: 0.75rem 0; padding-bottom: 0.6rem; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
+
+.schema li { position: relative; max-width: none; margin: 0.45rem 0; padding-left: 1.5rem; }
+.schema li::before { content: ""; position: absolute; left: 0; top: 0; width: 0; height: 100%; border-left: 1px solid light-dark(#cccccc, #555555); }
+.schema li:last-child::before { height: 0.8em; }
+.schema li::after { content: ""; position: absolute; left: 0; top: 0.8em; width: 10px; border-bottom: 1px solid light-dark(#cccccc, #555555); }
+.type { padding: 0.15rem 0.5rem; border-radius: 4px; background: #fdedec; color: #a93226; font-style: italic; }
+.type[data-type="array"] { background: #e8f6ef; color: #19703e; }
+.type[data-type="object"] { background: #f5eef8; color: #8e44ad; }
 
 summary { cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
@@ -115,7 +154,7 @@ summary .icon:last-child { margin-inline-start: auto; color: var(--muted); trans
 details[open] > summary .icon:last-child { rotate: 180deg; }
 
 .try { display: flex; flex-direction: column; gap: 0.75rem; }
-.try details { border: 1px solid var(--line); border-radius: 0.65rem; }
+.try details { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .try summary { display: flex; align-items: center; gap: 0.7rem; min-height: 2.75rem; padding-inline: 1.1rem; }
 .try-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.85rem; padding: 0.35rem 1.1rem 1.1rem; }
 .try-fields label { display: block; margin-bottom: 0.2rem; font: 0.9rem var(--mono); }
@@ -126,11 +165,11 @@ details[open] > summary .icon:last-child { rotate: 180deg; }
   padding-inline: 0.75rem;
   border: 1px solid var(--control);
   border-radius: 0.45rem;
-  background: var(--raised);
+  background: var(--surface);
 }
 
 .response .code-bar { padding-inline-end: 1.1rem; }
-.response .code-bar p { display: flex; gap: 0.75rem; font-variant-numeric: tabular-nums; }
+.response .code-bar p { display: flex; align-items: center; gap: 0.75rem; font-variant-numeric: tabular-nums; }
 /* Fixed height: the answer changes and nothing below moves. */
 .response-body { height: 21rem; overflow: auto; }
 .response-body pre { min-height: 100%; }

@@ -1,27 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>404 | MuscleLib API</title>
-  <meta name="robots" content="noindex">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles/base.css">
-  <link rel="stylesheet" href="/styles/not-found.css">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto"; } catch {}</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles/not-found.css">
+    <title>{{t:not_found.title}}</title>
+    <meta name="robots" content="noindex">
 </head>
 <body>
-  <main>
-    <a href="/">{{> logo}}</a>
-    {{{sections}}}
-  </main>
-  <script>
-    const language = location.pathname.split("/")[1];
-    const section = document.querySelector(`section[lang="${CSS.escape(language)}"]`);
-    if (section) {
-      document.querySelectorAll("section").forEach((item) => { item.hidden = item !== section; });
-      document.documentElement.lang = language;
+    <div class="error">
+
+    <div class="wrap">
+      <div class="404">
+        <pre><code>
+         <span class="green">&lt;!</span><span>DOCTYPE html</span><span class="green">&gt;</span>
+    <span class="orange">&lt;html&gt;</span>
+        <span class="orange">&lt;style&gt;</span>
+       * {
+                    <span class="green">everything</span>:<span class="blue">awesome</span>;
     }
-  </script>
+         <span class="orange">&lt;/style&gt;</span>
+     <span class="orange">&lt;body&gt;</span>
+                  ERROR 404!
+                    {{t:not_found.heading}}
+                    <span class="comment">&lt;!--{{t:not_found.message}} -- <a href="/">{{t:not_found.home}}</a>&gt;
+            </span>
+     <span class="orange"></span>
+
+
+    </div>
+    <br />
+    <span class="info">
+    <br />
+
+    <span class="orange">&nbsp;&lt;/body&gt;</span>
+
+    <br/>
+          <span class="orange">&lt;/html&gt;</span>
+        </code></pre>
+      </div>
+    </div>
+
+
+    </span>
+    </div>
 </body>
 </html>

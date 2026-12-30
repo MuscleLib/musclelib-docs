@@ -22,15 +22,18 @@ document.querySelectorAll("[data-tabs]").forEach((block) => {
 });
 
 document.querySelectorAll("[data-copy]").forEach((button) => {
-  const label = button.querySelector("span");
-  const original = label.textContent;
+  const original = button.getAttribute("aria-label");
   let timer;
   button.addEventListener("click", async () => {
     const code = [...button.closest(".code").querySelectorAll("pre")].find((pre) => !pre.hidden);
     await navigator.clipboard.writeText(code.textContent);
-    label.textContent = button.dataset.copied;
+    button.setAttribute("aria-label", button.dataset.copied);
+    button.classList.add("is-copied");
     clearTimeout(timer);
-    timer = setTimeout(() => { label.textContent = original; }, 1500);
+    timer = setTimeout(() => {
+      button.setAttribute("aria-label", original);
+      button.classList.remove("is-copied");
+    }, 1500);
   });
 });
 

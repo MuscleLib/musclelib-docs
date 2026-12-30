@@ -62,7 +62,7 @@ async function send(url) {
   const data = type.startsWith("image/") ? await response.blob() : type.includes("json") ? await response.json() : await response.text();
   const elapsed = Math.round(performance.now() - startedAt);
 
-  const status = Object.assign(document.createElement("span"), { className: "status", textContent: response.status });
+  const status = Object.assign(document.createElement("span"), { className: "status", textContent: `${response.status} ${JSON.parse(panel.dataset.names)[response.status] || ""}`.trim() });
   status.dataset.kind = String(response.status)[0];
   info.replaceChildren(status, `${elapsed} ms`);
 
@@ -82,6 +82,17 @@ async function send(url) {
   body.replaceChildren(pre);
   body.scrollTop = 0;
 }
+
+// Buttons that open the structure of each response, one at a time.
+const statusButtons = [...document.querySelectorAll("[data-responses] .status")];
+statusButtons.forEach((statusButton) => statusButton.addEventListener("click", () => {
+  const willOpen = statusButton.getAttribute("aria-expanded") === "false";
+  statusButtons.forEach((item) => {
+    const isOpen = item === statusButton && willOpen;
+    item.setAttribute("aria-expanded", String(isOpen));
+    document.getElementById(item.getAttribute("aria-controls")).hidden = !isOpen;
+  });
+}));
 
 form.querySelector("details")?.addEventListener("toggle", loadFilters);
 

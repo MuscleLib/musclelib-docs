@@ -6,19 +6,19 @@
     <a class="topbar-home" href="/{{lang}}/" aria-label="{{t:site.home}}">{{> logo}}</a>
     <a class="topbar-docs" href="/{{lang}}/docs">{{t:site.docs}}</a>
     <button class="search-button" type="button" data-search-open aria-haspopup="dialog" aria-label="{{t:search.open}}" aria-keyshortcuts="/">{{icon:search}}<span>{{t:search.open}}</span><kbd aria-hidden="true">/</kbd></button>
-    <button class="icon-button" type="button" popovertarget="language-menu" aria-label="{{lang}}, {{t:menu.language}}"><span class="language-code">{{lang}}</span></button>
-    <button class="icon-button" type="button" popovertarget="theme-menu" aria-label="{{t:menu.theme}}">{{icon:circle-half}}</button>
+    <button class="icon-button" type="button" popovertarget="language-menu" aria-label="{{t:menu.language}}"><img class="flag" src="/images/flags/{{flag}}.svg" alt="" width="28" height="28"></button>
+    <button class="icon-button theme-button" type="button" popovertarget="theme-menu"><span class="visually-hidden">{{t:menu.theme}}:</span><span class="when-light">{{icon:sun}}<span class="theme-name">{{t:theme.light}}</span></span><span class="when-dark">{{icon:moon-stars}}<span class="theme-name">{{t:theme.dark}}</span></span>{{icon:caret-down-fill}}</button>
     <a class="icon-button topbar-github" href="{{github_url}}" aria-label="GitHub">{{icon:github}}</a>
   </header>
 
   <div class="menu" id="language-menu" popover>
-    <a href="/en/{{slug}}" hreflang="en" lang="en" data-language="en">English{{icon:check2}}</a>
-    <a href="/es/{{slug}}" hreflang="es" lang="es" data-language="es">Español{{icon:check2}}</a>
-    <a href="/pt/{{slug}}" hreflang="pt" lang="pt" data-language="pt">Português{{icon:check2}}</a>
+    <a href="/en/{{slug}}" hreflang="en" lang="en" data-language="en"><img class="flag" src="/images/flags/us.svg" alt="" width="20" height="20">English{{icon:check2}}</a>
+    <a href="/es/{{slug}}" hreflang="es" lang="es" data-language="es"><img class="flag" src="/images/flags/es.svg" alt="" width="20" height="20">Español{{icon:check2}}</a>
+    <a href="/pt/{{slug}}" hreflang="pt" lang="pt" data-language="pt"><img class="flag" src="/images/flags/br.svg" alt="" width="20" height="20">Português{{icon:check2}}</a>
   </div>
   <div class="menu" id="theme-menu" popover>
     <button type="button" data-set-theme="light">{{icon:sun}}{{t:theme.light}}{{icon:check2}}</button>
-    <button type="button" data-set-theme="dark">{{icon:moon}}{{t:theme.dark}}{{icon:check2}}</button>
+    <button type="button" data-set-theme="dark">{{icon:moon-stars}}{{t:theme.dark}}{{icon:check2}}</button>
     <button type="button" data-set-theme="auto">{{icon:circle-half}}{{t:theme.auto}}{{icon:check2}}</button>
   </div>
 

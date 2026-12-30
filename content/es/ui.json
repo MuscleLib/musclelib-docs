@@ -52,7 +52,6 @@
   "docs.previous": "Anterior",
   "docs.next": "Siguiente",
   "reference.parameters": "Parámetros",
-  "reference.responses": "Respuestas",
   "reference.default": "Valor por defecto",
   "reference.maximum": "Máximo",
   "reference.required": "obligatorio",
@@ -67,12 +66,17 @@
   "reference.copy": "Copiar",
   "reference.copied": "Copiado",
   "reference.languages": "Lenguaje del ejemplo",
-  "not_found.title": "Página no encontrada",
-  "not_found.message": "Esta dirección no existe o ha cambiado.",
   "seo.home_title": "MuscleLib API: base de ejercicios gratuita con imágenes",
   "seo.docs_title": "Documentación de MuscleLib API",
   "seo.home_description": "API REST gratuita con 873 ejercicios de fuerza, cardio y estiramiento, con imágenes e instrucciones paso a paso en español, inglés y portugués. Sin clave de API.",
   "seo.docs_description": "Referencia de MuscleLib API: liste, busque y filtre ejercicios, obtenga imágenes y pruebe cada endpoint en el navegador, con ejemplos en cURL, JavaScript y Python.",
   "seo.terms_description": "Términos de servicio de MuscleLib API.",
-  "seo.privacy_description": "Política de privacidad de MuscleLib API."
+  "seo.privacy_description": "Política de privacidad de MuscleLib API.",
+  "not_found.title": "Página no encontrada",
+  "not_found.heading": "¡PÁGINA NO ENCONTRADA!",
+  "not_found.message": "La dirección que buscas no existe o se ha movido.",
+  "not_found.home": "volver al inicio",
+  "reference.samples": "Ejemplos de respuesta",
+  "reference.localized": "traducido por",
+  "home.report": "Informar de problemas"
 }

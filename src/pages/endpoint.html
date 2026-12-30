@@ -21,9 +21,9 @@
       </div>
 
       <div class="endpoint-details">{{{endpoint_parameters}}}
-        <section aria-labelledby="responses-title">
-          <h2 id="responses-title">{{t:reference.responses}}</h2>
-          <ul class="statuses">{{{endpoint_statuses}}}</ul>
+        <section class="responses" aria-labelledby="responses-title" data-responses>
+          <h2 id="responses-title">{{t:reference.samples}}</h2>
+          {{{endpoint_responses}}}
         </section>
         <nav class="pager" aria-label="{{t:docs.next}}">{{{pager}}}</nav>
       </div>

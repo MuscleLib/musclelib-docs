@@ -12,7 +12,13 @@
     <section class="hero">
       <div class="hero-text">
         <h1><span class="numbers">{{stats_exercises}}</span> {{t:home.title}}</h1>
-        <p>{{t:home.lead}}</p>
+        <div>
+          <p>{{t:home.lead}}</p>
+          <div class="hero-links">
+            <a class="button-outline" href="/{{lang}}/docs">{{icon:database}}{{t:home.docs}}</a>
+            <a class="button-outline danger" href="{{issues_url}}">{{icon:exclamation-circle}}{{t:home.report}}</a>
+          </div>
+        </div>
       </div>
 
       <div class="demo" data-demo data-server="{{server}}" data-searching="{{t:home.searching}}" data-empty="{{t:home.search_empty}}" data-failed="{{t:home.search_failed}}">
@@ -49,7 +55,6 @@
       <div>
         <h2 id="endpoints-title">{{t:home.endpoints}}</h2>
         <p>{{t:home.endpoints_lead}}</p>
-        <a class="button" href="/{{lang}}/docs">{{t:home.docs}}</a>
       </div>
       <ul class="endpoint-list">{{{endpoint_list}}}
       </ul>

@@ -75,6 +75,29 @@ function snippet(name, operation) {
 const describeType = ({ type, items }) =>
   [type].flat().filter((name) => name !== "null").join(", ") + (items ? `<${items.type}>` : "");
 
+const STATUS_NAMES = { 200: "Success", 400: "Bad Request", 404: "Not Found", 500: "Internal Server Error" };
+
+const TRANSLATED = ["name", "force", "level", "mechanic", "equipment", "category", "primaryMuscles", "secondaryMuscles", "instructions"];
+
+// The structure of a response as a tree: type, items, properties.
+function renderSchema(openApi, source, ui) {
+  const badge = (type) => `<span class="type" data-type="${type}">${type}</span>`;
+  const follow = (schema) => (schema.$ref ? resolve(openApi, schema) : schema.oneOf ? follow(schema.oneOf[0]) : schema);
+  const branch = (label, given, name) => {
+    const schema = follow(given);
+    const type = [schema.type].flat()[0];
+    const items = schema.items && follow(schema.items);
+    const isSimpleList = items && !items.properties;
+    const note = TRANSLATED.includes(name) ? `${ui["reference.localized"]} <code>lang</code>` : "";
+    const details = [isSimpleList ? `items: ${badge(items.type)}` : "", note].filter(Boolean).join(", ");
+    const children = items && !isSimpleList
+      ? branch("items", items)
+      : Object.entries(schema.properties || {}).map(([key, value]) => branch(key, value, key)).join("");
+    return `<li>${label}: ${badge(type)}${details ? ` (${details})` : ""}${children ? `<ul>${children}</ul>` : ""}</li>`;
+  };
+  return branch("type", source);
+}
+
 // Long lists are shortened in the page; the reader gets the full body by sending the request.
 const shorten = (value) => {
   if (Array.isArray(value)) {
@@ -91,7 +114,7 @@ export const renderBody = (body) =>
   typeof body === "string" ? escapeHtml(body) : highlight(JSON.stringify(shorten(body), null, 2), "json");
 
 export const copyButton = (ui) =>
-  `<button class="copy" type="button" data-copy data-copied="${ui["reference.copied"]}">${icon("copy")}<span>${ui["reference.copy"]}</span></button>`;
+  `<button class="copy" type="button" data-copy data-copied="${ui["reference.copied"]}" aria-label="${ui["reference.copy"]}">${icon("copy")}${icon("check2")}</button>`;
 
 export const renderRequest = (operation, url, ui) => {
   const id = operation.operationId;
@@ -144,11 +167,21 @@ export function renderOperation({ openApi, operation, responses, texts, ui, lang
     return `<div><label for="field-${name}">${name}</label>${control}</div>`;
   };
 
-  const statuses = Object.entries(operation.responses).map(([status, response]) => {
-    const label = `<span class="status" data-kind="${status[0]}">${status}</span> <span>${text("responses", response.description)}</span>`;
-    return status === "200" || samples[status] === undefined
-      ? `<li><div>${label}</div></li>`
-      : `<li><details><summary>${label}${icon("chevron-down")}</summary><pre class="code" tabindex="0"><code>${renderBody(samples[status])}</code></pre></details></li>`;
+  const entries = Object.entries(operation.responses);
+  const buttons = entries.map(([status]) =>
+    `<button class="status" type="button" data-kind="${status[0]}" aria-expanded="false" aria-controls="response-${status}">${icon("chevron-right")}${status} ${STATUS_NAMES[status]}</button>`).join("");
+  const panels = entries.map(([status, response]) => {
+    const [[type, { schema }]] = Object.entries(response.content);
+    const body = status === "200" || samples[status] === undefined
+      ? ""
+      : `<pre class="code" tabindex="0"><code>${renderBody(samples[status])}</code></pre>`;
+    return `
+          <div class="response-panel" id="response-${status}" hidden>
+            <p>${text("responses", response.description)}</p>
+            <p class="schema-type">Response schema: <strong>${type}</strong></p>
+            <ul class="schema">${renderSchema(openApi, schema, ui)}</ul>
+            ${body}
+          </div>`;
   }).join("");
 
   const sample = id === "getExerciseImage"
@@ -164,15 +197,15 @@ export function renderOperation({ openApi, operation, responses, texts, ui, lang
           <h2 id="parameters-title">${ui["reference.parameters"]}</h2>
           <dl class="parameters">${parameters}</dl>
         </section>`,
-    endpoint_statuses: statuses,
+    endpoint_responses: `<div class="status-buttons">${buttons}</div>${panels}`,
     endpoint_request: renderRequest(operation, url, ui),
     endpoint_try: `
           <form class="try" data-server="${server}" data-path="${escapeHtml(operation.path)}" novalidate>
             ${parameters ? `<details><summary>${icon("sliders")}<span>${ui["reference.edit"]}</span>${icon("chevron-down")}</summary><div class="try-fields">${operation.parameters.map(field).join("")}</div></details>` : ""}
             <button class="button" type="submit">${icon("play-fill")}<span>${ui["reference.try"]}</span></button>
           </form>
-          <section class="code response" data-response data-live="${ui["reference.live"]}" data-loading="${ui["reference.loading"]}" data-failed="${ui["reference.failed"]}" data-missing="${ui["reference.missing"]}" aria-live="polite">
-            <div class="code-bar"><h2>${ui["reference.sample"]}</h2><p><span class="status" data-kind="2">200</span></p></div>
+          <section class="code response" data-response data-live="${ui["reference.live"]}" data-loading="${ui["reference.loading"]}" data-failed="${ui["reference.failed"]}" data-missing="${ui["reference.missing"]}" data-names="${escapeHtml(JSON.stringify(STATUS_NAMES))}" aria-live="polite">
+            <div class="code-bar"><h2>${ui["reference.sample"]}</h2><p><span class="status" data-kind="2">200 Success</span></p></div>
             <div class="response-body">${sample}</div>
           </section>`,
   };
