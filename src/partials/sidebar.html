@@ -1,2 +1,13 @@
-    <nav class="sidebar" id="navigation" popover aria-label="{{t:menu.navigation}}">{{{navigation}}}
+    <nav class="sidebar" id="navigation" popover aria-label="{{t:menu.navigation}}">
+        <div class="drawer-head">
+          <a href="/{{lang}}/" aria-label="{{t:site.home}}">{{> logo}}</a>
+          <button class="icon-button" type="button" popovertarget="navigation" popovertargetaction="hide" aria-label="{{t:site.close}}">{{icon:x-lg}}</button>
+        </div>{{{navigation}}}
+        <div class="drawer-more">
+          <p>{{icon:three-dots}}{{t:menu.more}}</p>
+          <ul>
+            <li><a href="{{site_url}}">{{icon:collection}}{{t:menu.exercises}}</a></li>
+            <li><a href="{{github_url}}">{{icon:github}}GitHub</a></li>
+          </ul>
+        </div>
     </nav>

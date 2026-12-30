@@ -54,7 +54,13 @@
 
   --sans: Geist, "Geist fallback", sans-serif;
   --mono: "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* One rhythm for every movement: colors, small parts and large panels. */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --quick: 0.18s;
+  --normal: 0.28s;
+  --slow: 0.42s;
+
   --topbar: calc(3.75rem + env(safe-area-inset-top));
   --side: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right), 50vw - 44rem);
 }
@@ -65,6 +71,7 @@
 *, ::before, ::after { box-sizing: border-box; }
 
 html {
+  interpolate-size: allow-keywords;
   scroll-padding-top: calc(var(--topbar) + 1.5rem);
   text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
@@ -128,7 +135,7 @@ button { cursor: pointer; }
   min-height: 2.75rem;
   padding: 0.5rem 1rem;
   text-decoration: none;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color var(--normal) ease, border-color var(--normal) ease, color var(--normal) ease;
 }
 
 .button { border: 0; border-radius: 0.375rem; background: var(--primary); color: var(--on-primary); }
@@ -141,6 +148,8 @@ button { cursor: pointer; }
 .button-outline:hover { background: light-dark(#115e59, #0dcaf0); color: light-dark(#ffffff, #000000); }
 .button-outline.danger { border-color: var(--danger); color: var(--danger); }
 .button-outline.danger:hover { background: var(--danger); color: #ffffff; }
+
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
