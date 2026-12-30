@@ -875,6 +875,7 @@ body.light-theme .btn-outline-info:active {
 }
 
 .type-array,
+.type-integer,
 .type-object,
 .type-string {
   font-style: italic;
@@ -893,6 +894,7 @@ body.light-theme .btn-outline-info:active {
   background-color: #f5eef8;
 }
 
+.type-integer,
 .type-string {
   color: #c0392b;
   background-color: #fdedec;

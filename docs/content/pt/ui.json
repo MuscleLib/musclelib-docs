@@ -71,23 +71,23 @@
   "response.samples": "Exemplos de Resposta",
 
   "endpoints.lang": "Idioma",
-  "endpoints.lang_description": "Idioma da resposta. O padrão é <code>en</code>. Valores suportados: <code>en</code>, <code>pt</code>, <code>es</code>. Se omitido, a API pode usar o cabeçalho <code>Accept-Language</code>.",
+  "endpoints.lang_description": "Idioma da resposta. Valores suportados: <code>en</code>, <code>pt</code>, <code>es</code>. Se omitido, a API usa o cabeçalho <code>Accept-Language</code> e, na falta dele, <code>en</code>. Envie <code>lang</code> para receber respostas mais rápidas, em cache.",
   "endpoints.example_request": "Exemplo de Requisição:",
 
   "endpoints.fields": "Campos",
   "endpoints.fields_description": "Lista de campos separados por vírgula a serem retornados. Ex.: (<code>name,instructions</code>).",
 
   "endpoints.page": "Página",
-  "endpoints.page_description": "Número da página para paginação deve ser um inteiro <code>≥ 1</code>. O padrão é <code>1</code>.",
+  "endpoints.page_description": "Número da página, começando em <code>0</code>. Deve ser um inteiro <code>≥ 0</code>. O padrão é <code>0</code>, a primeira página. Uma página depois do último exercício retorna <code>404</code>.",
 
   "endpoints.limit": "Limite",
-  "endpoints.limit_description": "Número de itens por página. Deve ser um inteiro <code>≥ 1</code>. O padrão é <code>10</code>.",
+  "endpoints.limit_description": "Número de itens por página. Deve ser um inteiro de <code>1</code> a <code>100</code>. O padrão é <code>50</code>. Valores maiores retornam <code>400</code>.",
 
   "endpoints.dynamic_filters": "Filtros Dinâmicos",
   "endpoints.dynamic_filters_description": "Aplique filtros com base nos atributos dos exercícios. Exemplo: (<code>level=expert&amp;force=push&amp;primaryMuscles=chest</code>).",
 
   "endpoints.search": "Busca",
-  "endpoints.search_description": "Este endpoint permite buscar exercícios no banco de dados da API MuscleLib. Ele suporta diversos parâmetros para filtrar e paginar os resultados.",
+  "endpoints.search_description": "Busca exercícios pelo nome e tolera erros de digitação. Os resultados vêm por ordem de relevância e são paginados com <code>page</code> (padrão <code>0</code>) e <code>limit</code> (padrão <code>50</code>, máximo <code>100</code>). A resposta inclui <code>total</code>, o número de resultados. Também aceita <code>lang</code> e <code>fields</code>.",
 
   "endpoints.exercise_images": "Buscar Imagens dos Exercícios",
   "endpoints.exercise_images_description": "Este endpoint permite recuperar imagens associadas aos exercícios da API MuscleLib. Cada exercício possui suas imagens armazenadas em um diretório específico.",
