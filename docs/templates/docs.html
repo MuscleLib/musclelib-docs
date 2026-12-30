@@ -461,7 +461,7 @@
             </h2>
             <div id="{{t:menu.page}}Link" class="accordion-collapse collapse">
               <div class="accordion-body selectBox" onclick="selectText(this)">
-                <p class="link">https://libapi.vercel.app/api/exercises?page=10</p>
+                <p class="link">https://libapi.vercel.app/api/exercises?page=1&amp;limit=50</p>
               </div>
             </div>
           </div>
@@ -797,7 +797,7 @@
             </h2>
             <div id="SearchLink" class="accordion-collapse collapse">
               <div class="accordion-body selectBox" onclick="selectText(this)">
-                <p class="link">https://libapi.vercel.app/api/exercises/search?query=push</p>
+                <p class="link">https://libapi.vercel.app/api/exercises/search?query=push&amp;limit=10</p>
               </div>
             </div>
           </div>
@@ -811,7 +811,7 @@
           </p>
           <div class="collapse" id="SchemaSearch200" data-bs-parent="#SchemaSearch">
             <div class="card card-body"><p class="disabled" aria-disabled="true">RESPONSE SCHEMA: <strong>application/json</strong></p><hr style="margin-top:-2vh;">
-              <ul class="architecture-list"><li class="level-1">type: <span class="type-object">object</span><ul class="architecture-list"><li class="level-2">exercises: <span class="type-array">array</span> (items: <span class="type-object">object</span>)</li></ul></li></ul>
+              <ul class="architecture-list"><li class="level-1">type: <span class="type-object">object</span><ul class="architecture-list"><li class="level-2">total: <span class="type-integer">integer</span></li><li class="level-2">page: <span class="type-integer">integer</span></li><li class="level-2">limit: <span class="type-integer">integer</span></li><li class="level-2">exercises: <span class="type-array">array</span> (items: <span class="type-object">object</span>)</li></ul></li></ul>
             </div>
           </div>
           <div class="collapse" id="SchemaSearch400" data-bs-parent="#SchemaSearch">
