@@ -1,0 +1,47 @@
+  <nav class="navbar navbar-fixed navbar-expand-lg navbar-light bg-light docs-topbar">
+    <div class="container-fluid navbar-docs">
+      <div class="navbar-left">
+        {{#has_sidebar}}
+        <button class="btn docs-icon-btn docs-menu-trigger" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNested" aria-controls="offcanvasNested" aria-expanded="false" aria-label="{{t:menu.open_navigation}}" title="{{t:menu.open_navigation}}">
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+        {{/has_sidebar}}
+        <a class="navbar-brand docs-brand" href="/{{lang}}/" aria-label="MuscleLib">
+          <img
+            src="https://n519x3fvhoado5zf.public.blob.vercel-storage.com/avatars/69651f2b148c75323c2a9c7e/1769382801270.svg"
+            data-logo-dark="https://n519x3fvhoado5zf.public.blob.vercel-storage.com/avatars/69651f2b148c75323c2a9c7e/1769382801270.svg"
+            data-logo-light="https://n519x3fvhoado5zf.public.blob.vercel-storage.com/avatars/69651f2b148c75323c2a9c7e/1769911366095.svg"
+            alt="MuscleLib logo"
+            class="brand-logo"
+          >
+        </a>
+      </div>
+
+      <div class="navbar-actions">
+        <div class="dropdown language-dropdown">
+          <button class="btn docs-icon-btn language-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{t:menu.lang}}" title="{{t:menu.lang}}">
+            <span class="language-globe" aria-hidden="true"><span class="fi" data-current-country-flag></span></span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end docs-dropdown language-menu">
+            <li><a class="dropdown-item" href="/pt/{{slug}}" hreflang="pt" lang="pt" data-lang="pt" aria-label="Português"><span class="fi fi-br language-flag" aria-hidden="true"></span><span>Português</span><i class="bi bi-check2 language-check" aria-hidden="true"></i></a></li>
+            <li><a class="dropdown-item" href="/es/{{slug}}" hreflang="es" lang="es" data-lang="es" aria-label="Español"><span class="fi fi-es language-flag" aria-hidden="true"></span><span>Español</span><i class="bi bi-check2 language-check" aria-hidden="true"></i></a></li>
+            <li><a class="dropdown-item" href="/en/{{slug}}" hreflang="en" lang="en" data-lang="en" aria-label="English"><span class="fi fi-us language-flag" aria-hidden="true"></span><span>English</span><i class="bi bi-check2 language-check" aria-hidden="true"></i></a></li>
+          </ul>
+        </div>
+        <div class="dropdown">
+          <button class="btn docs-action-btn dropdown-toggle" type="button" id="themeToggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{t:menu.theme}}" title="{{t:menu.theme}}">
+            <i data-theme-icon class="bi bi-sun"></i>
+            <span data-theme-text data-light="{{t:theme.light}}" data-dark="{{t:theme.dark}}" data-auto="{{t:theme.auto}}" class="d-none d-sm-inline">{{t:theme.light}}</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end theme-select-box theme-menu docs-dropdown" aria-labelledby="themeToggle">
+            <li><button class="dropdown-item theme-select-text" data-theme="light" aria-pressed="false"><i class="bi bi-sun"></i><span>{{t:theme.light}}</span><i class="bi bi-check2 theme-check" aria-hidden="true"></i></button></li>
+            <li><button class="dropdown-item theme-select-text" data-theme="dark" aria-pressed="false"><i class="bi bi-moon-stars"></i><span>{{t:theme.dark}}</span><i class="bi bi-check2 theme-check" aria-hidden="true"></i></button></li>
+            <li><button class="dropdown-item theme-select-text" data-theme="auto" aria-pressed="false"><i class="bi bi-circle-half"></i><span>{{t:theme.auto}}</span><i class="bi bi-check2 theme-check" aria-hidden="true"></i></button></li>
+          </ul>
+        </div>
+        <a class="btn docs-action-btn docs-icon-btn" href="{{github_url}}" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <i class="bi bi-github"></i>
+        </a>
+      </div>
+    </div>
+  </nav>

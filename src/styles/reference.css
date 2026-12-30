@@ -1,0 +1,324 @@
+/* API reference: endpoints, request tester and image examples. */
+main {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.docs-main {
+  margin-top: 2rem;
+  margin-bottom: 4rem;
+}
+
+pre {
+  margin: 0;
+  position: relative;
+  border-radius: 5px;
+  overflow-x: auto;
+  border-radius: 2.2em;
+}
+
+.copy-button {
+  position: absolute;
+  top: 9px;
+  right: 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.copy-button:hover {
+  background-color: #0056b3;
+}
+
+.collapse {
+  margin-top: 1rem;
+}
+
+.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin: 1rem 0;
+}
+
+.image-example {
+  list-style: none;
+  margin: 0 0 1.5rem 0;
+  padding: 0;
+}
+
+.image-example pre {
+  margin-top: 0.75rem;
+}
+
+.card-image {
+  flex: 1 1 260px;
+  max-width: 320px;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  margin: 0;
+  display: block;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Garantir que a imagem cubra o espaço */
+  transition: transform 0.3s ease; /* Efeito de zoom suave */
+}
+
+.card-image::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5); /* Overlay escuro */
+  opacity: 0; /* Inicialmente invisível */
+  transition: opacity 0.3s ease; /* Transição suave */
+}
+
+.card-image .card-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+  opacity: 0; /* Inicialmente invisível */
+  transition: opacity 0.3s ease; /* Transição suave */
+  z-index: 2; /* Garantir que o texto fique acima do overlay */
+}
+
+.card-image:hover::after {
+  opacity: 1; /* Mostrar overlay */
+}
+
+.card-image:hover .card-text {
+  opacity: 1; /* Mostrar texto */
+}
+
+.card-image:hover img {
+  transform: scale(1.1); /* Zoom na imagem */
+}
+
+@media (max-width: 768px) {
+  pre {
+      font-size: 0.875rem;
+  }
+}
+
+.docs-main section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+.reference,
+.reference-topic {
+  margin-bottom: 3.5rem;
+}
+
+.reference-topic {
+  margin-bottom: 1.75rem;
+}
+
+.reference h3,
+.reference-topic h3 {
+  font-size: 1.35rem;
+}
+
+.reference-topic h3 {
+  font-size: 1.1rem;
+}
+
+.reference h4 {
+  margin: 1.75rem 0 0.75rem;
+  font-size: 1rem;
+}
+
+.dark-theme .reference :is(h3, h4), .dark-theme .reference-topic h3 {
+  color: var(--docs-text);
+}
+
+.reference-path {
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--docs-border);
+  border-radius: 10px;
+  background: var(--docs-surface);
+  overflow-wrap: anywhere;
+}
+
+.reference-path strong {
+  margin-right: 0.5rem;
+  color: var(--primary-color);
+}
+
+.reference-path code {
+  color: var(--docs-text);
+}
+
+.reference-parameters {
+  margin: 0;
+}
+
+.reference-parameter {
+  display: grid;
+  grid-template-columns: minmax(11rem, 1fr) 3fr;
+  gap: 0.25rem 1.25rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--docs-border);
+}
+
+.reference-parameter dt {
+  font-weight: 400;
+}
+
+.reference-parameter dt span,
+.reference-parameter dd {
+  color: var(--docs-muted);
+}
+
+.reference-parameter dt span,
+.reference-parameter dt strong {
+  font-size: 0.85rem;
+}
+
+.reference-parameter dd {
+  margin: 0;
+}
+
+.reference-tabs {
+  gap: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.reference-tabs .nav-link {
+  padding: 0.55rem 0.8rem;
+  border-bottom: 2px solid transparent;
+  color: var(--docs-muted);
+}
+
+.reference-tabs .nav-link.active {
+  border-bottom-color: var(--primary-color);
+  color: var(--docs-text);
+}
+
+.reference pre {
+  border-radius: 10px;
+}
+
+.reference pre code {
+  display: block;
+  max-height: 26rem;
+  padding: 1rem;
+  overflow: auto;
+}
+
+.reference [data-snippet] {
+  padding-right: 4rem;
+}
+
+.reference-try {
+  margin-top: 1rem;
+}
+
+.reference-try details,
+.reference-response {
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--docs-border);
+  border-radius: 10px;
+}
+
+.reference-response:not(details),
+.reference summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.6rem 0.9rem;
+}
+
+.reference summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.reference summary::-webkit-details-marker {
+  display: none;
+}
+
+.reference summary .bi-chevron-right {
+  margin-left: auto;
+}
+
+.reference details[open] > summary .bi-chevron-right {
+  transform: rotate(90deg);
+}
+
+.reference-response pre {
+  margin: 0 0.75rem 0.75rem;
+}
+
+.reference-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.85rem;
+  padding: 0.25rem 0.9rem 1rem;
+}
+
+.reference-fields label {
+  margin-bottom: 0.25rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+}
+
+.reference-fields :is(.form-control, .form-select) {
+  min-height: 44px;
+  border-color: var(--docs-border);
+  background-color: var(--docs-surface);
+  color: var(--docs-text);
+}
+
+.dark-theme .reference-fields option {
+  background: var(--dark-bg);
+}
+
+.reference-try .btn-primary {
+  min-height: 44px;
+}
+
+.reference-result {
+  margin-top: 1rem;
+}
+
+.reference-result img {
+  max-width: 100%;
+  border-radius: 10px;
+}
+
+.reference-status {
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  background: #b42318;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.reference-status.status-2 {
+  background: #17693f;
+}
+
+@media (max-width: 576px) {
+  .reference-parameter {
+    grid-template-columns: 1fr;
+  }
+}

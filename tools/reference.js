@@ -1,5 +1,4 @@
-// Renders the endpoint reference from the API's OpenAPI document.
-export const LANGS = ["en", "pt", "es"];
+// Turns api-spec/openapi.json into the HTML of each endpoint: {{{endpoint_<operationId>}}}.
 
 export const escapeHtml = (value) =>
   String(value).replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
@@ -59,7 +58,7 @@ const SNIPPETS = {
   python: { label: "Python", language: "python", icon: "bi-filetype-py" },
 };
 
-// %URL% is replaced here and by script.js when the reader edits the request.
+// %URL% is replaced here and by request-tester.js when the reader edits the request.
 function snippetTemplate(name, operation) {
   const type = Object.keys(operation.responses["200"].content)[0];
   const binary = type.startsWith("image/");
@@ -100,7 +99,7 @@ export function renderOperations({ openApi, responses, texts, ui, lang }) {
     return ui[key];
   };
   const text = (group, key) => {
-    const value = texts[lang]?.[group]?.[key];
+    const value = texts[group]?.[key];
     if (!value) throw new Error(`Missing ${lang} reference text: ${group}.${key}`);
     return escapeHtml(value);
   };

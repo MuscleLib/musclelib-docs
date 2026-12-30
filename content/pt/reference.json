@@ -1,0 +1,51 @@
+{
+  "summaries": {
+    "listExercises": "Listar exercícios",
+    "getExercise": "Buscar um exercício",
+    "searchExercises": "Buscar por nome",
+    "listFilters": "Listar valores dos filtros",
+    "getExerciseImage": "Buscar a imagem de um exercício",
+    "getStats": "Totais do catálogo",
+    "ping": "Verificar disponibilidade"
+  },
+  "descriptions": {
+    "listExercises": "Lista paginada de exercícios. Os filtros se somam: o exercício precisa atender a todos. Parâmetros fora desta lista retornam 400.",
+    "getExercise": "Um único exercício, pelo ID.",
+    "searchExercises": "Busca pelo nome, tolera erros de digitação e ordena por relevância. Aceita os mesmos filtros da listagem.",
+    "listFilters": "Todos os valores aceitos pelos filtros, no idioma escolhido.",
+    "getExerciseImage": "Cada exercício tem duas imagens: 0 (início) e 1 (fim do movimento).",
+    "getStats": "Número de exercícios e de imagens.",
+    "ping": "Responde pong quando a API está no ar."
+  },
+  "parameters": {
+    "lang": "Idioma da resposta. Sem ele, a API usa o cabeçalho Accept-Language e, na falta dele, en.",
+    "page": "Número da página, começando em 0.",
+    "limit": "Itens por página.",
+    "fields": "Campos a retornar, separados por vírgula. _id e name sempre vêm.",
+    "id": "ID exato do exercício.",
+    "exerciseId": "ID do exercício.",
+    "imageIndex": "Número da imagem.",
+    "query": "Texto a procurar no nome dos exercícios. Tolera erros de digitação.",
+    "force": "Tipo de força. Use um valor de /api/exercises/filters no idioma escolhido.",
+    "level": "Nível de dificuldade. Use um valor de /api/exercises/filters no idioma escolhido.",
+    "mechanic": "Mecânica do movimento. Use um valor de /api/exercises/filters no idioma escolhido.",
+    "equipment": "Equipamento. Use um valor de /api/exercises/filters no idioma escolhido.",
+    "category": "Categoria do exercício. Use um valor de /api/exercises/filters no idioma escolhido.",
+    "primaryMuscles": "Músculo primário. Use um valor de /api/exercises/filters no idioma escolhido.",
+    "secondaryMuscles": "Músculo secundário. Use um valor de /api/exercises/filters no idioma escolhido."
+  },
+  "responses": {
+    "Exercises on the requested page.": "Exercícios da página pedida. O cabeçalho X-Total-Count traz o total de todas as páginas.",
+    "Invalid parameter.": "Parâmetro inválido.",
+    "No exercises on the requested page.": "Nenhum exercício na página pedida.",
+    "Internal error.": "Erro interno.",
+    "The exercise.": "O exercício.",
+    "Exercise not found. availableOptions suggests the closest ID.": "Exercício não encontrado. availableOptions sugere o ID mais parecido.",
+    "Matching exercises, or only a message when nothing matches the text.": "Exercícios encontrados, ou só uma mensagem quando nada corresponde ao texto.",
+    "Values by filter.": "Valores de cada filtro.",
+    "JPEG image.": "Imagem JPEG.",
+    "Unknown exercise or image. availableOptions suggests the closest ID.": "Exercício ou imagem inexistente. availableOptions sugere o ID mais parecido.",
+    "Totals.": "Totais.",
+    "pong": "pong"
+  }
+}
