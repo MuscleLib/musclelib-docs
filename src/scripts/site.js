@@ -6,11 +6,18 @@ const themeButtons = document.querySelectorAll("[data-set-theme]");
 const markTheme = () => themeButtons.forEach((button) =>
   button.setAttribute("aria-pressed", String(button.dataset.setTheme === document.documentElement.dataset.theme)));
 
-themeButtons.forEach((button) => button.addEventListener("click", () => {
-  document.documentElement.dataset.theme = button.dataset.setTheme;
-  try { localStorage.setItem("theme", button.dataset.setTheme); } catch {}
+const setTheme = (theme) => {
+  document.documentElement.dataset.theme = theme;
   markTheme();
+};
+
+themeButtons.forEach((button) => button.addEventListener("click", () => {
+  const theme = button.dataset.setTheme;
+  try { localStorage.setItem("theme", theme); } catch {}
   document.getElementById("theme-menu").hidePopover();
+  // The whole page fades from one theme to the other at once.
+  if (document.startViewTransition) document.startViewTransition(() => setTheme(theme));
+  else setTheme(theme);
 }));
 markTheme();
 

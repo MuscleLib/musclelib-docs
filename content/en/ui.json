@@ -9,6 +9,8 @@
   "menu.language": "Language",
   "menu.theme": "Theme",
   "menu.navigation": "Documentation menu",
+  "menu.exercises": "Exercises",
+  "menu.more": "More",
   "theme.light": "Light",
   "theme.dark": "Dark",
   "theme.auto": "Same as device",

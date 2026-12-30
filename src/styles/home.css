@@ -89,7 +89,7 @@
   border-radius: 99px;
   background: none;
   color: var(--text);
-  transition: background-color 0.2s, border-color 0.2s;
+  transition: background-color var(--quick) ease, border-color var(--quick) ease;
 }
 
 .demo-chips button:hover { border-color: var(--primary); background: var(--hover); }
@@ -103,12 +103,12 @@
   background: var(--raised);
   box-shadow: var(--shadow);
   transform-origin: 2rem 0;
-  transition: opacity 0.15s, scale 0.15s var(--ease);
+  transition: opacity var(--quick) ease, scale var(--normal) var(--ease);
 }
 
 @starting-style { .demo-results { opacity: 0; scale: 0.97; } }
 .demo-results .options { max-height: 22rem; }
-.demo-results .option { animation: option-in 0.22s var(--ease) backwards; animation-delay: calc(var(--index) * 25ms); }
+.demo-results .option { animation: option-in var(--slow) var(--ease) backwards; animation-delay: calc(var(--index) * 30ms); }
 @keyframes option-in { from { opacity: 0; translate: 0 0.35rem; } }
 
 .demo-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; padding: 1.1rem 0.85rem 0.85rem; align-content: start; }

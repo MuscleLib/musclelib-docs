@@ -68,6 +68,7 @@ for (const lang of LANGS) {
     lang,
     flag: FLAGS[lang],
     github_url: "https://github.com/MuscleLib",
+    site_url: "https://musclelib.vercel.app",
     issues_url: "https://github.com/MuscleLib/musclelib-api/issues",
     year: new Date().getFullYear(),
     server,
@@ -117,7 +118,8 @@ for (const lang of LANGS) {
       page_icon: page.icon && `<span class="tile" data-color="${page.color}">${icon(page.icon)}</span>`,
       title: escapeHtml(seoTexts.title),
       seo: renderSeo(lang, page, seoTexts),
-      is_docs: page.slug.startsWith("docs"),
+      guide_current: current("docs"),
+      endpoints_current: page.operation ? ' aria-current="true"' : "",
       navigation: `
         <p>${icon("book")}${ui["docs.guide"]}</p>
         <ul>

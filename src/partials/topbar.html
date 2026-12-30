@@ -1,10 +1,12 @@
   <a class="skip" href="#content">{{t:site.skip}}</a>
   <header class="topbar">
-    {{#is_docs}}
     <button class="icon-button menu-button" type="button" popovertarget="navigation" aria-label="{{t:menu.navigation}}">{{icon:list}}</button>
-    {{/is_docs}}
     <a class="topbar-home" href="/{{lang}}/" aria-label="{{t:site.home}}">{{> logo}}</a>
-    <a class="topbar-docs" href="/{{lang}}/docs">{{t:site.docs}}</a>
+    <nav class="topbar-nav" aria-label="{{t:site.docs}}">
+      <a href="/{{lang}}/docs"{{{guide_current}}}>{{t:docs.guide}}</a>
+      <a href="/{{lang}}/docs/list-exercises"{{{endpoints_current}}}>{{t:docs.endpoints}}</a>
+      <a href="{{site_url}}">{{t:menu.exercises}}</a>
+    </nav>
     <button class="search-button" type="button" data-search-open aria-haspopup="dialog" aria-label="{{t:search.open}}" aria-keyshortcuts="/">{{icon:search}}<span>{{t:search.open}}</span><kbd aria-hidden="true">/</kbd></button>
     <button class="icon-button" type="button" popovertarget="language-menu" aria-label="{{t:menu.language}}"><img class="flag" src="/images/flags/{{flag}}.svg" alt="" width="28" height="28"></button>
     <button class="icon-button theme-button" type="button" popovertarget="theme-menu"><span class="visually-hidden">{{t:menu.theme}}:</span><span class="when-light">{{icon:sun}}<span class="theme-name">{{t:theme.light}}</span></span><span class="when-dark">{{icon:moon-stars}}<span class="theme-name">{{t:theme.dark}}</span></span>{{icon:caret-down-fill}}</button>
