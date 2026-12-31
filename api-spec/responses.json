@@ -51,7 +51,14 @@
           "Barbell_Squat/0.jpg",
           "Barbell_Squat/1.jpg"
         ],
-        "id": "Barbell_Squat"
+        "id": "Barbell_Squat",
+        "animation": {
+          "path": "Barbell_Squat/animation.webp",
+          "author": "open-exercises-3d (gym-week), adapted from Z-Anatomy (Gauthier Kervyn) and BodyParts3D, © The Database Center for Life Science",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/yupipi93/open-exercises-3d"
+        }
       },
       "404": {
         "message": "Exercise not found.",
@@ -93,7 +100,8 @@
               "Squat_Jerk/0.jpg",
               "Squat_Jerk/1.jpg"
             ],
-            "id": "Squat_Jerk"
+            "id": "Squat_Jerk",
+            "animation": null
           },
           {
             "_id": "6776d1c54fc2e3ab8767b2d6",
@@ -123,7 +131,8 @@
               "Squat_with_Bands/0.jpg",
               "Squat_with_Bands/1.jpg"
             ],
-            "id": "Squat_with_Bands"
+            "id": "Squat_with_Bands",
+            "animation": null
           }
         ]
       },
@@ -228,10 +237,16 @@
         ]
       }
     },
+    "getExerciseAnimation": {
+      "404": {
+        "message": "This exercise does not have an animation yet."
+      }
+    },
     "getStats": {
       "200": {
         "totalExercises": 873,
-        "totalImages": 1746
+        "totalImages": 1746,
+        "totalAnimations": 284
       }
     },
     "ping": {
@@ -290,7 +305,14 @@
           "Barbell_Squat/0.jpg",
           "Barbell_Squat/1.jpg"
         ],
-        "id": "Barbell_Squat"
+        "id": "Barbell_Squat",
+        "animation": {
+          "path": "Barbell_Squat/animation.webp",
+          "author": "open-exercises-3d (gym-week), adapted from Z-Anatomy (Gauthier Kervyn) and BodyParts3D, © The Database Center for Life Science",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/yupipi93/open-exercises-3d"
+        }
       },
       "404": {
         "message": "Exercício não encontrado.",
@@ -332,7 +354,8 @@
               "Squat_Jerk/0.jpg",
               "Squat_Jerk/1.jpg"
             ],
-            "id": "Squat_Jerk"
+            "id": "Squat_Jerk",
+            "animation": null
           },
           {
             "_id": "6776d1c54fc2e3ab8767b2d6",
@@ -362,7 +385,8 @@
               "Squat_with_Bands/0.jpg",
               "Squat_with_Bands/1.jpg"
             ],
-            "id": "Squat_with_Bands"
+            "id": "Squat_with_Bands",
+            "animation": null
           }
         ]
       },
@@ -467,10 +491,16 @@
         ]
       }
     },
+    "getExerciseAnimation": {
+      "404": {
+        "message": "This exercise does not have an animation yet."
+      }
+    },
     "getStats": {
       "200": {
         "totalExercises": 873,
-        "totalImages": 1746
+        "totalImages": 1746,
+        "totalAnimations": 284
       }
     },
     "ping": {
@@ -529,7 +559,14 @@
           "Barbell_Squat/0.jpg",
           "Barbell_Squat/1.jpg"
         ],
-        "id": "Barbell_Squat"
+        "id": "Barbell_Squat",
+        "animation": {
+          "path": "Barbell_Squat/animation.webp",
+          "author": "open-exercises-3d (gym-week), adapted from Z-Anatomy (Gauthier Kervyn) and BodyParts3D, © The Database Center for Life Science",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/yupipi93/open-exercises-3d"
+        }
       },
       "404": {
         "message": "Ejercicio no encontrado.",
@@ -571,7 +608,8 @@
               "Squat_Jerk/0.jpg",
               "Squat_Jerk/1.jpg"
             ],
-            "id": "Squat_Jerk"
+            "id": "Squat_Jerk",
+            "animation": null
           },
           {
             "_id": "6776d1c54fc2e3ab8767b2d6",
@@ -601,7 +639,8 @@
               "Squat_with_Bands/0.jpg",
               "Squat_with_Bands/1.jpg"
             ],
-            "id": "Squat_with_Bands"
+            "id": "Squat_with_Bands",
+            "animation": null
           }
         ]
       },
@@ -706,10 +745,16 @@
         ]
       }
     },
+    "getExerciseAnimation": {
+      "404": {
+        "message": "This exercise does not have an animation yet."
+      }
+    },
     "getStats": {
       "200": {
         "totalExercises": 873,
-        "totalImages": 1746
+        "totalImages": 1746,
+        "totalAnimations": 284
       }
     },
     "ping": {

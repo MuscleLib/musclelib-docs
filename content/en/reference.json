@@ -5,6 +5,7 @@
     "searchExercises": "Search exercises",
     "listFilters": "List filter values",
     "getExerciseImage": "Get an exercise image",
+    "getExerciseAnimation": "Get an exercise animation",
     "getStats": "Get catalog totals",
     "ping": "Check availability"
   },
@@ -14,7 +15,8 @@
     "searchExercises": "Fuzzy search by name, ordered by relevance. Accepts the same filters as the list.",
     "listFilters": "Every value accepted by the filters, in the selected language.",
     "getExerciseImage": "Each exercise has two images: 0 (start) and 1 (end of the movement).",
-    "getStats": "Number of exercises and images.",
+    "getExerciseAnimation": "Looping animation of the whole movement. Not every exercise has one: check the animation field.",
+    "getStats": "Number of exercises, images and animations.",
     "ping": "Answers pong when the API is running."
   },
   "parameters": {
@@ -46,6 +48,9 @@
     "JPEG image.": "JPEG image.",
     "Unknown exercise or image. availableOptions suggests the closest ID.": "Unknown exercise or image. availableOptions suggests the closest ID.",
     "Totals.": "Totals.",
-    "pong": "pong"
+    "pong": "pong",
+    "WebP animation.": "WebP animation.",
+    "Unknown exercise. availableOptions suggests the closest ID.": "Unknown exercise. availableOptions suggests the closest ID.",
+    "The exercise has no animation yet.": "The exercise has no animation yet."
   }
 }

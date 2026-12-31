@@ -185,6 +185,7 @@ details[open]::details-content { height: auto; opacity: 1; }
 .response-body pre { min-height: 100%; }
 .response-body p { padding: 1rem 1.1rem; }
 .response-body img { width: 100%; }
+.response-body img[width="320"], .animation img { display: block; max-width: 320px; margin-inline: auto; }
 
 .pager { display: flex; justify-content: space-between; gap: 1rem; }
 .pager a { flex: 0 1 50%; padding: 0.85rem 1.1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card); text-decoration: none; transition: border-color var(--normal) ease; }

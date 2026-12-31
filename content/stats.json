@@ -1,7 +1,8 @@
 {
   "exercises": 873,
   "images": 1746,
-  "verifiedAt": "2026-12-29",
+  "animations": 284,
+  "verifiedAt": "2026-12-30",
   "sourceRepository": "MuscleLib/musclelib-api",
-  "sourceCommit": "bb68ae854ec55906d6aa86d478bbaf11cdbb5026"
+  "sourceCommit": "98058d806a76ac1d5b84716c9aa2d96bb24c5d42"
 }
