@@ -33,6 +33,8 @@ export function buildUrl(operation, values) {
   return pathname + (query.length ? `?${query.join("&")}` : "");
 }
 
+const isFile = ({ responses }) => Object.keys(responses["200"].content)[0].startsWith("image/");
+
 // Requests whose real responses are stored as samples: one success and, where
 // the operation can fail because of the caller, one error.
 export function sampleRequests(openApi, lang) {
@@ -41,11 +43,12 @@ export function sampleRequests(openApi, lang) {
     getExercise: [404, { exerciseId: "Barbel_Squat" }],
     searchExercises: [400, { level: "unknown" }],
     getExerciseImage: [400, { exerciseId: "Barbel_Squat" }],
+    getExerciseAnimation: [404, { exerciseId: "Childs_Pose" }],
   };
   return getOperations(openApi).flatMap((operation) => {
     const values = exampleValues(operation, lang);
     const id = operation.operationId;
-    const samples = id === "getExerciseImage" ? [] : [{ id, status: 200, url: buildUrl(operation, values) }];
+    const samples = isFile(operation) ? [] : [{ id, status: 200, url: buildUrl(operation, values) }];
     if (errors[id]) samples.push({ id, status: errors[id][0], url: buildUrl(operation, { ...values, ...errors[id][1] }) });
     return samples;
   });
@@ -59,15 +62,16 @@ const SNIPPETS = {
 
 function snippet(name, operation) {
   const type = Object.keys(operation.responses["200"].content)[0];
-  const binary = type.startsWith("image/");
+  const binary = isFile(operation);
+  const file = type === "image/webp" ? "animation.webp" : "image.jpg";
   const text = type === "text/plain";
-  if (name === "curl") return `curl ${binary ? "-o image.jpg " : ""}"%URL%"`;
+  if (name === "curl") return `curl ${binary ? `-L -o ${file} ` : ""}"%URL%"`;
   if (name === "javascript") {
     const method = binary ? "blob" : text ? "text" : "json";
     return `const response = await fetch("%URL%");\nconst data = await response.${method}();\n${binary ? "const src = URL.createObjectURL(data);" : "console.log(data);"}`;
   }
   const result = binary
-    ? 'with open("image.jpg", "wb") as file:\n    file.write(response.content)'
+    ? `with open("${file}", "wb") as file:\n    file.write(response.content)`
     : `print(response.${text ? "text" : "json()"})`;
   return `import requests\n\nresponse = requests.get("%URL%")\n${result}`;
 }
@@ -82,7 +86,7 @@ const TRANSLATED = ["name", "force", "level", "mechanic", "equipment", "category
 // The structure of a response as a tree: type, items, properties.
 function renderSchema(openApi, source, ui) {
   const badge = (type) => `<span class="type" data-type="${type}">${type}</span>`;
-  const follow = (schema) => (schema.$ref ? resolve(openApi, schema) : schema.oneOf ? follow(schema.oneOf[0]) : schema);
+  const follow = (schema) => (schema.$ref ? resolve(openApi, schema) : schema.oneOf || schema.anyOf ? follow((schema.oneOf || schema.anyOf)[0]) : schema);
   const branch = (label, given, name) => {
     const schema = follow(given);
     const type = [schema.type].flat()[0];
@@ -184,8 +188,9 @@ export function renderOperation({ openApi, operation, responses, texts, ui, lang
           </div>`;
   }).join("");
 
-  const sample = id === "getExerciseImage"
-    ? `<img src="${url}" alt="" width="850" height="567">`
+  const [width, height] = id === "getExerciseAnimation" ? [320, 320] : [850, 567];
+  const sample = isFile(operation)
+    ? `<img src="${url}" alt="" width="${width}" height="${height}">`
     : `<pre tabindex="0"><code>${renderBody(samples["200"])}</code></pre>`;
 
   return {

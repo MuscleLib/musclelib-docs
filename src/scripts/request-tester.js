@@ -67,7 +67,7 @@ async function send(url) {
   info.replaceChildren(status, `${elapsed} ms`);
 
   if (data instanceof Blob) {
-    const image = new Image(850, 567);
+    const image = type.includes("webp") ? new Image(320, 320) : new Image(850, 567);
     image.alt = "";
     image.src = URL.createObjectURL(data);
     image.onload = () => URL.revokeObjectURL(image.src);

@@ -85,6 +85,7 @@ for (const lang of LANGS) {
     home_request: escapeHtml(homeRequest),
     home_json: renderBody(Object.fromEntries(HOME_FIELDS.map((field) => [field, example[field]]))),
     base_request: highlight(`curl "${server}/api/exercises"`, "bash"),
+    stats_animations: new Intl.NumberFormat(lang).format(stats.animations),
     stats_images: new Intl.NumberFormat(lang).format(stats.images),
     translations: LANGS.map((code) =>
       `<li lang="${code}"><img class="flag" src="/images/flags/${FLAGS[code]}.svg" alt="" width="22" height="22"><code>lang=${code}</code><span>${escapeHtml(responses[code].getExercise["200"].name)}</span></li>`).join(""),

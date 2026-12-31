@@ -5,6 +5,7 @@
     "searchExercises": "Buscar por nome",
     "listFilters": "Listar valores dos filtros",
     "getExerciseImage": "Buscar a imagem de um exercício",
+    "getExerciseAnimation": "Buscar a animação de um exercício",
     "getStats": "Totais do catálogo",
     "ping": "Verificar disponibilidade"
   },
@@ -14,7 +15,8 @@
     "searchExercises": "Busca pelo nome, tolera erros de digitação e ordena por relevância. Aceita os mesmos filtros da listagem.",
     "listFilters": "Todos os valores aceitos pelos filtros, no idioma escolhido.",
     "getExerciseImage": "Cada exercício tem duas imagens: 0 (início) e 1 (fim do movimento).",
-    "getStats": "Número de exercícios e de imagens.",
+    "getExerciseAnimation": "Animação do movimento completo, em repetição. Nem todo exercício tem: confira o campo animation.",
+    "getStats": "Número de exercícios, de imagens e de animações.",
     "ping": "Responde pong quando a API está no ar."
   },
   "parameters": {
@@ -46,6 +48,9 @@
     "JPEG image.": "Imagem JPEG.",
     "Unknown exercise or image. availableOptions suggests the closest ID.": "Exercício ou imagem inexistente. availableOptions sugere o ID mais parecido.",
     "Totals.": "Totais.",
-    "pong": "pong"
+    "pong": "pong",
+    "WebP animation.": "Animação WebP.",
+    "Unknown exercise. availableOptions suggests the closest ID.": "Exercício inexistente. availableOptions sugere o ID mais parecido.",
+    "The exercise has no animation yet.": "O exercício ainda não tem animação."
   }
 }

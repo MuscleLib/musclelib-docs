@@ -24,6 +24,7 @@ export const PAGES = [
   { slug: "docs/search-exercises", template: "endpoint", operation: "searchExercises", icon: "search", color: "purple" },
   { slug: "docs/list-filters", template: "endpoint", operation: "listFilters", icon: "funnel", color: "orange" },
   { slug: "docs/exercise-image", template: "endpoint", operation: "getExerciseImage", icon: "image", color: "red" },
+  { slug: "docs/exercise-animation", template: "endpoint", operation: "getExerciseAnimation", icon: "play-btn", color: "pink" },
   { slug: "docs/stats", template: "endpoint", operation: "getStats", icon: "bar-chart", color: "cyan" },
   { slug: "docs/ping", template: "endpoint", operation: "ping", icon: "activity", color: "green" },
   { slug: "terms", template: "legal", title: "site.terms", description: "seo.terms_description", markdown: "terms.md" },
@@ -37,6 +38,7 @@ export const GUIDE_SECTIONS = [
   { id: "fields", icon: "ui-checks" },
   { id: "filters", icon: "funnel" },
   { id: "images", icon: "images" },
+  { id: "animations", icon: "play-btn" },
   { id: "errors", icon: "bug" },
 ];
 

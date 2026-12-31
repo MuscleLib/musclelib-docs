@@ -10,6 +10,7 @@ Por se tratar de um serviço ainda em desenvolvimento, podem ocorrer instabilida
 
 ## 3. Propriedade Intelectual
 Os dados e imagens de exercícios disponibilizados pela API MuscleLib são considerados de domínio público ou de uso livre.  
+As animações são exceção: cada uma tem a própria licença (CC BY 4.0 ou CC BY-SA 4.0), informada no campo `animation`.  
 Entretanto, o código-fonte da API, a estrutura da documentação e os componentes de software pertencem ao projeto MuscleLib.
 
 Não é permitido copiar, redistribuir ou revender a API sem autorização explícita.
