@@ -54,15 +54,13 @@ const STRIP = [
   "Box_Jump_Multiple_Response", "Cable_Crossover", "Standing_Military_Press", "Plank", "Wide-Grip_Lat_Pulldown", "Dumbbell_Lunges", "Rowing_Stationary",
 ];
 
-const HOME_FIELDS = ["_id", "name", "level", "equipment", "primaryMuscles", "secondaryMuscles", "images"];
-
 for (const lang of LANGS) {
   const folder = path.join(CONTENT, lang);
   const ui = readJson(path.join(folder, "ui.json"));
   const texts = readJson(path.join(folder, "reference.json"));
   const summary = (page) => escapeHtml(texts.summaries[page.operation]);
   const example = responses[lang].getExercise["200"];
-  const homeRequest = `/api/exercises/${example.id}?lang=${lang}&fields=${HOME_FIELDS.slice(2).join(",")}`;
+  const homeRequest = `/api/exercises/${example.id}?lang=${lang}`;
 
   const shared = {
     lang,
@@ -83,7 +81,7 @@ for (const lang of LANGS) {
     home_exercise_id: example.id,
     home_exercise_name: escapeHtml(example.name),
     home_request: escapeHtml(homeRequest),
-    home_json: renderBody(Object.fromEntries(HOME_FIELDS.map((field) => [field, example[field]]))),
+    home_json: highlight(JSON.stringify(example, null, 2), "json"),
     base_request: highlight(`curl "${server}/api/exercises"`, "bash"),
     stats_animations: new Intl.NumberFormat(lang).format(stats.animations),
     stats_images: new Intl.NumberFormat(lang).format(stats.images),

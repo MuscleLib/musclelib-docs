@@ -37,6 +37,10 @@
 
         <div class="demo-photos">
         <h2 class="demo-name" data-demo-name aria-live="polite">{{home_exercise_name}}</h2>
+        <figure class="demo-animation" data-demo-animation>
+          <img src="{{server}}/api/exercises/{{home_exercise_id}}/animation.webp" alt="{{home_exercise_name}}, {{t:home.animation}}" data-alt="{{t:home.animation}}" width="320" height="320">
+          <figcaption><code>animation.webp</code></figcaption>
+        </figure>
         <figure>
           <img data-frame="0" src="{{server}}/api/exercises/{{home_exercise_id}}/0.jpg" alt="{{home_exercise_name}}, {{t:home.start_photo}}" data-alt="{{t:home.start_photo}}" width="850" height="567" fetchpriority="high">
           <figcaption><code>0.jpg</code> {{t:home.start_photo}}</figcaption>
