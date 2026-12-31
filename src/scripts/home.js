@@ -1,4 +1,4 @@
-// Home page: search an exercise and see its photos and the real response.
+// Home page: search an exercise and see its animation, its photos and the real response.
 import { colorJson } from "./code.js";
 import { createCombobox, optionText } from "./combobox.js";
 
@@ -7,13 +7,21 @@ const input = document.getElementById("demo-input");
 const results = demo.querySelector(".demo-results");
 const frames = [...demo.querySelectorAll("[data-frame]")];
 const lang = document.documentElement.lang;
-const fields = "level,equipment,primaryMuscles,secondaryMuscles,images";
+const animation = demo.querySelector("[data-demo-animation]");
 const photo = (id, frame) => `${demo.dataset.server}/api/exercises/${id}/${frame}.jpg`;
 
-function showExercise({ id, ...exercise }) {
+function showExercise(exercise) {
+  const { id } = exercise;
   demo.querySelector("[data-demo-name]").textContent = exercise.name;
-  demo.querySelector("[data-demo-request]").textContent = `/api/exercises/${id}?lang=${lang}&fields=${fields}`;
+  demo.querySelector("[data-demo-request]").textContent = `/api/exercises/${id}?lang=${lang}`;
   demo.querySelector("[data-demo-json]").replaceChildren(colorJson(exercise));
+  // Not every exercise has an animation: without one, the photos take the whole space.
+  animation.hidden = !exercise.animation;
+  if (exercise.animation) {
+    const image = animation.querySelector("img");
+    image.src = `${demo.dataset.server}/api/exercises/${exercise.animation.path}`;
+    image.alt = `${exercise.name}, ${image.dataset.alt}`;
+  }
   frames.forEach((frame) => {
     frame.src = photo(id, frame.dataset.frame);
     frame.alt = `${exercise.name}, ${frame.dataset.alt}`;
@@ -28,7 +36,7 @@ const combobox = createCombobox({
   loadingText: demo.dataset.searching,
   async getOptions(query, signal) {
     try {
-      const parameters = new URLSearchParams({ lang, query, limit: 6, fields: `id,${fields}` });
+      const parameters = new URLSearchParams({ lang, query, limit: 6 });
       const response = await fetch(`${demo.dataset.server}/api/exercises/search?${parameters}`, { signal });
       if (!response.ok) throw new Error(String(response.status));
       const { exercises = [] } = await response.json();
